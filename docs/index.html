@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Projects, working software, and technical research by Fangze Wang.">
   <title>Fangze Wang · Portfolio</title>
-  <link rel="stylesheet" href="style.css?v=home-intro-final">
+  <link rel="stylesheet" href="style.css?v=home-hero-rag-compact">
 </head>
 <body>
   <header class="site-header">
@@ -29,6 +29,29 @@
         <div class="hero-actions">
           <a class="text-link text-link-primary" href="#featured-project">Explore my work <span aria-hidden="true">↓</span></a>
           <a class="text-link" href="research.html">Browse research <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="home-hero-visual">
+        <div class="hero-diagram rag-architecture" role="group" aria-labelledby="rag-architecture-heading" aria-describedby="rag-architecture-description">
+          <div class="diagram-heading">
+            <h2 id="rag-architecture-heading">Document-grounded chat</h2>
+            <span class="eyebrow">RAG prototype</span>
+          </div>
+          <div class="diagram-row" aria-label="Document indexing flow">
+            <div class="diagram-node"><strong>TaskNest docs</strong><span>Project documentation</span></div>
+            <span class="diagram-arrow" aria-hidden="true">→</span>
+            <div class="diagram-node"><strong>MiniLM</strong><span>Text embeddings</span></div>
+            <span class="diagram-arrow" aria-hidden="true">→</span>
+            <div class="diagram-node diagram-node-accent"><strong>LanceDB</strong><span>Vector index</span></div>
+          </div>
+          <div class="diagram-row" aria-label="Question, retrieval, and response flow">
+            <div class="diagram-node"><strong>Your question</strong><span>Chat prompt</span></div>
+            <span class="diagram-arrow" aria-hidden="true">→</span>
+            <div class="diagram-node"><strong>LanceDB retrieval</strong><span>Relevant passages</span></div>
+            <span class="diagram-arrow" aria-hidden="true">→</span>
+            <div class="diagram-node diagram-node-accent"><strong>Groq LLM</strong><span>Streamed response</span></div>
+          </div>
+          <p id="rag-architecture-description" class="diagram-caption">The prototype embeds project documents, retrieves related passages, then streams a response from a hosted language model.</p>
         </div>
       </div>
     </section>

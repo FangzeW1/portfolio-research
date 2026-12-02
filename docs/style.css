@@ -188,13 +188,21 @@ small {
 }
 
 .home-hero.home-hero-intro {
-  display: block;
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(340px, 0.88fr);
+  align-items: center;
+  gap: clamp(28px, 4vw, 56px);
   min-height: 0;
   padding-block: 24px 28px;
 }
 
-.home-hero-intro > div {
-  max-width: 1040px;
+.home-hero-intro > div:first-child {
+  max-width: 720px;
+}
+
+.home-hero-intro .home-hero-visual {
+  width: min(100%, 560px);
+  justify-self: end;
 }
 
 .home-hero-intro h1 {
@@ -208,6 +216,37 @@ small {
 
 .home-hero-intro .hero-actions {
   margin-top: 16px;
+}
+
+.home-hero-intro .hero-diagram {
+  width: 100%;
+  padding: 14px;
+}
+
+.home-hero-intro .diagram-heading {
+  padding-bottom: 10px;
+}
+
+.home-hero-intro .diagram-row {
+  gap: 6px;
+  padding-top: 12px;
+}
+
+.home-hero-intro .diagram-row + .diagram-row {
+  margin-top: 10px;
+}
+
+.home-hero-intro .diagram-node {
+  min-height: 64px;
+  padding: 8px;
+}
+
+.home-hero-intro .diagram-node span {
+  margin-top: 3px;
+}
+
+.home-hero-intro .diagram-caption {
+  margin-top: 12px;
 }
 
 .hero-actions {
@@ -1107,7 +1146,14 @@ th {
   }
 
   .home-hero.home-hero-intro {
-    padding-block: 24px 28px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding-block: 24px;
+  }
+
+  .home-hero-intro .home-hero-visual {
+    width: min(100%, 560px);
+    justify-self: start;
   }
 
   .hero-diagram {
@@ -1175,7 +1221,8 @@ th {
   }
 
   .home-hero.home-hero-intro {
-    padding-block: 24px;
+    gap: 20px;
+    padding-block: 20px;
   }
 
   .home-hero.home-hero-intro h1 {
@@ -1187,15 +1234,33 @@ th {
     padding: 18px;
   }
 
+  .home-hero-intro .hero-diagram {
+    padding: 12px;
+  }
+
   .diagram-row {
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
     gap: 4px;
     padding-top: 14px;
   }
 
+  .home-hero-intro .diagram-row {
+    gap: 4px;
+    padding-top: 10px;
+  }
+
+  .home-hero-intro .diagram-row + .diagram-row {
+    margin-top: 8px;
+  }
+
   .diagram-node {
     min-height: 76px;
     padding: 8px;
+  }
+
+  .home-hero-intro .diagram-node {
+    min-height: 60px;
+    padding: 6px;
   }
 
   .diagram-node strong {
