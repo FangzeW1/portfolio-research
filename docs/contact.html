@@ -1,0 +1,141 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="Request professional contact or additional information about my technical portfolio.">
+    <title>Contact · Research notebook</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="contact.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <nav class="wrap nav" aria-label="Main navigation">
+            <a class="brand" href="index.html">
+                Research notebook <span aria-hidden="true">↗</span>
+            </a>
+            <div class="links">
+                <a href="index.html">Home</a>
+                <a href="projects.html">Projects</a>
+                <a href="topics.html">Topics</a>
+                <a href="study.html">Study</a>
+                <a href="career.html">Career research</a>
+                <a href="contact.html" aria-current="page">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="wrap">
+        <div class="hero">
+            <div class="eyebrow">Portfolio / Contact</div>
+            <h1>Request contact</h1>
+            <p class="lead">
+                Interested in discussing an opportunity, learning more
+                about my projects, or requesting my résumé?
+                Submit a request below and I'll follow up privately.
+            </p>
+        </div>
+
+        <section class="section panel contact-panel">
+            <h2>Contact request form</h2>
+            <p class="meta">Fields marked with * are required.</p>
+
+            <form id="contact-form"
+                  action="https://formspree.io/f/xppdvbew"
+                  method="POST">
+
+                <div class="form-field">
+                    <label for="name">Full name *</label>
+                    <input type="text" id="name" name="name"
+                           autocomplete="name"
+                           maxlength="100" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="email">Email address *</label>
+                    <input type="email" id="email" name="email"
+                           autocomplete="email"
+                           maxlength="254" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="organization">
+                        Company or organization (optional)
+                    </label>
+                    <input type="text" id="organization"
+                           name="organization"
+                           autocomplete="organization"
+                           maxlength="150">
+                </div>
+
+                <div class="form-field">
+                    <label for="reason">Reason for contact *</label>
+                    <select id="reason" name="reason" required>
+                        <option value="" disabled selected>
+                            Select a reason
+                        </option>
+                        <option value="Resume request">
+                            Resume request
+                        </option>
+                        <option value="Employment opportunity">
+                            Internship or employment opportunity
+                        </option>
+                        <option value="Technical inquiry">
+                            Project or technical inquiry
+                        </option>
+                        <option value="Other">
+                            Other professional inquiry
+                        </option>
+                    </select>
+                </div>
+
+                <div class="form-field">
+                    <label for="message">Message *</label>
+                    <textarea id="message" name="message"
+                              rows="6" maxlength="2000"
+                              placeholder="Please briefly describe your request."
+                              required></textarea>
+                </div>
+
+                <!-- Honeypot field for spam prevention -->
+                <div hidden>
+                    <input type="text" name="_gotcha"
+                           tabindex="-1" autocomplete="off">
+                </div>
+
+                <div class="contact-privacy">
+                    <strong>Privacy notice</strong>
+                    <p>
+                        Your information is submitted through Formspree
+                        and used to respond to your request. It will not
+                        be published on this website or in public GitHub
+                        issues. Please do not include sensitive information.
+                    </p>
+                    <a href="https://formspree.io/legal/privacy-policy/"
+                       target="_blank" rel="noopener noreferrer">
+                        Formspree privacy policy ↗
+                    </a>
+                </div>
+
+                <button type="submit" id="contact-submit">
+                    Send contact request
+                </button>
+
+                <p id="contact-status"
+                   role="status" aria-live="polite"></p>
+            </form>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="wrap">
+            Personal research notebook ·
+            <a href="https://github.com/FangzeW1/portfolio-research">
+                Site source
+            </a>
+            · Work in progress
+        </div>
+    </footer>
+</body>
+</html>
