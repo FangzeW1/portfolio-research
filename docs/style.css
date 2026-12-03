@@ -1437,3 +1437,16 @@ th {
     scroll-behavior: auto;
   }
 }
+
+/* Compact RAG walkthrough screenshots */
+#rag-walkthrough .walkthrough-image {
+  width: 100%;
+  max-width: 640px;
+  height: auto;
+  margin: 12px auto;
+}
+
+#rag-walkthrough figcaption {
+  max-width: 640px;
+  margin: 8px auto 0;
+}
