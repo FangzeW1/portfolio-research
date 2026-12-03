@@ -41,20 +41,20 @@
             <span class="eyebrow">RAG prototype</span>
           </div>
           <div class="diagram-row" aria-label="Document indexing flow">
-            <div class="diagram-node"><strong>TaskNest docs</strong><span>Project documentation</span></div>
+            <div class="diagram-node"><strong>Project docs</strong><span>Portfolio technical sources</span></div>
             <span class="diagram-arrow" aria-hidden="true">→</span>
-            <div class="diagram-node"><strong>MiniLM</strong><span>Text embeddings</span></div>
+            <div class="diagram-node"><strong>Boundary-aware chunks</strong><span>Paragraph → sentence → word · ~650 chars · ~100 overlap</span></div>
             <span class="diagram-arrow" aria-hidden="true">→</span>
-            <div class="diagram-node diagram-node-accent"><strong>LanceDB</strong><span>Vector index</span></div>
+            <div class="diagram-node diagram-node-accent"><strong>MiniLM + LanceDB</strong><span>384-d embeddings · vector index</span></div>
           </div>
           <div class="diagram-row" aria-label="Question, retrieval, and response flow">
             <div class="diagram-node"><strong>Your question</strong><span>Chat prompt</span></div>
             <span class="diagram-arrow" aria-hidden="true">→</span>
-            <div class="diagram-node"><strong>LanceDB retrieval</strong><span>Relevant passages</span></div>
+            <div class="diagram-node"><strong>LanceDB retrieval</strong><span>Three relevant passages</span></div>
             <span class="diagram-arrow" aria-hidden="true">→</span>
             <div class="diagram-node diagram-node-accent"><strong>Groq LLM</strong><span>Streamed response</span></div>
           </div>
-          <p id="rag-architecture-description" class="diagram-caption">The prototype embeds project documents, retrieves related passages, then streams a response from a hosted language model.</p>
+          <p id="rag-architecture-description" class="diagram-caption">Retrieved passages are grouped by source document with numbered passages, readable Markdown, and one full-source link per document. Retrieved passages are evidence, not verified claim-level citations.</p>
         </div>
       </div>
     </section>
@@ -72,8 +72,9 @@
           <div class="feature-copy project-copy">
             <span class="pill">IS373 · Public prototype</span>
             <h3>RAG Chatbot</h3>
-            <p class="lead">Ask about TaskNest and see a chatbot retrieve relevant project documentation before generating a response.</p>
-            <p>Built with MiniLM embeddings, LanceDB vector retrieval, and streamed responses through Groq. It is a working prototype, not a finished product.</p>
+            <p class="lead">Ask about portfolio technical projects and see the chatbot retrieve relevant documentation before generating a response.</p>
+            <p>Technical documents are divided into searchable passages using natural text boundaries. The current system indexes 40 passages across five documents, with four passing tests verifying the chunking process.</p>
+            <p>The three retrieved passages are grouped by source filename, numbered in retrieval order, rendered with readable Markdown, and linked to their full source documents. Retrieved passages are evidence, not verified claim-level citations.</p>
             <p class="project-meta">Next.js · MiniLM · LanceDB · Groq</p>
             <div class="project-links" aria-label="RAG Chatbot project links">
               <a href="https://rag.fwang-is373.lol" target="_blank" rel="noopener noreferrer">Live demo ↗</a>
@@ -83,23 +84,23 @@
           </div>
           <div class="project-showcase" role="group" aria-label="RAG Chatbot screenshots">
             <figure>
-              <a class="project-image-link" href="images/rag-overview.png" target="_blank" rel="noopener noreferrer" aria-label="Open the full-size TaskNest answer screenshot">
-                <img class="project-image" src="images/rag-overview.png" alt="RAG chatbot answering what TaskNest is for and listing three retrieved documentation sources" width="993" height="518" loading="lazy">
+              <a class="project-image-link" href="images/rag-architecture.png" target="_blank" rel="noopener noreferrer" aria-label="Open the full-size RAG Chatbot architecture screenshot">
+                <img class="project-image" src="images/rag-architecture.png" alt="RAG Chatbot explaining the choice of LanceDB over a graph database" loading="lazy">
               </a>
-              <figcaption>TaskNest answer with retrieved documentation listed.</figcaption>
+              <figcaption>A technical question explaining why LanceDB was chosen over a graph database.</figcaption>
             </figure>
             <div class="project-showcase-supporting">
               <figure>
-                <a class="project-image-link" href="images/rag-authorization.png" target="_blank" rel="noopener noreferrer" aria-label="Open the full-size access-control screenshot">
-                  <img src="images/rag-authorization.png" alt="Chatbot says standard members cannot access administrator tools and lists retrieved authorization sources" width="980" height="477" loading="lazy">
+                <a class="project-image-link" href="images/rag-deployment.png" target="_blank" rel="noopener noreferrer" aria-label="Open the full-size deployed RAG Chatbot screenshot">
+                  <img src="images/rag-deployment.png" alt="Expanded evidence panel displaying three numbered passages and a Markdown source link" loading="lazy">
                 </a>
-                <figcaption>Access-control question.</figcaption>
+                <figcaption>Expanded source evidence showing three retrieved passages and a link to the original document.</figcaption>
               </figure>
               <figure>
-                <a class="project-image-link" href="images/rag-out-of-scope.png" target="_blank" rel="noopener noreferrer" aria-label="Open the full-size unsupported-question screenshot">
-                  <img src="images/rag-out-of-scope.png" alt="Chatbot says the provided documents do not establish an answer to a greeting" width="708" height="441" loading="lazy">
+                <a class="project-image-link" href="images/rag-insufficient-evidence.png" target="_blank" rel="noopener noreferrer" aria-label="Open the full-size insufficient-evidence screenshot">
+                  <img src="images/rag-insufficient-evidence.png" alt="RAG Chatbot says the documents do not establish an answer while displaying retrieved passages as evidence, not verified citations" loading="lazy">
                 </a>
-                <figcaption>Unsupported question.</figcaption>
+                <figcaption>An unsupported question is distinguished from the nearest retrieved evidence.</figcaption>
               </figure>
             </div>
           </div>
