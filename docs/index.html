@@ -38,27 +38,10 @@
         </div>
       </div>
       <div class="home-hero-visual">
-        <div class="hero-diagram rag-architecture" role="group" aria-labelledby="rag-architecture-heading" aria-describedby="rag-architecture-description">
-          <div class="diagram-heading">
-            <h2 id="rag-architecture-heading">Document-grounded chat</h2>
-            <span class="eyebrow">RAG prototype</span>
-          </div>
-          <div class="diagram-row" aria-label="Document indexing flow">
-            <div class="diagram-node"><strong>Project docs</strong><span>Portfolio technical sources</span></div>
-            <span class="diagram-arrow" aria-hidden="true">→</span>
-            <div class="diagram-node"><strong>Boundary-aware chunks</strong><span>Paragraph → sentence → word · ~650 chars · ~100 overlap</span></div>
-            <span class="diagram-arrow" aria-hidden="true">→</span>
-            <div class="diagram-node diagram-node-accent"><strong>MiniLM + LanceDB</strong><span>384-d embeddings · vector index</span></div>
-          </div>
-          <div class="diagram-row" aria-label="Question, retrieval, and response flow">
-            <div class="diagram-node"><strong>Your question</strong><span>Chat prompt</span></div>
-            <span class="diagram-arrow" aria-hidden="true">→</span>
-            <div class="diagram-node"><strong>LanceDB retrieval</strong><span>Three relevant passages</span></div>
-            <span class="diagram-arrow" aria-hidden="true">→</span>
-            <div class="diagram-node diagram-node-accent"><strong>Groq LLM</strong><span>Streamed response</span></div>
-          </div>
-          <p id="rag-architecture-description" class="diagram-caption">Retrieved passages are grouped by source document with numbered passages, readable Markdown, and one full-source link per document. Retrieved passages are evidence, not verified claim-level citations.</p>
-        </div>
+        <img class="portfolio-constellation"
+             src="images/portfolio-constellation.svg"
+             alt="Portfolio constellation connecting web development, AI applications, retrieval systems, infrastructure, testing and reliability, and career exploration."
+             width="420" height="320">
       </div>
     </section>
 
