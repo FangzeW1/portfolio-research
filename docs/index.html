@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Projects, working software, and technical research by Fangze Wang.">
   <title>Fangze Wang · Portfolio</title>
-  <link rel="stylesheet" href="style.css?v=nav-2026-12-02">
+  <link rel="stylesheet" href="style.css?v=mobile-nav-2026-12-04"><script src="navigation.js?v=mobile-nav-2026-12-04" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -13,7 +13,8 @@
   <header class="site-header">
     <nav class="wrap nav" aria-label="Main navigation">
   <a class="brand" href="index.html">Fangze Wang <span>/ Portfolio</span></a>
-  <div class="links">
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="menu-toggle-label">Menu</span> <span aria-hidden="true">+</span></button>
+  <div class="links" id="site-nav">
     <a href="index.html" aria-current="page">Home</a>
     <a href="projects.html">Projects</a>
     <a href="research.html">Research</a>

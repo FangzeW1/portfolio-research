@@ -79,6 +79,10 @@ summary:focus-visible {
   padding-block: 14px;
 }
 
+.menu-toggle {
+  display: none;
+}
+
 .brand {
   color: var(--ink);
   font-weight: 700;
@@ -164,6 +168,14 @@ small {
   color: var(--muted);
   font-size: clamp(1rem, 1.1vw, 1.0625rem);
   line-height: 1.65;
+}
+
+img,
+iframe,
+video,
+object,
+embed {
+  max-width: 100%;
 }
 
 .hero {
@@ -865,7 +877,7 @@ button:hover {
 }
 
 .practice-section {
-  scroll-margin-top: 20px;
+  scroll-margin-top: var(--sticky-nav-offset);
   margin: 0;
   padding: 24px 0 28px;
   border-top: 1px solid var(--line);
@@ -1031,7 +1043,16 @@ button:hover {
 }
 
 table {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  overflow-x: auto;
   border-collapse: collapse;
+}
+
+pre {
+  max-width: 100%;
+  overflow-x: auto;
 }
 
 th,
@@ -1138,19 +1159,104 @@ th {
 
 @media (max-width: 900px) {
   :root {
-    --sticky-nav-offset: 100px;
+    --sticky-nav-offset: 80px;
+  }
+
+  html:not(.js) .site-header {
+    position: relative;
   }
 
   .nav {
-    align-items: stretch;
-    flex-direction: column;
+    position: relative;
+    min-height: 68px;
+    align-items: center;
     gap: 8px;
-    padding-block: 10px;
+    padding-block: 8px;
+  }
+
+  .brand {
+    min-width: 0;
+    font-size: clamp(0.8rem, 4.4vw, 1rem);
   }
 
   .links {
     width: 100%;
-    gap: 4px 12px;
+    flex-basis: 100%;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 0;
+    padding-block: 4px;
+    border-top: 1px solid var(--line);
+  }
+
+  .links a {
+    display: flex;
+    min-width: 0;
+    min-height: 48px;
+    align-items: center;
+    padding: 10px 6px;
+    border-bottom: 1px solid var(--line);
+    overflow-wrap: anywhere;
+  }
+
+  .js .nav {
+    flex-wrap: nowrap;
+  }
+
+  .js .menu-toggle {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-width: 88px;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px solid var(--ink);
+    background: var(--bg);
+    color: var(--ink);
+  }
+
+  .js .menu-toggle:hover {
+    border-color: var(--accent);
+    background: var(--bg-alt);
+  }
+
+  .js #site-nav {
+    position: absolute;
+    z-index: 21;
+    top: 100%;
+    right: 0;
+    left: 0;
+    width: auto;
+    max-height: calc(100vh - 68px);
+    max-height: calc(100dvh - 68px);
+    flex-basis: auto;
+    gap: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 8px 18px 12px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    box-shadow: 0 0.65rem 1rem #30282120;
+  }
+
+  .js #site-nav:not(.open) {
+    display: none;
+  }
+
+  .js #site-nav.open {
+    display: flex;
+  }
+
+  .js #site-nav a {
+    justify-content: space-between;
+    margin: 0;
+  }
+
+  .js #site-nav a[aria-current="page"] {
+    border-bottom-color: var(--accent);
   }
 }
 
@@ -1181,7 +1287,11 @@ th {
   }
 
   .feature-layout {
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "copy"
+      "gallery";
+    gap: 20px;
   }
 
   .project-showcase {
@@ -1208,35 +1318,8 @@ th {
 }
 
 @media (max-width: 650px) {
-  :root {
-    --sticky-nav-offset: 140px;
-  }
-
   .wrap {
     width: min(100% - 36px, 1280px);
-  }
-
-  .nav {
-    align-items: stretch;
-    flex-direction: column;
-    gap: 8px;
-    padding-block: 10px;
-  }
-
-  .links {
-    display: flex;
-    width: 100%;
-    flex-wrap: wrap;
-    gap: 4px 12px;
-  }
-
-  .links a {
-    display: flex;
-    min-width: 0;
-    min-height: 30px;
-    align-items: center;
-    padding-block: 3px;
-    font-size: 0.9rem;
   }
 
   .hero {
@@ -1260,7 +1343,7 @@ th {
 
   .home-hero.home-hero-intro h1 {
     max-width: 20ch;
-    font-size: clamp(2.5rem, 10vw, 3.5rem);
+    font-size: clamp(2.2rem, 9vw, 3rem);
   }
 
   .hero-diagram {
@@ -1272,13 +1355,13 @@ th {
   }
 
   .diagram-row {
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
-    gap: 4px;
-    padding-top: 14px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    padding-top: 12px;
   }
 
   .home-hero-intro .diagram-row {
-    gap: 4px;
+    gap: 8px;
     padding-top: 10px;
   }
 
@@ -1287,13 +1370,13 @@ th {
   }
 
   .diagram-node {
-    min-height: 76px;
+    min-height: 56px;
     padding: 8px;
   }
 
   .home-hero-intro .diagram-node {
-    min-height: 60px;
-    padding: 6px;
+    min-height: 56px;
+    padding: 8px;
   }
 
   .diagram-node strong {
@@ -1311,7 +1394,10 @@ th {
   }
 
   .diagram-row .diagram-arrow {
-    font-size: 0.9rem;
+    justify-self: center;
+    transform: rotate(90deg);
+    font-size: 1rem;
+    line-height: 1;
   }
 
   .section {
@@ -1321,13 +1407,6 @@ th {
   .feature-section,
   .home-section {
     padding-block: 34px 40px;
-  }
-
-  .feature-layout {
-    grid-template-columns: 1fr;
-    grid-template-areas:
-      "copy"
-      "gallery";
   }
 
   .selected-work + .home-section {
@@ -1364,18 +1443,19 @@ th {
   }
 
   .deployment-flow {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 4px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
   }
 
   .deployment-flow .diagram-arrow {
-    display: none;
+    display: block;
+    transform: rotate(90deg);
   }
 
   .deployment-flow span:not(.diagram-arrow) {
-    min-height: 70px;
-    padding: 6px;
-    font-size: 0.6875rem;
+    min-height: 48px;
+    padding: 8px;
+    font-size: 0.8125rem;
   }
 
   .resource-item {
