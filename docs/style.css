@@ -1551,3 +1551,12 @@ th {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
+
+/* Homepage portfolio constellation */
+.portfolio-constellation {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  margin-inline: auto;
+}

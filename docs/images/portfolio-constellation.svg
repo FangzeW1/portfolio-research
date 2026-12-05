@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 320">
+
+
+  <!-- Orbital paths and connections -->
+  <g stroke="#B5A18D" fill="none" stroke-width=".8">
+    <circle cx="210" cy="160" r="103" stroke-dasharray="2 5"/>
+    <circle cx="210" cy="160" r="133" opacity=".35"/>
+    <ellipse cx="210" cy="160" rx="151" ry="65"
+             transform="rotate(-28 210 160)"/>
+    <ellipse cx="210" cy="160" rx="143" ry="71"
+             transform="rotate(48 210 160)" opacity=".6"/>
+    <path d="M210 160L117 65L298 63L345 160L286 248L126 253L75 160L117 65"/>
+    <path d="M210 160L298 63M210 160L345 160M210 160L286 248M210 160L126 253M210 160L75 160"
+          stroke-dasharray="3 4"/>
+    <path d="M117 65L286 248M75 160L298 63M126 253L345 160"
+          opacity=".4"/>
+  </g>
+
+  <!-- Outer node rings -->
+  <g fill="#F5EFE5" stroke="#A05236" stroke-width=".8">
+    <circle cx="117" cy="65" r="12"/>
+    <circle cx="298" cy="63" r="13"/>
+    <circle cx="345" cy="160" r="11"/>
+    <circle cx="286" cy="248" r="11"/>
+    <circle cx="126" cy="253" r="12"/>
+    <circle cx="75" cy="160" r="11"/>
+  </g>
+
+  <!-- Main nodes -->
+  <g fill="#A05236">
+    <circle cx="117" cy="65" r="6"/>
+    <circle cx="298" cy="63" r="7"/>
+    <circle cx="345" cy="160" r="5"/>
+    <circle cx="286" cy="248" r="5"/>
+    <circle cx="126" cy="253" r="6"/>
+    <circle cx="75" cy="160" r="5"/>
+  </g>
+
+  <!-- Secondary points -->
+  <g fill="#A05236" opacity=".6">
+    <circle cx="155" cy="94" r="1.8"/>
+    <circle cx="253" cy="109" r="1.8"/>
+    <circle cx="83" cy="204" r="1.8"/>
+    <circle cx="311" cy="207" r="1.8"/>
+    <circle cx="215" cy="28" r="1.8"/>
+    <circle cx="203" cy="278" r="1.8"/>
+    <circle cx="358" cy="111" r="1.8"/>
+    <circle cx="49" cy="93" r="1.8"/>
+  </g>
+
+  <!-- Central monogram -->
+  <circle cx="210" cy="160" r="35"
+          fill="#F5EFE5" stroke="#A05236"/>
+  <circle cx="210" cy="160" r="29"
+          fill="none" stroke="#A05236" stroke-dasharray="1 4"/>
+  <text x="210" y="167" text-anchor="middle"
+        font-family="Georgia, serif" font-size="23"
+        fill="#594336">FW</text>
+
+  <!-- Interest labels -->
+  <g font-size="10" font-family="monospace"
+     fill="#705747" text-anchor="middle">
+    <text x="107" y="43">WEB DEVELOPMENT</text>
+    <text x="300" y="40">AI APPLICATIONS</text>
+    <text x="345" y="130">RETRIEVAL</text>
+    <text x="345" y="142">SYSTEMS</text>
+    <text x="298" y="274">INFRASTRUCTURE</text>
+    <text x="116" y="276">TESTING &amp; RELIABILITY</text>
+    <text x="75" y="130">CAREER</text>
+    <text x="75" y="142">EXPLORATION</text>
+  </g>
+
+</svg>
