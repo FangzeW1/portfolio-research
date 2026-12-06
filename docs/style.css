@@ -561,17 +561,7 @@ embed {
 }
 
 .project-links a {
-  display: inline-flex;
-  padding: 7px 10px;
-  border: 1px solid var(--line);
-  background: var(--surface);
   font-weight: 700;
-  text-decoration: none;
-}
-
-.project-links a:hover {
-  border-color: var(--accent);
-  text-decoration: underline;
 }
 
 .home-section {
@@ -1121,7 +1111,13 @@ th {
   max-width: 708px;
 }
 
-.button-link {
+.actions:has(> .button-link),
+.project-links,
+.work-card-links {
+  align-items: center;
+}
+
+a.button-link {
   display: inline-block;
   padding: 9px 13px;
   border: 1px solid var(--line);
@@ -1131,7 +1127,7 @@ th {
   text-decoration: none;
 }
 
-.button-link:hover {
+a.button-link:hover {
   border-color: var(--accent);
   background: var(--surface);
 }
