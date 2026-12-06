@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Projects, working software, and technical research by Fangze Wang.">
   <title>Fangze Wang · Portfolio</title>
-  <link rel="stylesheet" href="style.css?v=mobile-nav-2026-12-04"><script src="navigation.js?v=mobile-nav-2026-12-04" defer></script>
+  <link rel="stylesheet" href="style.css?v=atlas-refresh-2026-12-05"><script src="navigation.js?v=mobile-nav-2026-12-04" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -49,47 +49,47 @@
       <div class="wrap feature-section">
         <div class="section-head">
           <div>
-            <p class="eyebrow">Featured project · working prototype</p>
-            <h2 id="featured-heading">From concept to implementation.</h2>
+            <p class="eyebrow">Featured project · live application</p>
+            <h2 id="featured-heading">ATLAS</h2>
           </div>
-          <span class="meta">AI · search · web</span>
         </div>
         <div class="feature-layout">
           <div class="feature-copy project-copy">
-            <span class="pill">IS373 · Public prototype</span>
-            <h3>RAG Chatbot</h3>
-            <p class="lead">Ask about portfolio technical projects and see the chatbot retrieve relevant documentation before generating a response.</p>
-            <p>Technical documents are divided into searchable passages using natural text boundaries. The current system indexes 40 passages across five documents, with four passing tests verifying the chunking process.</p>
-            <p>The three retrieved passages are grouped by source filename, numbered in retrieval order, rendered with readable Markdown, and linked to their full source documents. Retrieved passages are evidence, not verified claim-level citations.</p>
-            <p class="project-meta">Next.js · MiniLM · LanceDB · Groq</p>
-            <div class="project-links" aria-label="RAG Chatbot project links">
-              <a href="https://rag.fwang-is373.lol" target="_blank" rel="noopener noreferrer">Live demo ↗</a>
-              <a href="rag-chatbot.html#rag-walkthrough">Walkthrough</a>
-              <a href="https://github.com/FangzeW1/is373-rag-prototype" target="_blank" rel="noopener noreferrer">Source repository ↗</a>
+            <p class="lead">Discover and filter job opportunities from selected employers’ job boards.</p>
+            <p>Review evidence from independent checks of application pages. Optional AI analysis uses the job posting and the career profile you submit to explore how a role fits your goals.</p>
+            <p>Confirm that the role is still open and that you meet its requirements with the employer.</p>
+            <p class="project-meta">Lever · Groq · Better Auth · SQLite</p>
+            <div class="project-links">
+              <a href="https://atlas.fwang-is373.lol/">Open ATLAS</a>
+              <a href="https://github.com/FangzeW1/atlas">ATLAS source on GitHub</a>
             </div>
           </div>
-          <div class="project-showcase" role="group" aria-label="RAG Chatbot screenshots">
-            <figure>
-              <a class="project-image-link" href="images/rag-architecture.png" target="_blank" rel="noopener noreferrer" aria-label="Open the full-size RAG Chatbot architecture screenshot">
-                <img class="project-image" src="images/rag-architecture.png" alt="RAG Chatbot explaining the choice of LanceDB over a graph database" loading="lazy">
-              </a>
-              <figcaption>A technical question explaining why LanceDB was chosen over a graph database.</figcaption>
-            </figure>
-            <div class="project-showcase-supporting">
-              <figure>
-                <a class="project-image-link" href="images/rag-deployment.png" target="_blank" rel="noopener noreferrer" aria-label="Open the full-size deployed RAG Chatbot screenshot">
-                  <img src="images/rag-deployment.png" alt="Expanded evidence panel displaying three numbered passages and a Markdown source link" loading="lazy">
-                </a>
-                <figcaption>Expanded source evidence showing three retrieved passages and a link to the original document.</figcaption>
-              </figure>
-              <figure>
-                <a class="project-image-link" href="images/rag-insufficient-evidence.png" target="_blank" rel="noopener noreferrer" aria-label="Open the full-size insufficient-evidence screenshot">
-                  <img src="images/rag-insufficient-evidence.png" alt="RAG Chatbot says the documents do not establish an answer while displaying retrieved passages as evidence, not verified citations" loading="lazy">
-                </a>
-                <figcaption>An unsupported question is distinguished from the nearest retrieved evidence.</figcaption>
-              </figure>
-            </div>
-          </div>
+          <section class="project-showcase atlas-workflow" aria-labelledby="atlas-workflow-heading">
+            <h3 id="atlas-workflow-heading">How ATLAS works</h3>
+            <ol class="atlas-workflow-steps" role="list">
+              <li class="diagram-node">
+                <span class="atlas-step-number" aria-hidden="true">01</span>
+                <strong>Discover</strong>
+                <span>Find opportunities directly from employer job boards.</span>
+              </li>
+              <li class="diagram-node">
+                <span class="atlas-step-number" aria-hidden="true">02</span>
+                <strong>Verify</strong>
+                <span>Check application pages for availability evidence.</span>
+              </li>
+              <li class="diagram-node">
+                <span class="atlas-step-number" aria-hidden="true">03</span>
+                <strong>Analyze</strong>
+                <span>Explore how a role aligns with your skills and interests.</span>
+              </li>
+              <li class="diagram-node">
+                <span class="atlas-step-number" aria-hidden="true">04</span>
+                <strong>Save</strong>
+                <span>Keep promising opportunities in your private account.</span>
+              </li>
+            </ol>
+            <p class="diagram-caption">Browse without an account. Sign in to save opportunities privately.</p>
+          </section>
         </div>
       </div>
     </section>
@@ -98,9 +98,30 @@
       <div class="home-section-heading">
         <p class="eyebrow">Selected work</p>
         <h2 id="selected-heading">Additional work</h2>
-        <p>A verified calculator deployment using an existing Docker and Traefik host.</p>
       </div>
-      <div class="selected-projects selected-projects-single">
+      <div class="selected-projects">
+        <article class="work-card">
+          <div class="work-card-visual">
+            <p class="eyebrow">Document-grounded chat</p>
+            <div class="study-flow">
+              <span>Project docs</span>
+              <span class="diagram-arrow" aria-hidden="true">→</span>
+              <span>Vector retrieval</span>
+              <span class="diagram-arrow" aria-hidden="true">→</span>
+              <span>Streamed response</span>
+            </div>
+          </div>
+          <div class="work-card-copy">
+            <h3>RAG Chatbot</h3>
+            <p>Ask about portfolio technical projects. The chatbot retrieves three passages, streams a response, and links to the full source documents.</p>
+            <p class="project-meta">Next.js · MiniLM · LanceDB · Groq</p>
+            <div class="work-card-links">
+              <a href="https://rag.fwang-is373.lol" target="_blank" rel="noopener noreferrer">Live RAG demo <span aria-hidden="true">↗</span></a>
+              <a href="rag-chatbot.html#rag-walkthrough">RAG screenshot walkthrough</a>
+              <a href="https://github.com/FangzeW1/is373-rag-prototype" target="_blank" rel="noopener noreferrer">RAG source on GitHub <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
         <article class="work-card">
           <div class="work-card-visual" role="img" aria-label="Deployment flow from the laptop-side Server Studio CLI over SSH and SCP to an existing Docker and Traefik host, serving a pinned calculator image over HTTPS">
             <p class="eyebrow">Guided deployment · existing host</p>
