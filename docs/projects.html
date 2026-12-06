@@ -41,17 +41,19 @@
         <div class="actions">
           <a href="https://atlas.fwang-is373.lol/">Open ATLAS</a>
           <a href="https://github.com/FangzeW1/atlas">ATLAS source on GitHub</a>
+          <a href="https://github.com/FangzeW1/atlas/blob/main/CASE-STUDY.md" aria-label="Case study for ATLAS">Case study</a>
         </div>
       </article>
       <article class="card" id="rag">
         <span class="pill">IS373 · Working prototype</span>
         <h2>RAG Chatbot</h2>
-        <p>A Next.js streaming chat that retrieves the three nearest passages from portfolio technical documentation through local embeddings and LanceDB, then uses a hosted language model to respond.</p>
-        <p>Ingestion prefers paragraph, sentence, and word boundaries, targeting approximately 650-character chunks with 100-character overlap where practical. The latest run stored 40 chunks across five documents, and all four chunking tests passed.</p>
-        <p>The three retrieved passages are grouped by source document, numbered in retrieval order, rendered with readable Markdown, and linked to each full source. Retrieved passages are evidence, not verified claim-level citations.</p>
+        <p>The Portfolio Technical Knowledge Explorer is a Next.js chatbot for questions about portfolio architecture, deployment, testing, and limitations. It uses local MiniLM embeddings and LanceDB to retrieve up to eight candidates and sends up to five distinct passages to Groq.</p>
+        <p>Ingestion splits five Markdown documents by section, targeting about 1,100 characters per chunk without overlap. The repository has 11 automated tests covering chunking and response-stream handling.</p>
+        <p>The interface groups the passages sent to Groq by source document, numbers them in retrieval order, and links to each full document. Readers can use these passages to check individual claims.</p>
         <p class="meta">Chunking · 384-dimensional embeddings · vector retrieval · streamed responses</p>
         <div class="actions">
           <a href="https://github.com/FangzeW1/is373-rag-prototype">Source code</a>
+          <a href="https://github.com/FangzeW1/is373-rag-prototype/blob/main/CASE-STUDY.md" aria-label="Case study for the RAG Chatbot">Case study</a>
           <a href="https://fangzew1.github.io/is373-rag-prototype/">Research notes</a>
         </div>
         <p class="meta">The chatbot is publicly hosted on DigitalOcean as a rate-limited working prototype.</p>
