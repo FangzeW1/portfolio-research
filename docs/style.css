@@ -422,6 +422,18 @@ embed {
   font-weight: 650;
 }
 
+.project-app-card,
+.project-app-actions {
+  display: flex;
+  flex-direction: column;
+}
+
+.project-app-actions {
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: auto;
+}
+
 .feature-band {
   background: var(--bg-alt);
 }
