@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="An individual IS218 case study by Fangze Wang on the Bench &amp; Bolt bicycle repair inquiry queue.">
+  <title>Bench &amp; Bolt · Fangze Wang Portfolio</title>
+  <link rel="stylesheet" href="style.css?v=project-card-actions-2026-12-06"><script src="navigation.js?v=mobile-nav-2026-12-04" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Main navigation">
+      <a class="brand" href="index.html">Fangze Wang <span>/ Portfolio</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="menu-toggle-label">Menu</span> <span aria-hidden="true">+</span></button>
+      <div class="links" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="projects.html" aria-current="page">Projects</a>
+        <a href="research.html">Research</a>
+        <a href="topics.html">Topics</a>
+        <a href="study.html">Study Lab</a>
+        <a href="career.html">Career research</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" tabindex="-1" class="wrap">
+    <div class="hero">
+      <div class="eyebrow">IS218 group project / individual case study</div>
+      <h1>Bench &amp; Bolt</h1>
+      <p class="lead">A repair inquiry queue that helps a fictional bicycle shop keep track of requests from intake to handoff.</p>
+      <p class="meta"><a href="projects.html#bench-bolt">← Projects</a> · Fangze Wang</p>
+      <div class="project-links">
+        <a class="button-link" href="https://bench-bolt.fwang-is373.lol/">Launch application</a>
+        <a href="https://github.com/FangzeW1/Group-Customer-Studio">View source</a>
+      </div>
+    </div>
+
+    <section class="section panel">
+      <h2>Why we built it</h2>
+      <p>In our fictional scenario, Bench &amp; Bolt received repair inquiries on paper and through messages. We built one queue so staff could find the original request, see its current status, and tell the rider what happens next. I prepared the initial discovery notes using a simulated conversation with shop owner Maya Chen and wrote the specification for the staff workflow.</p>
+      <p><a href="https://github.com/FangzeW1/Group-Customer-Studio/blob/main/customer-kit/CUSTOMER-NOTES.md">Customer discovery notes</a> · <a href="https://github.com/FangzeW1/Group-Customer-Studio/blob/main/SPEC.md">Project specification</a></p>
+    </section>
+
+    <section class="section panel">
+      <h2>From intake to handoff</h2>
+      <ol>
+        <li>A signed-in coordinator records a fictional rider label, bike type, problem description, and optional preferred day. The app assigns an inquiry ID and sets its status to Pending review.</li>
+        <li>The coordinator finds the inquiry in the queue and opens its detail page. Staff can set or clear Needs follow-up while the inquiry is pending.</li>
+        <li>Staff can accept or decline a pending inquiry and mark an accepted repair Completed. Declined and Completed inquiries are closed. The follow-up flag remains visible after a decision.</li>
+        <li>The detail page gives the coordinator the saved status and a next step to communicate. A preferred day is only a request.</li>
+      </ol>
+    </section>
+
+    <section class="section panel">
+      <h2>Application foundation and security</h2>
+      <p>I set up the Flask application, SQLite database, and shared service functions. Flask handles requests and renders pages. Its routes call the service layer to validate input, read and write inquiries, and enforce status rules. SQLite preserves the saved records and their order across restarts. The queue and detail pages use the same saved data.</p>
+      <p>I implemented coordinator sign-in, session protections, safeguards against forged form submissions, and login throttling that persists across restarts. The server checks coordinator access before allowing protected reads or changes.</p>
+      <p>Joseph built the intake form. Joshua built the coordinator queue, detail pages, status controls, and follow-up workflow. I brought their work together and tested the combined application.</p>
+      <p><a href="https://github.com/FangzeW1/Group-Customer-Studio/pull/5">Intake form PR #5</a> · <a href="https://github.com/FangzeW1/Group-Customer-Studio/pull/6">Coordinator workflow PR #6</a></p>
+    </section>
+
+    <section class="section panel">
+      <h2>Peer review and retesting</h2>
+      <h3>Database validation</h3>
+      <p>Joseph pointed out in issue #7 that direct database writes could bypass Python's text checks. I added SQLite triggers for inserts and updates to reject blank or whitespace-only rider labels and descriptions, descriptions over 240 characters, and preferred-day values over 40 characters. The preferred day stayed optional. The triggers protect existing databases without rewriting saved records.</p>
+      <p>I added tests for direct writes, whitespace, length limits, and preservation of saved records. Joseph reviewed PR #9, pulled the update, independently ran the suite, and reported that all 80 tests passed before closing the issue.</p>
+      <p><a href="https://github.com/FangzeW1/Group-Customer-Studio/issues/7">Database review issue #7</a> · <a href="https://github.com/FangzeW1/Group-Customer-Studio/pull/9">Database validation PR #9</a></p>
+      <h3>Intake form usability</h3>
+      <p>In issue #8, I reported that it was unclear whether the preferred-day field was optional and that pasting a long description gave little feedback when the text reached the limit. Joseph added required and optional labels, a live character counter, and a homepage link. In my browser retest, I confirmed the labels, the counter during typing, deletion and pasting, and the homepage link. Validation still worked, and a valid submission opened its saved detail page.</p>
+      <p><a href="https://github.com/FangzeW1/Group-Customer-Studio/issues/8">Intake form review issue #8</a></p>
+    </section>
+
+    <section class="section panel">
+      <h2>Integration and production deployment</h2>
+      <p>I merged the intake and coordinator work with the database validation changes through PR #10. I resolved a homepage navigation conflict by keeping both the new inquiry and queue links for signed-in coordinators. I checked the inquiry lifecycle in a browser, and all 123 automated tests passed locally after integration.</p>
+      <p>I configured Docker to package the application, Gunicorn to serve Flask, and Traefik to route HTTPS traffic. GitHub Actions tested the integrated code and built and published the production image. Before updating production, I backed up the SQLite database and deployment configuration. After deploying the image, I checked container health, HTTPS, SQLite integrity, and the migration that added Needs follow-up to existing records.</p>
+      <p><a href="https://github.com/FangzeW1/Group-Customer-Studio/pull/10">Integration PR #10</a> · <a href="https://github.com/FangzeW1/Group-Customer-Studio/actions/runs/47753220781">Production image workflow</a></p>
+    </section>
+
+    <section class="section panel">
+      <h2>Limitations and remaining verification</h2>
+      <p>The application covers staff intake, review, decisions, and handoff using fictional data. Public rider intake, appointment booking, quotes, payments, and automatic messages are outside its scope.</p>
+      <p>The two peer review issues have documented retests. The project record still lists independent end-to-end verification as outstanding, including a classmate working through the handoff and a manual stop-and-restart check. The team still needs to record final approval and simulated-customer acceptance.</p>
+      <p><a href="https://github.com/FangzeW1/Group-Customer-Studio#current-project-status">Current project status</a> · <a href="https://github.com/FangzeW1/Group-Customer-Studio/blob/main/HANDOFF.md">Verification handoff</a></p>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap">Fangze Wang · Portfolio <a href="https://github.com/FangzeW1/portfolio-research">Site source</a> · Work in progress</div>
+  </footer>
+</body>
+</html>
