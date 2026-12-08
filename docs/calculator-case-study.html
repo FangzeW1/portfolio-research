@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="A case study of deploying a pinned calculator image on existing Docker and Traefik infrastructure.">
+  <title>Calculator deployment · Fangze Wang Portfolio</title>
+  <link rel="stylesheet" href="style.css?v=project-card-actions-2026-12-06"><script src="navigation.js?v=mobile-nav-2026-12-04" defer></script>
+<style>
+  a.button-link.project-try { background:var(--accent); border-color:var(--accent); color:var(--surface); }
+  a.button-link.project-try:hover { background:var(--accent-hover); border-color:var(--accent-hover); color:var(--surface); }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Main navigation">
+      <a class="brand" href="index.html">Fangze Wang <span>/ Portfolio</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="menu-toggle-label">Menu</span> <span aria-hidden="true">+</span></button>
+      <div class="links" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="projects.html" aria-current="page">Projects</a>
+        <a href="research.html">Research</a>
+        <a href="topics.html">Topics</a>
+        <a href="study.html">Study Lab</a>
+        <a href="career.html">Career research</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" tabindex="-1" class="wrap">
+    <div class="hero">
+      <div class="eyebrow">IS373 / Deployment case study</div>
+      <h1>Calculator on Docker + Traefik</h1>
+      <p class="lead">Deploying a published calculator image over HTTPS without disrupting existing services.</p>
+      <p class="meta"><a href="projects.html#calculator">← Projects</a> · Fangze Wang</p>
+      <div class="project-links">
+        <a class="button-link project-try" href="https://calc.fwang-is373.lol">Try it!</a>
+        <a class="button-link" href="https://github.com/FangzeW1/my-server-studio">View source</a>
+      </div>
+      <p class="meta">View source opens my deployment workflow repository, not the calculator application source.</p>
+    </div>
+    <section class="section panel">
+      <h2>Purpose and scope</h2>
+      <p>This IS373 Server Studio exercise used an existing Docker and Traefik host to launch a supplied, pinned calculator image at a new public hostname. The goal was to demonstrate a controlled deployment while preserving existing production and QA services. I did not write the calculator application or build a new server.</p>
+      <p><a href="https://github.com/FangzeW1/my-server-studio/blob/main/SPEC.md">Deployment specification</a> · <a href="https://github.com/kaw393939/is373_ci_cd">Upstream calculator application</a></p>
+    </section>
+    <section class="section panel">
+      <h2>Deployment architecture</h2>
+      <p>The Server Studio CLI runs on the laptop and transfers a scoped deployment bundle over SSH and SCP. Docker runs the pinned image on the existing host network. DNS directs visitors to the server, where Traefik matches the hostname, handles HTTPS, and routes requests to the calculator container.</p>
+      <p>The server does not need a GitHub key or a clone of the calculator source. The lesson uses a published image rather than a new source-to-production pipeline.</p>
+    </section>
+    <section class="section panel">
+      <h2>HTTPS troubleshooting</h2>
+      <p>The initial launch created the container but stopped because trusted HTTPS was not ready. With AI assistance, the calculator route was corrected to enable TLS and use the existing letsencrypt resolver. Only the calculator container was recreated; the proxy and neighboring applications were left unchanged.</p>
+      <p>A separate local DNS issue prevented the site from loading in my browser even though public DNS was correct. I switched Edge to Google DNS and successfully retried the application.</p>
+    </section>
+    <section class="section panel">
+      <h2>Verification results</h2>
+      <ul>
+        <li>Trusted HTTPS and the expected image identity were verified.</li>
+        <li>Multiplication of 6 × 7 returned 42 with HTTP 200; division by zero returned 400; numeric-string input returned 422.</li>
+        <li>Three unrelated containers retained their identity, state, and published ports. Production and QA both returned trusted HTTPS 200.</li>
+        <li>Local fast checks passed with 91 tests; two end-to-end tests were deselected because local Docker was unavailable. A recorded full PR CI run passed, including Docker and Chromium checks.</li>
+      </ul>
+      <p><a href="https://github.com/FangzeW1/my-server-studio/blob/main/studio/evidence.json">Sanitized verification evidence</a> · <a href="https://github.com/FangzeW1/my-server-studio/actions/runs/42328000591">Recorded CI run</a></p>
+    </section>
+    <section class="section panel">
+      <h2>My contribution and limitations</h2>
+      <p>I predicted the request path, reviewed the deployment scope, personally tested 6 × 7 in the browser, interpreted the results, and approved keeping the deployment. AI assisted with setup, inspection, launch, troubleshooting, and automated checks.</p>
+      <p>The checks establish specific working behaviors, not correctness for every possible input or security of the entire host. The TLS correction was made to the deployed configuration rather than the CLI template, so it must be retained if the deployment is regenerated.</p>
+      <p><a href="https://github.com/FangzeW1/my-server-studio/blob/main/LEARNING.md">Learning record</a> · <a href="https://github.com/FangzeW1/my-server-studio/issues/1">Deployment issue</a> · <a href="https://github.com/FangzeW1/my-server-studio/pull/2">Implementation PR</a></p>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap">Fangze Wang · Portfolio <a href="https://github.com/FangzeW1/portfolio-research">Site source</a> · Work in progress</div>
+  </footer>
+</body>
+</html>
