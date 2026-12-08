@@ -8,6 +8,23 @@
     <title>Contact · Fangze Wang Portfolio</title>
     <link rel="stylesheet" href="style.css?v=unified-nav-2026-12-08"><script src="navigation.js?v=unified-nav-2026-12-08" defer></script>
     <script src="contact.js" defer></script>
+<style>
+.contact-layout { display:grid; grid-template-columns:minmax(0, 1.5fr) minmax(0,1fr); gap:clamp(24px,5vw,80px); align-items:center; }
+.contact-layout .contact-panel { width:100%; min-width:0; box-sizing:border-box; }
+.correspondence { display:block; width:100%; max-width:440px; margin-inline:auto; pointer-events:none; }
+.correspondence-orbit { transform-origin:140px 145px; animation:correspondence-spin 90s linear infinite; }
+.correspondence-orbit.reverse { animation-duration:125s; animation-direction:reverse; }
+@keyframes correspondence-spin { to { transform:rotate(360deg); } }
+@media(max-width:850px) {
+.contact-layout { display:contents; }
+.contact-layout .correspondence { position:absolute; width:clamp(80px,24%,140px); right:0; top:0; }
+.contact-page { position:relative; }
+.contact-page > .hero { position:relative; padding-right:0; }
+.contact-page > .hero > h1,.contact-page > .hero > .eyebrow { max-width:72%; }
+.contact-layout .correspondence { top:28px; right:16px; }
+}
+@media(prefers-reduced-motion:reduce) { .correspondence-orbit { animation:none; } }
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -25,7 +42,7 @@
 </nav>
     </header>
 
-    <main id="main-content" tabindex="-1" class="wrap">
+    <main id="main-content" tabindex="-1" class="wrap contact-page">
         <div class="hero">
             <div class="eyebrow">Portfolio / Contact</div>
             <h1>Request contact</h1>
@@ -36,6 +53,7 @@
             </p>
         </div>
 
+        <div class="contact-layout">
         <section class="section panel contact-panel">
             <h2>Contact request form</h2>
             <p class="meta">Fields marked with * are required.</p>
@@ -125,6 +143,13 @@
                    role="status" aria-live="polite"></p>
             </form>
         </section>
+        <svg class="correspondence" viewBox="0 0 280 320" aria-hidden="true" focusable="false">
+<g fill="none" stroke="#B38B35" stroke-width=".7" opacity=".7"><circle cx="140" cy="145" r="45"/><circle cx="140" cy="145" r="75" stroke-dasharray="2 5"/><circle cx="140" cy="145" r="105"/><circle cx="140" cy="145" r="125" stroke-dasharray="2 5"/><path d="M140 33V22" transform="rotate(0 140 145)"/><path d="M140 33V28" transform="rotate(7.5 140 145)"/><path d="M140 33V28" transform="rotate(15 140 145)"/><path d="M140 33V28" transform="rotate(22.5 140 145)"/><path d="M140 33V22" transform="rotate(30 140 145)"/><path d="M140 33V28" transform="rotate(37.5 140 145)"/><path d="M140 33V28" transform="rotate(45 140 145)"/><path d="M140 33V28" transform="rotate(52.5 140 145)"/><path d="M140 33V22" transform="rotate(60 140 145)"/><path d="M140 33V28" transform="rotate(67.5 140 145)"/><path d="M140 33V28" transform="rotate(75 140 145)"/><path d="M140 33V28" transform="rotate(82.5 140 145)"/><path d="M140 33V22" transform="rotate(90 140 145)"/><path d="M140 33V28" transform="rotate(97.5 140 145)"/><path d="M140 33V28" transform="rotate(105 140 145)"/><path d="M140 33V28" transform="rotate(112.5 140 145)"/><path d="M140 33V22" transform="rotate(120 140 145)"/><path d="M140 33V28" transform="rotate(127.5 140 145)"/><path d="M140 33V28" transform="rotate(135 140 145)"/><path d="M140 33V28" transform="rotate(142.5 140 145)"/><path d="M140 33V22" transform="rotate(150 140 145)"/><path d="M140 33V28" transform="rotate(157.5 140 145)"/><path d="M140 33V28" transform="rotate(165 140 145)"/><path d="M140 33V28" transform="rotate(172.5 140 145)"/><path d="M140 33V22" transform="rotate(180 140 145)"/><path d="M140 33V28" transform="rotate(187.5 140 145)"/><path d="M140 33V28" transform="rotate(195 140 145)"/><path d="M140 33V28" transform="rotate(202.5 140 145)"/><path d="M140 33V22" transform="rotate(210 140 145)"/><path d="M140 33V28" transform="rotate(217.5 140 145)"/><path d="M140 33V28" transform="rotate(225 140 145)"/><path d="M140 33V28" transform="rotate(232.5 140 145)"/><path d="M140 33V22" transform="rotate(240 140 145)"/><path d="M140 33V28" transform="rotate(247.5 140 145)"/><path d="M140 33V28" transform="rotate(255 140 145)"/><path d="M140 33V28" transform="rotate(262.5 140 145)"/><path d="M140 33V22" transform="rotate(270 140 145)"/><path d="M140 33V28" transform="rotate(277.5 140 145)"/><path d="M140 33V28" transform="rotate(285 140 145)"/><path d="M140 33V28" transform="rotate(292.5 140 145)"/><path d="M140 33V22" transform="rotate(300 140 145)"/><path d="M140 33V28" transform="rotate(307.5 140 145)"/><path d="M140 33V28" transform="rotate(315 140 145)"/><path d="M140 33V28" transform="rotate(322.5 140 145)"/><path d="M140 33V22" transform="rotate(330 140 145)"/><path d="M140 33V28" transform="rotate(337.5 140 145)"/><path d="M140 33V28" transform="rotate(345 140 145)"/><path d="M140 33V28" transform="rotate(352.5 140 145)"/><path d="M140 8V282 M3 145H277" stroke-dasharray="3 6"/></g>
+<g class="correspondence-orbit" fill="none" stroke="#A05236"><ellipse cx="140" cy="145" rx="105" ry="38" transform="rotate(-40 140 145)"/><circle cx="220.435" cy="77.507" r="3.5" fill="#25354B" stroke="none"/></g>
+<g class="correspondence-orbit reverse" fill="none" stroke="#A05236"><ellipse cx="140" cy="145" rx="105" ry="38" transform="rotate(40 140 145)"/><circle cx="59.565" cy="77.507" r="3.5" fill="#A05236" stroke="none"/></g>
+<circle cx="140" cy="145" r="31" fill="#F5F0E6" stroke="#A05236"/><rect x="120" y="132" width="40" height="26" rx="1" fill="none" stroke="#A05236" stroke-width="1.4"/><path d="M120 132L140 148L160 132 M120 158L134 144 M160 158L146 144" fill="none" stroke="#A05236" stroke-width="1.2"/>
+<g stroke="#B38B35" stroke-width=".8"><path d="M21 35h8 M25 31v8"/><path d="M246 50h8 M250 46v8"/><path d="M16 255h8 M20 251v8"/><path d="M251 240h8 M255 236v8"/><path d="M76 290h8 M80 286v8"/><path d="M206 285h8 M210 281v8"/></g><text x="140" y="306" font-size="8" letter-spacing="3" fill="#806747" text-anchor="middle" font-family="monospace">CORRESPONDENCE</text></svg>
+        </div>
     </main>
 
     <footer class="footer">
