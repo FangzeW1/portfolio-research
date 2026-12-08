@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="A document-grounded technical knowledge explorer for portfolio projects.">
+  <title>RAG Chatbot case study · Fangze Wang Portfolio</title>
+  <link rel="stylesheet" href="style.css?v=project-card-actions-2026-12-06"><script src="navigation.js?v=mobile-nav-2026-12-04" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Main navigation">
+      <a class="brand" href="index.html">Fangze Wang <span>/ Portfolio</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="menu-toggle-label">Menu</span> <span aria-hidden="true">+</span></button>
+      <div class="links" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="projects.html" aria-current="page">Projects</a>
+        <a href="research.html">Research</a>
+        <a href="topics.html">Topics</a>
+        <a href="study.html">Study Lab</a>
+        <a href="career.html">Career research</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" tabindex="-1" class="wrap">
+    <div class="hero">
+      <div class="eyebrow">IS373 individual project / case study</div>
+      <h1>RAG Chatbot</h1>
+      <p class="lead">A document-grounded technical knowledge explorer for portfolio projects.</p>
+      <p class="meta"><a href="projects.html#rag">← Projects</a> · Fangze Wang</p>
+      <div class="project-links">
+        <a class="button-link" href="https://rag.fwang-is373.lol/">Launch application</a>
+        <a href="https://github.com/FangzeW1/is373-rag-prototype">View source</a>
+        <a href="rag-chatbot.html#rag-walkthrough">Screenshot walkthrough</a>
+      </div>
+    </div>
+    <section class="section panel">
+      <h2>Overview</h2>
+      <p><strong>Course:</strong> IS373 | <strong>Role:</strong> Sole developer</p>
+    </section>
+    <section class="section panel">
+      <h2>Problem and solution</h2>
+      <p>Technical information about software projects is often scattered across documents. I built a retrieval-augmented generation (RAG) chatbot that searches my portfolio documentation before answering. Visitors can expand the retrieved passages and open the full source documents.</p>
+      <p>The project began as a local research prototype using TaskNest documentation. The hosted application uses a portfolio knowledge base covering architecture, deployment, testing, and limitations. The <a href="https://github.com/FangzeW1/is373-rag-prototype/blob/main/research/evaluation.md">TaskNest evaluation</a> records manual checks on the original corpus.</p>
+    </section>
+    <section class="section panel">
+      <h2>Implementation and design decisions</h2>
+      <p>Next.js provides the interface and API. The ingestion script splits Markdown by section and uses MiniLM to convert passages into numerical representations called embeddings. LanceDB finds up to eight nearby candidates for each question, and the API sends up to five distinct passages to Groq for answer generation.</p>
+      <p>Vector search helps match questions to passages even when the wording differs. Embedded LanceDB avoids a separate database server. Docker packages the app for DigitalOcean, Traefik handles HTTPS, and GitHub Actions tests, builds, and publishes the container image.</p>
+    </section>
+    <section class="section panel">
+      <h2>My contribution and verification</h2>
+      <p>I built the retrieval system, interface, deployment, and portfolio integration. ChatGPT and Codex assisted with implementation, documentation, and troubleshooting. I reviewed changes and checked retrieval and the evidence display, as illustrated in the walkthrough. The repository includes automated tests for chunking and response-stream handling. All 11 local automated tests passed during the December 6, 2026 documentation review. Classmates contributed through peer review.</p>
+    </section>
+    <section class="section panel">
+      <h2>Improve and hand off</h2>
+      <ul>
+        <li>A reviewer asked for a walkthrough. I added screenshots showing an answer, its retrieved evidence, and how the app handles an unsupported question. <a href="https://github.com/FangzeW1/is373-rag-prototype/issues/2#issuecomment-6955527045">Issue #2 follow-up</a></li>
+        <li>Reviewers flagged missing tests in CI, outdated README wording, an unlabeled question field, and partial answers that appeared complete. I added tests before image publishing, clarified the README’s historical context, added a persistent field label, and required stream completion before displaying an answer. <a href="https://github.com/FangzeW1/is373-rag-prototype/issues/10">CI #10</a>, <a href="https://github.com/FangzeW1/is373-rag-prototype/issues/11">README #11</a>, <a href="https://github.com/FangzeW1/is373-rag-prototype/issues/12">Accessibility #12</a>, <a href="https://github.com/FangzeW1/is373-rag-prototype/issues/13">Streaming #13</a>, <a href="https://github.com/FangzeW1/is373-rag-prototype/pull/14">Merged PR #14</a></li>
+      </ul>
+      <p>Successful peer retesting has yet to be confirmed.</p>
+      <p>The <a href="https://github.com/FangzeW1/is373-rag-prototype/blob/main/README.md#run-locally">local setup instructions</a> explain how to run the app. The <a href="rag-chatbot.html#rag-walkthrough">portfolio walkthrough</a> shows what visitors can try.</p>
+    </section>
+    <section class="section panel">
+      <h2>Limitations and future improvements</h2>
+      <p>Answer quality depends on the coverage and accuracy of the source documents. Retrieved passages help visitors check an answer, but individual claims can still be unsupported. I would expand documentation coverage and test answer accuracy systematically on the current corpus.</p>
+    </section>
+    <section class="section panel">
+      <h2>Evidence</h2>
+      <ul>
+        <li><a href="https://rag.fwang-is373.lol">Hosted chatbot</a></li>
+        <li><a href="https://fangzew1.github.io/portfolio-research/rag-chatbot.html">Portfolio walkthrough and screenshots</a></li>
+        <li><a href="https://github.com/FangzeW1/is373-rag-prototype/blob/main/chat/">Application source</a> and <a href="https://github.com/FangzeW1/is373-rag-prototype/blob/main/documents/">current knowledge base</a></li>
+        <li><a href="https://github.com/FangzeW1/is373-rag-prototype/blob/main/research/RAG-PLAN-EVIDENCE.md">Historical research and design decisions</a></li>
+        <li><a href="https://github.com/FangzeW1/is373-rag-prototype/actions">Automated checks</a></li>
+      </ul>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap">Fangze Wang · Portfolio <a href="https://github.com/FangzeW1/portfolio-research">Site source</a> · Work in progress</div>
+  </footer>
+</body>
+</html>
