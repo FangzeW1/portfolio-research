@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Technical topics, interactive study exercises, career research, and planning notes by Fangze Wang.">
-  <title>Persistence and database design · Fangze Wang Portfolio</title>
+  <title>Persistence and Database Design · Fangze Wang Portfolio</title>
   <link rel="stylesheet" href="style.css?v=unified-nav-2026-12-08"><script src="navigation.js?v=unified-nav-2026-12-08" defer></script>
 </head><body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -22,7 +22,7 @@
 </nav>
   </header>
 
-<main id="main-content" tabindex="-1" class="wrap"><div class="hero"><div class="eyebrow">Research / archived notes</div><h1>Persistence and database design</h1><p class="lead">SQLite and durable application records.</p><p class="meta"><a href="research.html">← All research</a></p></div><section class="section panel"><p class="meta">Research prepared November 11, 2026; documentation reviewed November 12, 2026. <a href="https://fangzew1.github.io/is218-creative-plan/research.html">Original research record</a>.</p><p>These notes originated in the proposed TaskNest student task organizer. Design choices and planned checks are proposals, not implemented results.</p>
+<main id="main-content" tabindex="-1" class="wrap"><div class="hero"><div class="eyebrow">Research / engineering</div><h1>Persistence and Database Design</h1><p class="lead">SQLite, transactions, database constraints, and durable application records.</p><p class="meta"><a href="research.html">← All research</a> · Updated December 8, 2026</p></div><section class="section panel"><h2>Relational persistence in practice</h2><p>SQLite is an embedded relational database, not a vector or graph database. Tables, keys, constraints, and transactions support structured application records without a separate database server. ATLAS uses SQLite for account and saved-opportunity data; Bench &amp; Bolt uses it for repair inquiries.</p><p>Transactions group related writes so an invalid operation can be rolled back rather than leaving a partial update. Application validation provides useful feedback, while database constraints and triggers defend data integrity even when writes bypass the application.</p><h3>A concrete peer-review lesson</h3><p>In <a href="bench-bolt.html">Bench &amp; Bolt</a>, peer review identified direct database writes that could bypass Python text checks. SQLite triggers were added to reject invalid inserts and updates, and tests checked boundary values and preservation of existing records.</p><h3>Persistence across deployments</h3><p>A database file inside a container's writable layer may survive a stop and start of that container but can disappear when the container is removed or replaced. A mounted persistent volume separates the data lifecycle from the image lifecycle. Backups, migration checks, and integrity checks remain necessary. Bench &amp; Bolt's deployment used backups and integrity checks; the case study records independent restart verification as outstanding.</p><p>References: <a href="https://www.sqlite.org/lang_transaction.html">SQLite transactions</a> · <a href="https://www.sqlite.org/lang_createtrigger.html">SQLite triggers</a> · <a href="https://github.com/FangzeW1/Group-Customer-Studio/issues/7">Database review</a>.</p></section><section class="section panel"><details><summary>Original November research and sources</summary><p class="meta">Research prepared November 11, 2026; documentation reviewed November 12, 2026. <a href="https://fangzew1.github.io/is218-creative-plan/research.html">Original research record</a>.</p><p>These notes originated in the proposed TaskNest student task organizer. Design choices and planned checks are proposals, not implemented results.</p>
 
 
 <p><strong>Question:</strong> How should assignments remain saved between sessions?</p>
@@ -32,7 +32,7 @@
 <p><strong>Alternatives:</strong> In-memory lists versus SQLite persistence.</p>
 <p><strong>Choice:</strong> SQLite because saved records must survive application restarts.</p>
 <p><strong>Planned check:</strong> Create a task, restart the application, and confirm it remains available.</p>
-</section></main>  <footer class="footer">
+</details></section></main>  <footer class="footer">
     <div class="wrap">
       <span>Fangze Wang · Portfolio</span>
       <a href="index.html">Back to home ↑</a>

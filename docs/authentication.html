@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Technical topics, interactive study exercises, career research, and planning notes by Fangze Wang.">
-  <title>Authentication and security · Fangze Wang Portfolio</title>
+  <title>Authentication and Security · Fangze Wang Portfolio</title>
   <link rel="stylesheet" href="style.css?v=unified-nav-2026-12-08"><script src="navigation.js?v=unified-nav-2026-12-08" defer></script>
 </head><body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -22,7 +22,7 @@
 </nav>
   </header>
 
-<main id="main-content" tabindex="-1" class="wrap"><div class="hero"><div class="eyebrow">Research / archived notes</div><h1>Authentication and security</h1><p class="lead">Password storage, sessions, and ownership checks.</p><p class="meta"><a href="research.html">← All research</a></p></div><section class="section panel"><p class="meta">Research prepared November 11, 2026; documentation reviewed November 12, 2026. <a href="https://fangzew1.github.io/is218-creative-plan/research.html">Original research record</a>.</p><p>These notes originated in the proposed TaskNest student task organizer. Design choices and planned checks are proposals, not implemented results.</p>
+<main id="main-content" tabindex="-1" class="wrap"><div class="hero"><div class="eyebrow">Research / engineering</div><h1>Authentication and Security</h1><p class="lead">Authentication, authorization, sessions, CSRF protection, and login throttling.</p><p class="meta"><a href="research.html">← All research</a> · Updated December 8, 2026</p></div><section class="section panel"><h2>Authentication versus authorization</h2><p>Authentication establishes identity; authorization determines which records and actions that identity may access. Passwords should be handled by established libraries using appropriate password hashing, not stored as plaintext. Session cookies carry session information or an identifier; the server must validate access on every protected request.</p><h2>Two approaches in practice</h2><p>In <a href="atlas-case-study.html">ATLAS</a>, Better Auth handles account registration, sign-in, and sessions, while the application restricts saved opportunities to their owners. Email ownership verification and password recovery are not available in the documented release.</p><p>In <a href="bench-bolt.html">Bench &amp; Bolt</a>, Flask sessions support a single coordinator account. Protected routes enforce access on the server, CSRF checks protect form writes, and SQLite-backed login throttling persists across restarts. CSRF tokens address forged requests from another site; cookie flags such as HttpOnly, Secure, and SameSite provide complementary protections, not replacements for authorization.</p><p>Test signed-out requests, invalid credentials, missing or invalid CSRF tokens, and attempts to access another account's records where applicable. These are different failure modes.</p><p>References: <a href="https://www.better-auth.com/docs">Better Auth</a> · <a href="https://flask.palletsprojects.com/en/stable/">Flask</a> · <a href="https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html">OWASP CSRF guidance</a>.</p></section><section class="section panel"><details><summary>Original November research and sources</summary><p class="meta">Research prepared November 11, 2026; documentation reviewed November 12, 2026. <a href="https://fangzew1.github.io/is218-creative-plan/research.html">Original research record</a>.</p><p>These notes originated in the proposed TaskNest student task organizer. Design choices and planned checks are proposals, not implemented results.</p>
 
 <p><strong>Question:</strong> How can TaskNest protect private student records?</p>
 <p><strong>Source:</strong> <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html">OWASP Authentication Cheat Sheet</a>.</p>
@@ -31,7 +31,7 @@
 <p><strong>Alternatives:</strong> Custom authentication versus a framework-supported approach.</p>
 <p><strong>Choice:</strong> Use established security libraries rather than inventing password storage or session mechanisms.</p>
 <p><strong>Planned check:</strong> Test invalid login and cross-account access denial.</p>
-<p><strong>Additional security references:</strong> <a href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html">Password Storage Cheat Sheet</a> and <a href="https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html">Session Management Cheat Sheet</a>.</p></section></main>  <footer class="footer">
+<p><strong>Additional security references:</strong> <a href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html">Password Storage Cheat Sheet</a> and <a href="https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html">Session Management Cheat Sheet</a>.</p></details></section></main>  <footer class="footer">
     <div class="wrap">
       <span>Fangze Wang · Portfolio</span>
       <a href="index.html">Back to home ↑</a>
