@@ -17,7 +17,7 @@
 }
 
 .home-hero.home-hero-intro { position: relative; isolation: isolate; }
-.hero-sky-pattern { position: absolute; height: auto; opacity: 1; pointer-events: none; z-index: -1; }
+.hero-sky-pattern { visibility: hidden; position: absolute; height: auto; opacity: 1; pointer-events: none; z-index: -1; }
 @media (max-width: 900px) { .hero-sky-pattern { display: none; } }
 @media (min-width: 1100px) {
   .hero-sky-pattern { margin-left: 0; }
@@ -580,7 +580,9 @@ main { overflow-x: clip; }
  if (!hero) return;
  const stars = [...hero.querySelectorAll('.hero-sky-pattern')];
  const protectedAreas = [...hero.children].filter(e => e.tagName !== 'SCRIPT' && !e.classList.contains('hero-sky-pattern'));
+ let ready = false;
  function clearContent() {
+   if (!ready) return;
    const bounds = protectedAreas.map(e => {
      const b = e.getBoundingClientRect();
      if (e.classList.contains('home-hero-visual')) return {left:b.left+Math.min(35,b.width*.05),right:b.right-Math.min(35,b.width*.05),top:b.top+Math.min(65,b.height*.09),bottom:b.bottom-Math.min(65,b.height*.09)};
@@ -595,9 +597,10 @@ main { overflow-x: clip; }
      if (!hide) shown.push(b);
    }
  }
- clearContent();
+ const reveal = () => { ready = true; clearContent(); };
+ if (document.fonts) document.fonts.ready.then(reveal, reveal);
+ else reveal();
  window.addEventListener('resize',clearContent);
- if (document.fonts) document.fonts.ready.then(clearContent);
  if (window.ResizeObserver) new ResizeObserver(clearContent).observe(hero);
 })();
 </script>
