@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Technical topics, interactive study exercises, career research, and planning notes by Fangze Wang.">
+  <title>Backend architecture · Fangze Wang Portfolio</title>
+  <link rel="stylesheet" href="style.css?v=mobile-nav-2026-12-04"><script src="navigation.js?v=mobile-nav-2026-12-04" defer></script>
+</head><body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Main navigation">
+  <a class="brand" href="index.html">Fangze Wang <span>/ Portfolio</span></a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="menu-toggle-label">Menu</span> <span aria-hidden="true">+</span></button>
+  <div class="links" id="site-nav">
+    <a href="index.html">Home</a>
+    <a href="projects.html">Projects</a>
+    <a href="research.html" aria-current="page">Research</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</nav>
+  </header>
+
+<main id="main-content" tabindex="-1" class="wrap"><div class="hero"><div class="eyebrow">Research / archived notes</div><h1>Backend architecture</h1><p class="lead">Flask routes and service-layer design.</p><p class="meta"><a href="research.html">← All research</a></p></div><section class="section panel"><p class="meta">Research prepared November 11, 2026; documentation reviewed November 12, 2026. <a href="https://fangzew1.github.io/is218-creative-plan/research.html">Original research record</a>.</p><p>These notes originated in the proposed TaskNest student task organizer. Design choices and planned checks are proposals, not implemented results.</p>
+
+<p><strong>Question:</strong> Should task logic live directly inside Flask routes?</p>
+<p><strong>Source:</strong> <a href="https://flask.palletsprojects.com/en/stable/tutorial/">Flask Official Tutorial</a>.</p>
+<p><strong>Documented finding:</strong> Flask's official tutorial demonstrates routing, templates, authentication, and database integration. Flask permits different project layouts rather than requiring a specific service-layer design.</p>
+<p><strong>Interpretation:</strong> Separating routes from task services may improve maintainability.</p>
+<p><strong>Alternatives:</strong> Direct route-to-database code versus service/repository separation.</p>
+<p><strong>Choice:</strong> Try a service layer while avoiding unnecessary abstraction.</p>
+<p><strong>Planned experiment:</strong> Compare small implementations for duplication and testability.</p>
+</section></main>  <footer class="footer">
+    <div class="wrap">
+      <span>Fangze Wang · Portfolio</span>
+      <a href="index.html">Back to home ↑</a>
+    </div>
+  </footer>
+</body>
+</html>

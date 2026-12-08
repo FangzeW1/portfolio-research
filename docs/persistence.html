@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Technical topics, interactive study exercises, career research, and planning notes by Fangze Wang.">
+  <title>Persistence and database design · Fangze Wang Portfolio</title>
+  <link rel="stylesheet" href="style.css?v=mobile-nav-2026-12-04"><script src="navigation.js?v=mobile-nav-2026-12-04" defer></script>
+</head><body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Main navigation">
+  <a class="brand" href="index.html">Fangze Wang <span>/ Portfolio</span></a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="menu-toggle-label">Menu</span> <span aria-hidden="true">+</span></button>
+  <div class="links" id="site-nav">
+    <a href="index.html">Home</a>
+    <a href="projects.html">Projects</a>
+    <a href="research.html" aria-current="page">Research</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</nav>
+  </header>
+
+<main id="main-content" tabindex="-1" class="wrap"><div class="hero"><div class="eyebrow">Research / archived notes</div><h1>Persistence and database design</h1><p class="lead">SQLite and durable application records.</p><p class="meta"><a href="research.html">← All research</a></p></div><section class="section panel"><p class="meta">Research prepared November 11, 2026; documentation reviewed November 12, 2026. <a href="https://fangzew1.github.io/is218-creative-plan/research.html">Original research record</a>.</p><p>These notes originated in the proposed TaskNest student task organizer. Design choices and planned checks are proposals, not implemented results.</p>
+
+
+<p><strong>Question:</strong> How should assignments remain saved between sessions?</p>
+<p><strong>Source:</strong> <a href="https://www.sqlite.org/docs.html">SQLite Documentation</a>.</p>
+<p><strong>Documented finding:</strong> SQLite is an embedded relational database that can store data in files on disk. Flask's tutorial demonstrates SQLite in a small web application.</p>
+<p><strong>Interpretation:</strong> SQLite is a reasonable starting database for a bounded prototype.</p>
+<p><strong>Alternatives:</strong> In-memory lists versus SQLite persistence.</p>
+<p><strong>Choice:</strong> SQLite because saved records must survive application restarts.</p>
+<p><strong>Planned check:</strong> Create a task, restart the application, and confirm it remains available.</p>
+</section></main>  <footer class="footer">
+    <div class="wrap">
+      <span>Fangze Wang · Portfolio</span>
+      <a href="index.html">Back to home ↑</a>
+    </div>
+  </footer>
+</body>
+</html>

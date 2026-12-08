@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Technical topics, interactive study exercises, career research, and planning notes by Fangze Wang.">
+  <title>Authentication and security · Fangze Wang Portfolio</title>
+  <link rel="stylesheet" href="style.css?v=mobile-nav-2026-12-04"><script src="navigation.js?v=mobile-nav-2026-12-04" defer></script>
+</head><body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Main navigation">
+  <a class="brand" href="index.html">Fangze Wang <span>/ Portfolio</span></a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="menu-toggle-label">Menu</span> <span aria-hidden="true">+</span></button>
+  <div class="links" id="site-nav">
+    <a href="index.html">Home</a>
+    <a href="projects.html">Projects</a>
+    <a href="research.html" aria-current="page">Research</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</nav>
+  </header>
+
+<main id="main-content" tabindex="-1" class="wrap"><div class="hero"><div class="eyebrow">Research / archived notes</div><h1>Authentication and security</h1><p class="lead">Password storage, sessions, and ownership checks.</p><p class="meta"><a href="research.html">← All research</a></p></div><section class="section panel"><p class="meta">Research prepared November 11, 2026; documentation reviewed November 12, 2026. <a href="https://fangzew1.github.io/is218-creative-plan/research.html">Original research record</a>.</p><p>These notes originated in the proposed TaskNest student task organizer. Design choices and planned checks are proposals, not implemented results.</p>
+
+<p><strong>Question:</strong> How can TaskNest protect private student records?</p>
+<p><strong>Source:</strong> <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html">OWASP Authentication Cheat Sheet</a>.</p>
+<p><strong>Documented finding:</strong> OWASP recommends secure password hashing and appropriate session protections. These are requirements to consider, not evidence that TaskNest already implements them.</p>
+<p><strong>Interpretation:</strong> TaskNest should use password hashing, authenticated sessions, and server-side ownership checks.</p>
+<p><strong>Alternatives:</strong> Custom authentication versus a framework-supported approach.</p>
+<p><strong>Choice:</strong> Use established security libraries rather than inventing password storage or session mechanisms.</p>
+<p><strong>Planned check:</strong> Test invalid login and cross-account access denial.</p>
+<p><strong>Additional security references:</strong> <a href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html">Password Storage Cheat Sheet</a> and <a href="https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html">Session Management Cheat Sheet</a>.</p></section></main>  <footer class="footer">
+    <div class="wrap">
+      <span>Fangze Wang · Portfolio</span>
+      <a href="index.html">Back to home ↑</a>
+    </div>
+  </footer>
+</body>
+</html>
