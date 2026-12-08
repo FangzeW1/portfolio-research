@@ -1602,7 +1602,13 @@ a.button-link:hover {
 .site-header .links { border-top-color: #947563; }
 .site-header .js .menu-toggle, .js .site-header .menu-toggle { background: #604536; color: #fff8ef; border-color: #e0c4ad; }
 .js .site-header .menu-toggle:hover { background: #755544; border-color: #f5cba7; }
-@media (max-width: 900px) { .site-header .links a { border-bottom-color: #947563; } .site-header .links a[aria-current="page"], .site-header .links a:hover { border-bottom-color: #e9b991; } }
+@media (max-width: 900px) {
+  .site-header .links { background: #f5f1e8; }
+  .site-header .links a { color: #604536; border-bottom-color: #b7a394; }
+  .site-header .links a[aria-current="page"] { color: #8b4028; background: #ede2d3; font-weight: 700; border-bottom-color: #a05236; }
+  .site-header .links a:hover { color: #8b4028; background: #ede2d3; border-bottom-color: #a05236; }
+  .site-header .links a:focus-visible { outline-color: #8b4028; outline-offset: -3px; }
+}
 
 
 /* Project action alignment, pending applications, and availability explanation. */
