@@ -1,7 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 440">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-35 -25 550 490">
 <style>
 .orbit { transform-origin: 240px 220px; animation: revolve var(--orbit-duration, 100s) linear infinite; }
 .upright { animation: counter var(--orbit-duration, 100s) linear infinite; }
+.orbit.retrograde, .orbit.retrograde .upright { animation-direction: reverse; }
 @keyframes revolve { to { transform: rotate(360deg); } }
 @keyframes counter { to { transform: rotate(-360deg); } }
 .dot { animation: twinkle 5s ease-in-out infinite alternate; }
@@ -10,11 +11,11 @@
 </style>
 <g fill="none" stroke="#B5A18D" stroke-width=".75" opacity=".65">
 <circle cx="240" cy="220" r="66" />
-<circle cx="240" cy="220" r="86" stroke-dasharray="2 5"/>
-<circle cx="240" cy="220" r="106" />
-<circle cx="240" cy="220" r="126" stroke-dasharray="2 5"/>
-<circle cx="240" cy="220" r="146" />
-<circle cx="240" cy="220" r="166" stroke-dasharray="2 5"/>
+<circle cx="240" cy="220" r="92" stroke-dasharray="2 5"/>
+<circle cx="240" cy="220" r="118" />
+<circle cx="240" cy="220" r="144" stroke-dasharray="2 5"/>
+<circle cx="240" cy="220" r="170" />
+<circle cx="240" cy="220" r="196" stroke-dasharray="2 5"/>
 </g>
 <g fill="#A05236">
 <circle class="dot" cx="55" cy="80" r="1.8" opacity=".6" style="animation-delay:-0s;animation-duration:4s"/>
@@ -31,26 +32,26 @@
 <text x="240" y="227" text-anchor="middle" font-family="Georgia, serif" font-size="23" fill="#594336">FW</text>
 <g class="orbit" style="--orbit-duration:80s"><g transform="translate(193.331 173.331)"><g class="upright" style="transform-origin:0px 0px">
 <circle r="10" fill="#F5EFE5" stroke="#A05236" stroke-width=".8"/><circle r="5" fill="#A05236"/>
-<text y="-24" font-size="9" font-family="monospace" fill="#705747" text-anchor="middle" paint-order="stroke" stroke="#F5EFE5" stroke-width="3" stroke-linejoin="round"><tspan x="0" dy="0">WEB</tspan><tspan x="0" dy="11">DEVELOPMENT</tspan></text>
+<text y="-16" font-size="9" font-family="monospace" fill="#705747" text-anchor="middle" paint-order="stroke" stroke="#F5EFE5" stroke-width="3" stroke-linejoin="round">WEB DEVELOPMENT</text>
 </g></g></g>
-<g class="orbit" style="--orbit-duration:88s"><g transform="translate(295.280 154.120)"><g class="upright" style="transform-origin:0px 0px">
+<g class="orbit" style="--orbit-duration:88s"><g transform="translate(299.136 149.524)"><g class="upright" style="transform-origin:0px 0px">
 <circle r="10" fill="#F5EFE5" stroke="#A05236" stroke-width=".8"/><circle r="5" fill="#A05236"/>
-<text y="-24" font-size="9" font-family="monospace" fill="#705747" text-anchor="middle" paint-order="stroke" stroke="#F5EFE5" stroke-width="3" stroke-linejoin="round"><tspan x="0" dy="0">AI</tspan><tspan x="0" dy="11">APPLICATIONS</tspan></text>
+<text y="-16" font-size="9" font-family="monospace" fill="#705747" text-anchor="middle" paint-order="stroke" stroke="#F5EFE5" stroke-width="3" stroke-linejoin="round">AI APPLICATIONS</text>
 </g></g></g>
-<g class="orbit" style="--orbit-duration:96s"><g transform="translate(346.000 220.000)"><g class="upright" style="transform-origin:0px 0px">
+<g class="orbit" style="--orbit-duration:96s"><g transform="translate(358.000 220.000)"><g class="upright" style="transform-origin:0px 0px">
 <circle r="10" fill="#F5EFE5" stroke="#A05236" stroke-width=".8"/><circle r="5" fill="#A05236"/>
-<text y="-24" font-size="9" font-family="monospace" fill="#705747" text-anchor="middle" paint-order="stroke" stroke="#F5EFE5" stroke-width="3" stroke-linejoin="round"><tspan x="0" dy="0">RETRIEVAL</tspan><tspan x="0" dy="11">SYSTEMS</tspan></text>
+<text y="-16" font-size="9" font-family="monospace" fill="#705747" text-anchor="middle" paint-order="stroke" stroke="#F5EFE5" stroke-width="3" stroke-linejoin="round">RETRIEVAL SYSTEMS</text>
 </g></g></g>
-<g class="orbit" style="--orbit-duration:104s"><g transform="translate(324.310 313.636)"><g class="upright" style="transform-origin:0px 0px">
+<g class="orbit" style="--orbit-duration:104s"><g transform="translate(336.355 327.013)"><g class="upright" style="transform-origin:0px 0px">
 <circle r="10" fill="#F5EFE5" stroke="#A05236" stroke-width=".8"/><circle r="5" fill="#A05236"/>
-<text y="-24" font-size="9" font-family="monospace" fill="#705747" text-anchor="middle" paint-order="stroke" stroke="#F5EFE5" stroke-width="3" stroke-linejoin="round"><tspan x="0" dy="0">INFRASTRUCTURE</tspan></text>
+<text y="-16" font-size="9" font-family="monospace" fill="#705747" text-anchor="middle" paint-order="stroke" stroke="#F5EFE5" stroke-width="3" stroke-linejoin="round">INFRASTRUCTURE</text>
 </g></g></g>
-<g class="orbit" style="--orbit-duration:112s"><g transform="translate(146.153 331.842)"><g class="upright" style="transform-origin:0px 0px">
+<g class="orbit retrograde" style="--orbit-duration:112s"><g transform="translate(70.000 220.000)"><g class="upright" style="transform-origin:0px 0px">
 <circle r="10" fill="#F5EFE5" stroke="#A05236" stroke-width=".8"/><circle r="5" fill="#A05236"/>
-<text y="-24" font-size="9" font-family="monospace" fill="#705747" text-anchor="middle" paint-order="stroke" stroke="#F5EFE5" stroke-width="3" stroke-linejoin="round"><tspan x="0" dy="0">TESTING &amp;</tspan><tspan x="0" dy="11">RELIABILITY</tspan></text>
+<text y="-16" font-size="9" font-family="monospace" fill="#705747" text-anchor="middle" paint-order="stroke" stroke="#F5EFE5" stroke-width="3" stroke-linejoin="round">CAREER EXPLORATION</text>
 </g></g></g>
-<g class="orbit" style="--orbit-duration:120s"><g transform="translate(74.000 220.000)"><g class="upright" style="transform-origin:0px 0px">
+<g class="orbit" style="--orbit-duration:120s"><g transform="translate(114.014 370.145)"><g class="upright" style="transform-origin:0px 0px">
 <circle r="10" fill="#F5EFE5" stroke="#A05236" stroke-width=".8"/><circle r="5" fill="#A05236"/>
-<text y="-24" font-size="9" font-family="monospace" fill="#705747" text-anchor="middle" paint-order="stroke" stroke="#F5EFE5" stroke-width="3" stroke-linejoin="round"><tspan x="0" dy="0">CAREER</tspan><tspan x="0" dy="11">EXPLORATION</tspan></text>
+<text y="-16" font-size="9" font-family="monospace" fill="#705747" text-anchor="middle" paint-order="stroke" stroke="#F5EFE5" stroke-width="3" stroke-linejoin="round">TESTING &amp; RELIABILITY</text>
 </g></g></g>
 </svg>
