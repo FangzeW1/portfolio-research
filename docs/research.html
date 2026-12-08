@@ -20,7 +20,7 @@
   .research-catalogue { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:20px; }
   .research-entry { display:flex; flex-direction:column; align-items:flex-start; min-width:0; padding:16px 20px; border:1px solid var(--line); background:var(--surface); }
   .research-entry .eyebrow { margin:0 0 5px; color:#805E24; }
-  .research-entry h2 { font-size:clamp(1.2rem,1.8vw,1.5rem); margin:0 0 6px; }
+  .research-entry h3 { font-size:clamp(1.2rem,1.8vw,1.5rem); margin:0 0 6px; }
   .research-entry p:not(.eyebrow) { color:var(--muted); margin:0 0 12px; }
   .research-entry .button-link { margin-top:auto; min-height:44px; }
   @media(max-width:850px) {
@@ -34,8 +34,8 @@
   }
   @media(prefers-reduced-motion:reduce) { .research-ring,.research-ring-reverse { animation:none; } }
   .research-secondary { border-top:1px solid #A05236; margin-top:32px; padding-top:20px; }
-  .research-secondary > h2 { margin:0; }
-  .research-secondary .research-catalogue { margin-top:14px; }
+  .research-primary > h2, .research-secondary > h2 { margin:0; }
+  .research-primary .research-catalogue, .research-secondary .research-catalogue { margin-top:14px; }
 </style>
 </head>
 <body>
@@ -66,27 +66,41 @@
         <circle cx="80" cy="80" r="12" fill="#EDE2D3" stroke="#A05236"/><circle cx="80" cy="80" r="5" fill="#B38B35"/>
       </svg>
     </div>
-    <section class="section research-catalogue" aria-label="Research resources">
-      <article class="research-entry"><p class="eyebrow">Catalogue / 01</p><h2>RAG and Vector Search</h2><p>Embeddings, LanceDB, retrieval quality, source attribution, and grounded answers.</p><a class="button-link project-research" href="rag.html" aria-label="Read research: RAG and Vector Search">Read research</a></article>
-      <article class="research-entry"><p class="eyebrow">Catalogue / 02</p><h2>Model Context Protocol</h2><p>Connect AI applications to external tools and data.</p><a class="button-link project-research" href="mcp.html" aria-label="Read research: Model Context Protocol">Read research</a></article>
-      <article class="research-entry"><p class="eyebrow">Catalogue / 03</p><h2>Chat Completion APIs</h2><p>Model requests, streaming, structured responses, and evidence validation.</p><a class="button-link project-research" href="chat-apis.html" aria-label="Read research: Chat Completion APIs">Read research</a></article>
-      <article class="research-entry"><p class="eyebrow">Catalogue / 04</p><h2>Authentication and Security</h2><p>Authentication, authorization, sessions, CSRF protection, and login throttling.</p><a class="button-link project-research" href="authentication.html" aria-label="Read research: Authentication and Security">Read research</a></article>
-      <article class="research-entry"><p class="eyebrow">Catalogue / 05</p><h2>Persistence and Database Design</h2><p>SQLite, transactions, database constraints, and durable application records.</p><a class="button-link project-research" href="persistence.html" aria-label="Read research: Persistence and Database Design">Read research</a></article>
-      <article class="research-entry"><p class="eyebrow">Catalogue / 06</p><h2>Backend Architecture</h2><p>Flask, Next.js, request handling, service layers, and API boundaries.</p><a class="button-link project-research" href="backend-architecture.html" aria-label="Read research: Backend Architecture">Read research</a></article>
-      <article class="research-entry"><p class="eyebrow">Catalogue / 07</p><h2>Testing Strategy</h2><p>Automated testing with pytest, regression checks, CI, and independent peer review.</p><a class="button-link project-research" href="testing-strategy.html" aria-label="Read research: Testing Strategy">Read research</a></article>
-      <article class="research-entry"><p class="eyebrow">Catalogue / 08</p><h2>Containerization with Docker</h2><p>Images, containers, Dockerfiles, Compose, isolation, and persistent storage.</p><a class="button-link project-research" href="containerization.html" aria-label="Read research: Containerization with Docker">Read research</a></article>
-      <article class="research-entry"><p class="eyebrow">Catalogue / 09</p><h2>Hosting and Network Infrastructure</h2><p>DigitalOcean, DNS, reverse proxies, Traefik, HTTPS, and deployment verification.</p><a class="button-link project-research" href="hosting-infrastructure.html" aria-label="Read research: Hosting and Network Infrastructure">Read research</a></article>
-      <article class="research-entry"><p class="eyebrow">Catalogue / 10</p><h2>CI/CD and Software Supply Chains</h2><p>GitHub Actions, GHCR, image digests, vulnerability scanning, and release verification.</p><a class="button-link project-research" href="software-supply-chain.html" aria-label="Read research: CI/CD and Software Supply Chains">Read research</a></article>
-      <article class="research-entry"><p class="eyebrow">Catalogue / 11</p><h2>Data Ingestion and Information Retrieval</h2><p>External APIs, normalization, filtering, TF-IDF, source traceability, and freshness.</p><a class="button-link project-research" href="data-ingestion.html" aria-label="Read research: Data Ingestion and Information Retrieval">Read research</a></article>
-      <article class="research-entry"><p class="eyebrow">Catalogue / 12</p><h2>Version Control and Collaborative Development</h2><p>Git, branches, pull requests, merge conflicts, review evidence, and publication workflows.</p><a class="button-link project-research" href="version-control.html" aria-label="Read research: Version Control and Collaborative Development">Read research</a></article>
+    <section class="section research-primary" aria-labelledby="ai-retrieval-heading">
+      <h2 id="ai-retrieval-heading">AI &amp; Information Retrieval</h2>
+      <div class="research-catalogue">
+        <article class="research-entry"><p class="eyebrow">Catalogue / 01</p><h3>RAG and Vector Search</h3><p>Embeddings, LanceDB, retrieval quality, source attribution, and grounded answers.</p><a class="button-link project-research" href="rag.html" aria-label="Read research: RAG and Vector Search">Read research</a></article>
+        <article class="research-entry"><p class="eyebrow">Catalogue / 02</p><h3>Model Context Protocol</h3><p>Connect AI applications to external tools and data.</p><a class="button-link project-research" href="mcp.html" aria-label="Read research: Model Context Protocol">Read research</a></article>
+        <article class="research-entry"><p class="eyebrow">Catalogue / 03</p><h3>Chat Completion APIs</h3><p>Model requests, streaming, structured responses, and evidence validation.</p><a class="button-link project-research" href="chat-apis.html" aria-label="Read research: Chat Completion APIs">Read research</a></article>
+        <article class="research-entry"><p class="eyebrow">Catalogue / 04</p><h3>Data Ingestion and Information Retrieval</h3><p>External APIs, normalization, filtering, TF-IDF, source traceability, and freshness.</p><a class="button-link project-research" href="data-ingestion.html" aria-label="Read research: Data Ingestion and Information Retrieval">Read research</a></article>
+      </div>
+    </section>
+    <section class="section research-secondary" aria-labelledby="application-engineering-heading">
+      <h2 id="application-engineering-heading">Application Engineering</h2>
+      <div class="research-catalogue">
+        <article class="research-entry"><p class="eyebrow">Catalogue / 05</p><h3>Backend Architecture</h3><p>Flask, Next.js, request handling, service layers, and API boundaries.</p><a class="button-link project-research" href="backend-architecture.html" aria-label="Read research: Backend Architecture">Read research</a></article>
+        <article class="research-entry"><p class="eyebrow">Catalogue / 06</p><h3>Authentication and Security</h3><p>Authentication, authorization, sessions, CSRF protection, and login throttling.</p><a class="button-link project-research" href="authentication.html" aria-label="Read research: Authentication and Security">Read research</a></article>
+        <article class="research-entry"><p class="eyebrow">Catalogue / 07</p><h3>Persistence and Database Design</h3><p>SQLite, transactions, database constraints, and durable application records.</p><a class="button-link project-research" href="persistence.html" aria-label="Read research: Persistence and Database Design">Read research</a></article>
+        <article class="research-entry"><p class="eyebrow">Catalogue / 08</p><h3>Testing Strategy</h3><p>Automated testing with pytest, regression checks, CI, and independent peer review.</p><a class="button-link project-research" href="testing-strategy.html" aria-label="Read research: Testing Strategy">Read research</a></article>
+      </div>
+    </section>
+    <section class="section research-secondary" aria-labelledby="infrastructure-operations-heading">
+      <h2 id="infrastructure-operations-heading">Infrastructure &amp; Development Operations</h2>
+      <div class="research-catalogue">
+        <article class="research-entry"><p class="eyebrow">Catalogue / 09</p><h3>Containerization with Docker</h3><p>Images, containers, Dockerfiles, Compose, isolation, and persistent storage.</p><a class="button-link project-research" href="containerization.html" aria-label="Read research: Containerization with Docker">Read research</a></article>
+        <article class="research-entry"><p class="eyebrow">Catalogue / 10</p><h3>Hosting and Network Infrastructure</h3><p>DigitalOcean, DNS, reverse proxies, Traefik, HTTPS, and deployment verification.</p><a class="button-link project-research" href="hosting-infrastructure.html" aria-label="Read research: Hosting and Network Infrastructure">Read research</a></article>
+        <article class="research-entry"><p class="eyebrow">Catalogue / 11</p><h3>CI/CD and Software Supply Chains</h3><p>GitHub Actions, GHCR, image digests, vulnerability scanning, and release verification.</p><a class="button-link project-research" href="software-supply-chain.html" aria-label="Read research: CI/CD and Software Supply Chains">Read research</a></article>
+        <article class="research-entry"><p class="eyebrow">Catalogue / 12</p><h3>Version Control and Collaborative Development</h3><p>Git, branches, pull requests, merge conflicts, review evidence, and publication workflows.</p><a class="button-link project-research" href="version-control.html" aria-label="Read research: Version Control and Collaborative Development">Read research</a></article>
+      </div>
     </section>
     <section class="section research-secondary" aria-labelledby="career-planning-heading">
       <h2 id="career-planning-heading">Career &amp; Planning</h2>
       <div class="research-catalogue">
-      <article class="research-entry"><p class="eyebrow">Catalogue / 13</p><h2>Career Research</h2><p>Archived research on engineering roles and career directions.</p><a class="button-link project-research" href="career.html" aria-label="Read research: Career Research">Read research</a></article>
-      <article class="research-entry"><p class="eyebrow">Catalogue / 14</p><h2>Planning Notes</h2><p>Earlier working roadmap and design notes. These are plans and concepts, not completed projects.</p><a class="button-link project-research" href="planning.html" aria-label="Read research: Planning Notes">Read research</a></article>
-    </div>
-    </section><p class="meta">Supplementary tool: <a href="study.html">Interactive study lab</a></p>
+        <article class="research-entry"><p class="eyebrow">Catalogue / 13</p><h3>Career Research</h3><p>Archived research on engineering roles and career directions.</p><a class="button-link project-research" href="career.html" aria-label="Read research: Career Research">Read research</a></article>
+        <article class="research-entry"><p class="eyebrow">Catalogue / 14</p><h3>Planning Notes</h3><p>Earlier working roadmap and design notes. These are plans and concepts, not completed projects.</p><a class="button-link project-research" href="planning.html" aria-label="Read research: Planning Notes">Read research</a></article>
+      </div>
+    </section>
+    <p class="meta">Supplementary tool: <a href="study.html">Interactive study lab</a></p>
   </main>
 
   <footer class="footer">
