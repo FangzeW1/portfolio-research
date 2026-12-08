@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="External APIs, normalization, filtering, TF-IDF, source traceability, and freshness.">
+  <title>Data Ingestion and Information Retrieval · Fangze Wang Portfolio</title>
+  <link rel="stylesheet" href="style.css?v=unified-nav-2026-12-08"><script src="navigation.js?v=unified-nav-2026-12-08" defer></script>
+</head><body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Main navigation">
+  <a class="brand" href="index.html">Fangze Wang <span>/ Portfolio</span></a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="menu-toggle-label">Menu</span> <span aria-hidden="true">+</span></button>
+  <div class="links" id="site-nav">
+    <a href="index.html">Home</a>
+    <a href="projects.html">Projects</a>
+    <a href="research.html" aria-current="page">Research</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</nav>
+  </header>
+
+<main id="main-content" tabindex="-1" class="wrap">
+  <div class="hero"><div class="eyebrow">Research / engineering</div><h1>Data Ingestion and Information Retrieval</h1><p class="lead">External APIs, normalization, filtering, TF-IDF, source traceability, and freshness.</p><p class="meta"><a href="research.html">← All research</a> · December 8, 2026</p></div>
+  <section class="section panel"><h2>Ingestion and normalization</h2><p>Ingestion collects records from external sources, validates their structure, and converts them into a consistent internal representation. Preserve source identifiers, URLs, and relevant dates. Handle missing fields, duplicates, pagination where applicable, timeouts, and partial source failures explicitly. Caching reduces repeated requests but introduces a freshness tradeoff.</p></section>
+  <section class="section panel"><h2>Filtering and ranking</h2><p>Filters apply explicit criteria such as location or employment type. Ranking orders eligible results by relevance. TF-IDF weights terms by their frequency in a document and their rarity across a corpus; cosine similarity compares vector direction. Unlike learned embeddings, TF-IDF primarily reflects lexical overlap. A minimum score can suppress weak matches but needs evaluation. See <a href="rag.html">RAG and Vector Search</a> for semantic retrieval.</p></section>
+  <section class="section panel"><h2>Evidence and freshness</h2><p>A reachable application page is not proof of an open vacancy. Preserve explicit deadline wording separately from reachability and model interpretation. A citation establishes a traceable source, not automatic factual correctness. For curated content, validate source identifiers and publication eligibility before indexing; independent review still matters.</p></section>
+  <section class="section panel"><h2>Semester applications</h2><p><a href="atlas-case-study.html">ATLAS</a> retrieves selected Lever employer boards, filters listings, and checks application-page reachability independently of AI relevance analysis. Its initial source coverage is limited. The <a href="career-pathway-case-study.html">Career Pathway Explorer</a> documents a SQLite importer, registered BLS sources, section-level TF-IDF matching, and exclusion of unpublished drafts. My contribution focused on editorial review and pathway drafts; teammates owned the importer and matching implementation. Its documented integration and hosting checks were still outstanding at that revision.</p></section>
+  <section class="section panel"><h2>Further reading</h2><ul><li><a href="https://github.com/lever/postings-api">Lever postings API</a></li><li><a href="https://scikit-learn.org/stable/modules/feature_extraction.html#tfidf-term-weighting">TF-IDF reference</a></li><li><a href="https://www.bls.gov/ooh/">BLS Occupational Outlook Handbook</a></li></ul></section>
+</main>
+<footer class="footer">
+    <div class="wrap">
+      <span>Fangze Wang · Portfolio</span>
+      <a href="index.html">Back to home ↑</a>
+    </div>
+  </footer>
+</body>
+</html>

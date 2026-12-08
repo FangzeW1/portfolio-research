@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="DigitalOcean, DNS, reverse proxies, Traefik, HTTPS, and deployment verification.">
+  <title>Hosting and Network Infrastructure · Fangze Wang Portfolio</title>
+  <link rel="stylesheet" href="style.css?v=unified-nav-2026-12-08"><script src="navigation.js?v=unified-nav-2026-12-08" defer></script>
+</head><body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Main navigation">
+  <a class="brand" href="index.html">Fangze Wang <span>/ Portfolio</span></a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="menu-toggle-label">Menu</span> <span aria-hidden="true">+</span></button>
+  <div class="links" id="site-nav">
+    <a href="index.html">Home</a>
+    <a href="projects.html">Projects</a>
+    <a href="research.html" aria-current="page">Research</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</nav>
+  </header>
+
+<main id="main-content" tabindex="-1" class="wrap">
+  <div class="hero"><div class="eyebrow">Research / engineering</div><h1>Hosting and Network Infrastructure</h1><p class="lead">DigitalOcean, DNS, reverse proxies, Traefik, HTTPS, and deployment verification.</p><p class="meta"><a href="research.html">← All research</a> · December 8, 2026</p></div>
+  <section class="section panel"><h2>The request path</h2><p>A cloud virtual server such as a DigitalOcean Droplet provides compute, memory, storage, and network connectivity. DNS maps a hostname to an address. A browser connects to the host, negotiates TLS for HTTPS, and sends an HTTP request. A reverse proxy such as Traefik selects the appropriate upstream application using routing rules, commonly the hostname. Docker runs the application containers; it does not itself provide the cloud server.</p></section>
+  <section class="section panel"><h2>Routing and certificates</h2><p>Multiple applications can share one public IP address and HTTPS port when a proxy routes by hostname. Traefik can discover Docker services through configured labels and use an ACME certificate resolver to obtain and renew certificates. DNS, certificate issuance, routing, and application health are separate concerns. An internal container port need not be exposed publicly if the proxy can reach it over a shared network.</p></section>
+  <section class="section panel"><h2>Operating a small host</h2><p>Keep secrets outside source control, restrict network exposure, monitor memory and disk, and back up persistent data. Use SSH for authorized administration. Check DNS resolution, trusted HTTPS, proxy routing, application responses, and container health independently. A successful HTTP response alone does not verify every user workflow.</p></section>
+  <section class="section panel"><h2>Semester applications</h2><p><a href="calculator-case-study.html">Calculator deployment</a> demonstrated a pinned image on an existing Docker and Traefik host. A TLS routing correction and a separate local DNS problem illustrated different failure layers. <a href="atlas-case-study.html">ATLAS</a>, <a href="bench-bolt.html">Bench &amp; Bolt</a>, and the <a href="rag-case-study.html">RAG chatbot</a> use hosted container deployments. The portfolio itself is a static GitHub Pages site, a different hosting model that does not require a personal application server.</p></section>
+  <section class="section panel"><h2>Further reading</h2><ul><li><a href="https://docs.digitalocean.com/products/droplets/">DigitalOcean Droplets</a></li><li><a href="https://doc.traefik.io/traefik/">Traefik documentation</a></li><li><a href="https://docs.github.com/en/pages">GitHub Pages</a></li></ul></section>
+</main>
+<footer class="footer">
+    <div class="wrap">
+      <span>Fangze Wang · Portfolio</span>
+      <a href="index.html">Back to home ↑</a>
+    </div>
+  </footer>
+</body>
+</html>

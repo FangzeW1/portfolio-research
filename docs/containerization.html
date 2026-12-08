@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Images, containers, Dockerfiles, Compose, isolation, and persistent storage.">
+  <title>Containerization with Docker · Fangze Wang Portfolio</title>
+  <link rel="stylesheet" href="style.css?v=unified-nav-2026-12-08"><script src="navigation.js?v=unified-nav-2026-12-08" defer></script>
+</head><body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Main navigation">
+  <a class="brand" href="index.html">Fangze Wang <span>/ Portfolio</span></a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="menu-toggle-label">Menu</span> <span aria-hidden="true">+</span></button>
+  <div class="links" id="site-nav">
+    <a href="index.html">Home</a>
+    <a href="projects.html">Projects</a>
+    <a href="research.html" aria-current="page">Research</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</nav>
+  </header>
+
+<main id="main-content" tabindex="-1" class="wrap">
+  <div class="hero"><div class="eyebrow">Research / engineering</div><h1>Containerization with Docker</h1><p class="lead">Images, containers, Dockerfiles, Compose, isolation, and persistent storage.</p><p class="meta"><a href="research.html">← All research</a> · December 8, 2026</p></div>
+  <section class="section panel"><h2>Images and containers</h2><p>An image is a packaged filesystem and runtime configuration, assembled from layers. A container is a running or stopped instance of an image with its own writable layer. Containers share the host kernel rather than booting a separate operating system like a virtual machine. Isolation is useful but is not an absolute security boundary.</p></section>
+  <section class="section panel"><h2>Building and running</h2><p>A Dockerfile describes how to build an image: choose a base, install dependencies, copy application files, and define a startup command. A multi-stage build can separate build tools from runtime dependencies. A registry distributes images; tags are convenient names that can move, while digests identify specific image content. Docker Compose describes services, networks, volumes, environment settings, and resource limits together.</p></section>
+  <section class="section panel"><h2>Data and security</h2><p>A container's writable layer can survive stopping and restarting the same container, but is normally lost when it is removed. Mount a volume for SQLite or other durable data; do not bake secrets or mutable databases into images. Run as a non-root user where practical, minimize dependencies, limit resources, and use health checks. A health check reports a defined condition, not complete correctness. See <a href="persistence.html">Persistence and Database Design</a>.</p></section>
+  <section class="section panel"><h2>Semester applications</h2><p><a href="atlas-case-study.html">ATLAS</a> and the <a href="rag-case-study.html">RAG chatbot</a> package their applications into production images. <a href="bench-bolt.html">Bench &amp; Bolt</a> runs Flask through Gunicorn and persists SQLite separately. The <a href="calculator-case-study.html">calculator exercise</a> used a supplied pinned image on an existing host; it was not a new application build. These examples distinguish packaging software from hosting it and routing traffic to it.</p></section>
+  <section class="section panel"><h2>Further reading</h2><ul><li><a href="https://docs.docker.com/get-started/docker-overview/">Docker overview</a></li><li><a href="https://docs.docker.com/compose/">Docker Compose</a></li><li><a href="https://docs.docker.com/engine/storage/volumes/">Docker volumes</a></li></ul></section>
+</main>
+<footer class="footer">
+    <div class="wrap">
+      <span>Fangze Wang · Portfolio</span>
+      <a href="index.html">Back to home ↑</a>
+    </div>
+  </footer>
+</body>
+</html>
