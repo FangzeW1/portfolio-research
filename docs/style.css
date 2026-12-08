@@ -1592,3 +1592,14 @@ a.button-link:hover {
   height: auto;
   margin-inline: auto;
 }
+
+/* Coffee-toned navigation, shared across the portfolio. */
+.site-header { background: #604536; border-bottom-color: #4b3429; }
+.site-header .brand { color: #fff8ef; }
+.site-header .brand span, .site-header .links a { color: #f0e2d4; }
+.site-header .links a[aria-current="page"], .site-header .links a:hover { color: #fff8ef; border-bottom-color: #e9b991; }
+.site-header a:focus-visible, .site-header button:focus-visible { outline: 3px solid #f5cba7; outline-offset: 3px; }
+.site-header .links { border-top-color: #947563; }
+.site-header .js .menu-toggle, .js .site-header .menu-toggle { background: #604536; color: #fff8ef; border-color: #e0c4ad; }
+.js .site-header .menu-toggle:hover { background: #755544; border-color: #f5cba7; }
+@media (max-width: 900px) { .site-header .links a { border-bottom-color: #947563; } .site-header .links a[aria-current="page"], .site-header .links a:hover { border-bottom-color: #e9b991; } }
