@@ -6,7 +6,7 @@
   <meta name="description" content="GitHub Actions, GHCR, image digests, vulnerability scanning, and release verification.">
   <title>CI/CD and Software Supply Chains · Fangze Wang Portfolio</title>
   <link rel="stylesheet" href="style.css?v=unified-nav-2026-12-08"><script src="navigation.js?v=unified-nav-2026-12-08" defer></script>
-</head><body>
+<link rel="stylesheet" href="research-article.css?v=1"></head><body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <header class="site-header">
@@ -22,11 +22,11 @@
 </nav>
   </header>
 
-<main id="main-content" tabindex="-1" class="wrap">
+<main id="main-content" tabindex="-1" class="wrap research-article">
   <div class="hero"><div class="eyebrow">Research / engineering</div><h1>CI/CD and Software Supply Chains</h1><p class="lead">GitHub Actions, GHCR, image digests, vulnerability scanning, and release verification.</p><p class="meta"><a href="research.html">← All research</a> · December 8, 2026</p></div>
   <section class="section panel"><h2>From source to release</h2><p>Continuous integration (CI) runs repeatable checks when code changes. Continuous delivery prepares a releasable artifact; continuous deployment automatically releases qualifying changes to production. Publishing an image is not the same as deploying it. GitHub Actions workflows define events, jobs, and steps; GHCR stores container images.</p></section>
   <section class="section panel"><h2>A controlled pipeline</h2><p>A typical pipeline checks source, runs tests and linting, builds an image, smoke-tests the built artifact, scans it, and publishes only after required checks succeed. Deploy the tested image by digest when possible so the artifact being run is the one that was verified. Keep deployment credentials scoped and separate from ordinary build steps.</p></section>
-  <section class="section panel"><h2>Supply-chain risks</h2><p>Base images and dependencies introduce vulnerabilities. Trivy can identify known vulnerabilities and exposed secrets; results depend on scanner configuration and available vulnerability data. A passing scan does not prove the absence of vulnerabilities. Update dependencies and base images, investigate findings, and document exceptions rather than silently weakening checks. Reproducible identification, backups, and rollback planning help recover from a bad release.</p></section>
+  <section class="section panel"><h2>Supply-chain risks</h2><p>Base images and dependencies introduce vulnerabilities. <a href="https://trivy.dev/">Trivy</a> can identify known vulnerabilities and exposed secrets; results depend on scanner configuration and available vulnerability data. A passing scan does not prove the absence of vulnerabilities. Update dependencies and base images, investigate findings, and document exceptions rather than silently weakening checks. Reproducible identification, backups, and rollback planning help recover from a bad release.</p></section>
   <section class="section panel"><h2>Semester applications</h2><p><a href="atlas-case-study.html">ATLAS</a> uses GitHub Actions for tests, linting, type checks, image build, smoke tests, and Trivy scanning before publishing to GHCR. Its documented release was deployed by digest. <a href="bench-bolt.html">Bench &amp; Bolt</a> records image publishing, database backup, and post-deployment checks. The <a href="rag-case-study.html">RAG chatbot</a> added tests before publishing after peer feedback. The <a href="calculator-case-study.html">calculator exercise</a> consumed an already published image rather than implementing a new source-to-production pipeline. See <a href="testing-strategy.html">Testing Strategy</a> for test design.</p></section>
   <section class="section panel"><h2>Further reading</h2><ul><li><a href="https://docs.github.com/en/actions">GitHub Actions</a></li><li><a href="https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry">GitHub Container Registry</a></li><li><a href="https://trivy.dev/">Trivy documentation</a></li></ul></section>
 </main>
