@@ -1,6 +1,543 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 320">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 0 460 320">
 
 
+  <style>
+.orbit-lines { transform-origin: 210px 160px; animation: orbit-lines 100s linear infinite; }
+.secondary-dot { animation: twinkle 5s ease-in-out infinite alternate; }
+@keyframes twinkle { from { opacity: .18; } to { opacity: 1; } }
+@keyframes orbit-lines {
+0% { transform: matrix(1.00000,0,0,1.00000,0,0); }
+1.3888888888888888% { transform: matrix(0.99619,0.07263,-0.10459,0.99619,0,0); }
+2.7777777777777777% { transform: matrix(0.98481,0.14471,-0.20838,0.98481,0,0); }
+4.166666666666666% { transform: matrix(0.96593,0.21568,-0.31058,0.96593,0,0); }
+5.555555555555555% { transform: matrix(0.93969,0.28502,-0.41042,0.93969,0,0); }
+6.944444444444445% { transform: matrix(0.90631,0.35218,-0.50714,0.90631,0,0); }
+8.333333333333332% { transform: matrix(0.86603,0.41667,-0.60000,0.86603,0,0); }
+9.722222222222223% { transform: matrix(0.81915,0.47798,-0.68829,0.81915,0,0); }
+11.11111111111111% { transform: matrix(0.76604,0.53566,-0.77135,0.76604,0,0); }
+12.5% { transform: matrix(0.70711,0.58926,-0.84853,0.70711,0,0); }
+13.88888888888889% { transform: matrix(0.64279,0.63837,-0.91925,0.64279,0,0); }
+15.277777777777779% { transform: matrix(0.57358,0.68263,-0.98298,0.57358,0,0); }
+16.666666666666664% { transform: matrix(0.50000,0.72169,-1.03923,0.50000,0,0); }
+18.055555555555554% { transform: matrix(0.42262,0.75526,-1.08757,0.42262,0,0); }
+19.444444444444446% { transform: matrix(0.34202,0.78308,-1.12763,0.34202,0,0); }
+20.833333333333336% { transform: matrix(0.25882,0.80494,-1.15911,0.25882,0,0); }
+22.22222222222222% { transform: matrix(0.17365,0.82067,-1.18177,0.17365,0,0); }
+23.61111111111111% { transform: matrix(0.08716,0.83016,-1.19543,0.08716,0,0); }
+25% { transform: matrix(0,0.83333,-1.20000,0,0,0); }
+26.38888888888889% { transform: matrix(-0.08716,0.83016,-1.19543,-0.08716,0,0); }
+27.77777777777778% { transform: matrix(-0.17365,0.82067,-1.18177,-0.17365,0,0); }
+29.166666666666668% { transform: matrix(-0.25882,0.80494,-1.15911,-0.25882,0,0); }
+30.555555555555557% { transform: matrix(-0.34202,0.78308,-1.12763,-0.34202,0,0); }
+31.944444444444443% { transform: matrix(-0.42262,0.75526,-1.08757,-0.42262,0,0); }
+33.33333333333333% { transform: matrix(-0.50000,0.72169,-1.03923,-0.50000,0,0); }
+34.72222222222222% { transform: matrix(-0.57358,0.68263,-0.98298,-0.57358,0,0); }
+36.11111111111111% { transform: matrix(-0.64279,0.63837,-0.91925,-0.64279,0,0); }
+37.5% { transform: matrix(-0.70711,0.58926,-0.84853,-0.70711,0,0); }
+38.88888888888889% { transform: matrix(-0.76604,0.53566,-0.77135,-0.76604,0,0); }
+40.27777777777778% { transform: matrix(-0.81915,0.47798,-0.68829,-0.81915,0,0); }
+41.66666666666667% { transform: matrix(-0.86603,0.41667,-0.60000,-0.86603,0,0); }
+43.05555555555556% { transform: matrix(-0.90631,0.35218,-0.50714,-0.90631,0,0); }
+44.44444444444444% { transform: matrix(-0.93969,0.28502,-0.41042,-0.93969,0,0); }
+45.83333333333333% { transform: matrix(-0.96593,0.21568,-0.31058,-0.96593,0,0); }
+47.22222222222222% { transform: matrix(-0.98481,0.14471,-0.20838,-0.98481,0,0); }
+48.61111111111111% { transform: matrix(-0.99619,0.07263,-0.10459,-0.99619,0,0); }
+50% { transform: matrix(-1.00000,0,0,-1.00000,0,0); }
+51.388888888888886% { transform: matrix(-0.99619,-0.07263,0.10459,-0.99619,0,0); }
+52.77777777777778% { transform: matrix(-0.98481,-0.14471,0.20838,-0.98481,0,0); }
+54.166666666666664% { transform: matrix(-0.96593,-0.21568,0.31058,-0.96593,0,0); }
+55.55555555555556% { transform: matrix(-0.93969,-0.28502,0.41042,-0.93969,0,0); }
+56.94444444444444% { transform: matrix(-0.90631,-0.35218,0.50714,-0.90631,0,0); }
+58.333333333333336% { transform: matrix(-0.86603,-0.41667,0.60000,-0.86603,0,0); }
+59.72222222222222% { transform: matrix(-0.81915,-0.47798,0.68829,-0.81915,0,0); }
+61.111111111111114% { transform: matrix(-0.76604,-0.53566,0.77135,-0.76604,0,0); }
+62.5% { transform: matrix(-0.70711,-0.58926,0.84853,-0.70711,0,0); }
+63.888888888888886% { transform: matrix(-0.64279,-0.63837,0.91925,-0.64279,0,0); }
+65.27777777777779% { transform: matrix(-0.57358,-0.68263,0.98298,-0.57358,0,0); }
+66.66666666666666% { transform: matrix(-0.50000,-0.72169,1.03923,-0.50000,0,0); }
+68.05555555555556% { transform: matrix(-0.42262,-0.75526,1.08757,-0.42262,0,0); }
+69.44444444444444% { transform: matrix(-0.34202,-0.78308,1.12763,-0.34202,0,0); }
+70.83333333333334% { transform: matrix(-0.25882,-0.80494,1.15911,-0.25882,0,0); }
+72.22222222222221% { transform: matrix(-0.17365,-0.82067,1.18177,-0.17365,0,0); }
+73.61111111111111% { transform: matrix(-0.08716,-0.83016,1.19543,-0.08716,0,0); }
+75% { transform: matrix(0,-0.83333,1.20000,0,0,0); }
+76.38888888888889% { transform: matrix(0.08716,-0.83016,1.19543,0.08716,0,0); }
+77.77777777777779% { transform: matrix(0.17365,-0.82067,1.18177,0.17365,0,0); }
+79.16666666666666% { transform: matrix(0.25882,-0.80494,1.15911,0.25882,0,0); }
+80.55555555555556% { transform: matrix(0.34202,-0.78308,1.12763,0.34202,0,0); }
+81.94444444444444% { transform: matrix(0.42262,-0.75526,1.08757,0.42262,0,0); }
+83.33333333333334% { transform: matrix(0.50000,-0.72169,1.03923,0.50000,0,0); }
+84.72222222222221% { transform: matrix(0.57358,-0.68263,0.98298,0.57358,0,0); }
+86.11111111111111% { transform: matrix(0.64279,-0.63837,0.91925,0.64279,0,0); }
+87.5% { transform: matrix(0.70711,-0.58926,0.84853,0.70711,0,0); }
+88.88888888888889% { transform: matrix(0.76604,-0.53566,0.77135,0.76604,0,0); }
+90.27777777777779% { transform: matrix(0.81915,-0.47798,0.68829,0.81915,0,0); }
+91.66666666666666% { transform: matrix(0.86603,-0.41667,0.60000,0.86603,0,0); }
+93.05555555555556% { transform: matrix(0.90631,-0.35218,0.50714,0.90631,0,0); }
+94.44444444444444% { transform: matrix(0.93969,-0.28502,0.41042,0.93969,0,0); }
+95.83333333333334% { transform: matrix(0.96593,-0.21568,0.31058,0.96593,0,0); }
+97.22222222222221% { transform: matrix(0.98481,-0.14471,0.20838,0.98481,0,0); }
+98.61111111111111% { transform: matrix(0.99619,-0.07263,0.10459,0.99619,0,0); }
+100% { transform: matrix(1.00000,0,0,1.00000,0,0); }
+}
+.node-0 { animation: orbit-0 100s linear infinite; }
+@keyframes orbit-0 {
+0% { transform: translate(0px,0px); }
+1.3888888888888888% { transform: translate(10.28965px,-6.39307px); }
+2.7777777777777777% { transform: translate(21.20877px,-12.01447px); }
+4.166666666666666% { transform: translate(32.67427px,-16.82143px); }
+5.555555555555555% { transform: translate(44.59888px,-20.77736px); }
+6.944444444444445% { transform: translate(56.89186px,-23.85216px); }
+8.333333333333332% { transform: translate(69.45964px,-26.02241px); }
+9.722222222222223% { transform: translate(82.20657px,-27.27162px); }
+11.11111111111111% { transform: translate(95.03565px,-27.59026px); }
+12.5% { transform: translate(107.84924px,-26.97592px); }
+13.88888888888889% { transform: translate(120.54982px,-25.43327px); }
+15.277777777777779% { transform: translate(133.04072px,-22.97404px); }
+16.666666666666664% { transform: translate(145.22690px,-19.61697px); }
+18.055555555555554% { transform: translate(157.01559px,-15.38759px); }
+19.444444444444446% { transform: translate(168.31709px,-10.31809px); }
+20.833333333333336% { transform: translate(179.04537px,-4.44706px); }
+22.22222222222222% { transform: translate(189.11880px,2.18082px); }
+23.61111111111111% { transform: translate(198.46071px,9.51512px); }
+25% { transform: translate(207.00000px,17.50000px); }
+26.38888888888889% { transform: translate(214.67168px,26.07471px); }
+27.77777777777778% { transform: translate(221.41736px,35.17398px); }
+29.166666666666668% { transform: translate(227.18572px,44.72856px); }
+30.555555555555557% { transform: translate(231.93283px,54.66574px); }
+31.944444444444443% { transform: translate(235.62259px,64.90988px); }
+33.33333333333333% { transform: translate(238.22690px,75.38303px); }
+34.72222222222222% { transform: translate(239.72594px,86.00548px); }
+36.11111111111111% { transform: translate(240.10831px,96.69638px); }
+37.5% { transform: translate(239.37110px,107.37437px); }
+38.88888888888889% { transform: translate(237.51992px,117.95818px); }
+40.27777777777778% { transform: translate(234.56885px,128.36727px); }
+41.66666666666667% { transform: translate(230.54036px,138.52241px); }
+43.05555555555556% { transform: translate(225.46511px,148.34632px); }
+44.44444444444444% { transform: translate(219.38171px,157.76424px); }
+45.83333333333333% { transform: translate(212.33647px,166.70448px); }
+47.22222222222222% { transform: translate(204.38301px,175.09900px); }
+48.61111111111111% { transform: translate(195.58186px,182.88393px); }
+50% { transform: translate(186.00000px,190.00000px); }
+51.388888888888886% { transform: translate(175.71035px,196.39307px); }
+52.77777777777778% { transform: translate(164.79123px,202.01447px); }
+54.166666666666664% { transform: translate(153.32573px,206.82143px); }
+55.55555555555556% { transform: translate(141.40112px,210.77736px); }
+56.94444444444444% { transform: translate(129.10814px,213.85216px); }
+58.333333333333336% { transform: translate(116.54036px,216.02241px); }
+59.72222222222222% { transform: translate(103.79343px,217.27162px); }
+61.111111111111114% { transform: translate(90.96435px,217.59026px); }
+62.5% { transform: translate(78.15076px,216.97592px); }
+63.888888888888886% { transform: translate(65.45018px,215.43327px); }
+65.27777777777779% { transform: translate(52.95928px,212.97404px); }
+66.66666666666666% { transform: translate(40.77310px,209.61697px); }
+68.05555555555556% { transform: translate(28.98441px,205.38759px); }
+69.44444444444444% { transform: translate(17.68291px,200.31809px); }
+70.83333333333334% { transform: translate(6.95463px,194.44706px); }
+72.22222222222221% { transform: translate(-3.11880px,187.81918px); }
+73.61111111111111% { transform: translate(-12.46071px,180.48488px); }
+75% { transform: translate(-21.00000px,172.50000px); }
+76.38888888888889% { transform: translate(-28.67168px,163.92529px); }
+77.77777777777779% { transform: translate(-35.41736px,154.82602px); }
+79.16666666666666% { transform: translate(-41.18572px,145.27144px); }
+80.55555555555556% { transform: translate(-45.93283px,135.33426px); }
+81.94444444444444% { transform: translate(-49.62259px,125.09012px); }
+83.33333333333334% { transform: translate(-52.22690px,114.61697px); }
+84.72222222222221% { transform: translate(-53.72594px,103.99452px); }
+86.11111111111111% { transform: translate(-54.10831px,93.30362px); }
+87.5% { transform: translate(-53.37110px,82.62563px); }
+88.88888888888889% { transform: translate(-51.51992px,72.04182px); }
+90.27777777777779% { transform: translate(-48.56885px,61.63273px); }
+91.66666666666666% { transform: translate(-44.54036px,51.47759px); }
+93.05555555555556% { transform: translate(-39.46511px,41.65368px); }
+94.44444444444444% { transform: translate(-33.38171px,32.23576px); }
+95.83333333333334% { transform: translate(-26.33647px,23.29552px); }
+97.22222222222221% { transform: translate(-18.38301px,14.90100px); }
+98.61111111111111% { transform: translate(-9.58186px,7.11607px); }
+100% { transform: translate(0px,0px); }
+}
+.node-1 { animation: orbit-1 100s linear infinite; }
+@keyframes orbit-1 {
+0% { transform: translate(0px,0px); }
+1.3888888888888888% { transform: translate(9.81006px,6.76054px); }
+2.7777777777777777% { transform: translate(18.87573px,14.20785px); }
+4.166666666666666% { transform: translate(27.12801px,22.28526px); }
+5.555555555555555% { transform: translate(34.50410px,30.93129px); }
+6.944444444444445% { transform: translate(40.94785px,40.08015px); }
+8.333333333333332% { transform: translate(46.41024px,49.66220px); }
+9.722222222222223% { transform: translate(50.84968px,59.60452px); }
+11.11111111111111% { transform: translate(54.23239px,69.83145px); }
+12.5% { transform: translate(56.53263px,80.26514px); }
+13.88888888888889% { transform: translate(57.73288px,90.82619px); }
+15.277777777777779% { transform: translate(57.82402px,101.43424px); }
+16.666666666666664% { transform: translate(56.80536px,112.00853px); }
+18.055555555555554% { transform: translate(54.68463px,122.46860px); }
+19.444444444444446% { transform: translate(51.47799px,132.73484px); }
+20.833333333333336% { transform: translate(47.20984px,142.72911px); }
+22.22222222222222% { transform: translate(41.91266px,152.37536px); }
+23.61111111111111% { transform: translate(35.62677px,161.60017px); }
+25% { transform: translate(28.40000px,170.33333px); }
+26.38888888888889% { transform: translate(20.28736px,178.50838px); }
+27.77777777777778% { transform: translate(11.35058px,186.06311px); }
+29.166666666666668% { transform: translate(1.65769px,192.94001px); }
+30.555555555555557% { transform: translate(-8.71755px,199.08675px); }
+31.944444444444443% { transform: translate(-19.69618px,204.45654px); }
+33.33333333333333% { transform: translate(-31.19464px,209.00853px); }
+34.72222222222222% { transform: translate(-43.12543px,212.70806px); }
+36.11111111111111% { transform: translate(-55.39774px,215.52699px); }
+37.5% { transform: translate(-67.91817px,217.44386px); }
+38.88888888888889% { transform: translate(-80.59143px,218.44407px); }
+40.27777777777778% { transform: translate(-93.32108px,218.52002px); }
+41.66666666666667% { transform: translate(-106.01024px,217.67113px); }
+43.05555555555556% { transform: translate(-118.56232px,215.90386px); }
+44.44444444444444% { transform: translate(-130.88181px,213.23166px); }
+45.83333333333333% { transform: translate(-142.87494px,209.67487px); }
+47.22222222222222% { transform: translate(-154.45043px,205.26055px); }
+48.61111111111111% { transform: translate(-165.52020px,200.02231px); }
+50% { transform: translate(-176.00000px,194.00000px); }
+51.388888888888886% { transform: translate(-185.81006px,187.23946px); }
+52.77777777777778% { transform: translate(-194.87573px,179.79215px); }
+54.166666666666664% { transform: translate(-203.12801px,171.71474px); }
+55.55555555555556% { transform: translate(-210.50410px,163.06871px); }
+56.94444444444444% { transform: translate(-216.94785px,153.91985px); }
+58.333333333333336% { transform: translate(-222.41024px,144.33780px); }
+59.72222222222222% { transform: translate(-226.84968px,134.39548px); }
+61.111111111111114% { transform: translate(-230.23239px,124.16855px); }
+62.5% { transform: translate(-232.53263px,113.73486px); }
+63.888888888888886% { transform: translate(-233.73288px,103.17381px); }
+65.27777777777779% { transform: translate(-233.82402px,92.56576px); }
+66.66666666666666% { transform: translate(-232.80536px,81.99147px); }
+68.05555555555556% { transform: translate(-230.68463px,71.53140px); }
+69.44444444444444% { transform: translate(-227.47799px,61.26516px); }
+70.83333333333334% { transform: translate(-223.20984px,51.27089px); }
+72.22222222222221% { transform: translate(-217.91266px,41.62464px); }
+73.61111111111111% { transform: translate(-211.62677px,32.39983px); }
+75% { transform: translate(-204.40000px,23.66667px); }
+76.38888888888889% { transform: translate(-196.28736px,15.49162px); }
+77.77777777777779% { transform: translate(-187.35058px,7.93689px); }
+79.16666666666666% { transform: translate(-177.65769px,1.05999px); }
+80.55555555555556% { transform: translate(-167.28245px,-5.08675px); }
+81.94444444444444% { transform: translate(-156.30382px,-10.45654px); }
+83.33333333333334% { transform: translate(-144.80536px,-15.00853px); }
+84.72222222222221% { transform: translate(-132.87457px,-18.70806px); }
+86.11111111111111% { transform: translate(-120.60226px,-21.52699px); }
+87.5% { transform: translate(-108.08183px,-23.44386px); }
+88.88888888888889% { transform: translate(-95.40857px,-24.44407px); }
+90.27777777777779% { transform: translate(-82.67892px,-24.52002px); }
+91.66666666666666% { transform: translate(-69.98976px,-23.67113px); }
+93.05555555555556% { transform: translate(-57.43768px,-21.90386px); }
+94.44444444444444% { transform: translate(-45.11819px,-19.23166px); }
+95.83333333333334% { transform: translate(-33.12506px,-15.67487px); }
+97.22222222222221% { transform: translate(-21.54957px,-11.26055px); }
+98.61111111111111% { transform: translate(-10.47980px,-6.02231px); }
+100% { transform: translate(0px,0px); }
+}
+.node-2 { animation: orbit-2 100s linear infinite; }
+@keyframes orbit-2 {
+0% { transform: translate(0px,0px); }
+1.3888888888888888% { transform: translate(-0.51372px,9.80502px); }
+2.7777777777777777% { transform: translate(-2.05095px,19.53542px); }
+4.166666666666666% { transform: translate(-4.60001px,29.11714px); }
+5.555555555555555% { transform: translate(-8.14150px,38.47727px); }
+6.944444444444445% { transform: translate(-12.64845px,47.54455px); }
+8.333333333333332% { transform: translate(-18.08657px,56.25000px); }
+9.722222222222223% { transform: translate(-24.41447px,64.52735px); }
+11.11111111111111% { transform: translate(-31.58400px,72.31361px); }
+12.5% { transform: translate(-39.54058px,79.54951px); }
+13.88888888888889% { transform: translate(-48.22367px,86.18000px); }
+15.277777777777779% { transform: translate(-57.56718px,92.15460px); }
+16.666666666666664% { transform: translate(-67.50000px,97.42786px); }
+18.055555555555554% { transform: translate(-77.94653px,101.95963px); }
+19.444444444444446% { transform: translate(-88.82728px,105.71542px); }
+20.833333333333336% { transform: translate(-100.05943px,108.66666px); }
+22.22222222222222% { transform: translate(-111.55750px,110.79087px); }
+23.61111111111111% { transform: translate(-123.23397px,112.07190px); }
+25% { transform: translate(-135.00000px,112.50000px); }
+26.38888888888889% { transform: translate(-146.76603px,112.07190px); }
+27.77777777777778% { transform: translate(-158.44250px,110.79087px); }
+29.166666666666668% { transform: translate(-169.94057px,108.66666px); }
+30.555555555555557% { transform: translate(-181.17272px,105.71542px); }
+31.944444444444443% { transform: translate(-192.05347px,101.95963px); }
+33.33333333333333% { transform: translate(-202.50000px,97.42786px); }
+34.72222222222222% { transform: translate(-212.43282px,92.15460px); }
+36.11111111111111% { transform: translate(-221.77633px,86.18000px); }
+37.5% { transform: translate(-230.45942px,79.54951px); }
+38.88888888888889% { transform: translate(-238.41600px,72.31361px); }
+40.27777777777778% { transform: translate(-245.58553px,64.52735px); }
+41.66666666666667% { transform: translate(-251.91343px,56.25000px); }
+43.05555555555556% { transform: translate(-257.35155px,47.54455px); }
+44.44444444444444% { transform: translate(-261.85850px,38.47727px); }
+45.83333333333333% { transform: translate(-265.39999px,29.11714px); }
+47.22222222222222% { transform: translate(-267.94905px,19.53542px); }
+48.61111111111111% { transform: translate(-269.48628px,9.80502px); }
+50% { transform: translate(-270.00000px,0px); }
+51.388888888888886% { transform: translate(-269.48628px,-9.80502px); }
+52.77777777777778% { transform: translate(-267.94905px,-19.53542px); }
+54.166666666666664% { transform: translate(-265.39999px,-29.11714px); }
+55.55555555555556% { transform: translate(-261.85850px,-38.47727px); }
+56.94444444444444% { transform: translate(-257.35155px,-47.54455px); }
+58.333333333333336% { transform: translate(-251.91343px,-56.25000px); }
+59.72222222222222% { transform: translate(-245.58553px,-64.52735px); }
+61.111111111111114% { transform: translate(-238.41600px,-72.31361px); }
+62.5% { transform: translate(-230.45942px,-79.54951px); }
+63.888888888888886% { transform: translate(-221.77633px,-86.18000px); }
+65.27777777777779% { transform: translate(-212.43282px,-92.15460px); }
+66.66666666666666% { transform: translate(-202.50000px,-97.42786px); }
+68.05555555555556% { transform: translate(-192.05347px,-101.95963px); }
+69.44444444444444% { transform: translate(-181.17272px,-105.71542px); }
+70.83333333333334% { transform: translate(-169.94057px,-108.66666px); }
+72.22222222222221% { transform: translate(-158.44250px,-110.79087px); }
+73.61111111111111% { transform: translate(-146.76603px,-112.07190px); }
+75% { transform: translate(-135.00000px,-112.50000px); }
+76.38888888888889% { transform: translate(-123.23397px,-112.07190px); }
+77.77777777777779% { transform: translate(-111.55750px,-110.79087px); }
+79.16666666666666% { transform: translate(-100.05943px,-108.66666px); }
+80.55555555555556% { transform: translate(-88.82728px,-105.71542px); }
+81.94444444444444% { transform: translate(-77.94653px,-101.95963px); }
+83.33333333333334% { transform: translate(-67.50000px,-97.42786px); }
+84.72222222222221% { transform: translate(-57.56718px,-92.15460px); }
+86.11111111111111% { transform: translate(-48.22367px,-86.18000px); }
+87.5% { transform: translate(-39.54058px,-79.54951px); }
+88.88888888888889% { transform: translate(-31.58400px,-72.31361px); }
+90.27777777777779% { transform: translate(-24.41447px,-64.52735px); }
+91.66666666666666% { transform: translate(-18.08657px,-56.25000px); }
+93.05555555555556% { transform: translate(-12.64845px,-47.54455px); }
+94.44444444444444% { transform: translate(-8.14150px,-38.47727px); }
+95.83333333333334% { transform: translate(-4.60001px,-29.11714px); }
+97.22222222222221% { transform: translate(-2.05095px,-19.53542px); }
+98.61111111111111% { transform: translate(-0.51372px,-9.80502px); }
+100% { transform: translate(0px,0px); }
+}
+.node-3 { animation: orbit-3 100s linear infinite; }
+@keyframes orbit-3 {
+0% { transform: translate(0px,0px); }
+1.3888888888888888% { transform: translate(-9.49285px,5.18500px); }
+2.7777777777777777% { transform: translate(-19.49186px,9.66080px); }
+4.166666666666666% { transform: translate(-29.92093px,13.39335px); }
+5.555555555555555% { transform: translate(-40.70069px,16.35423px); }
+6.944444444444445% { transform: translate(-51.74910px,18.52091px); }
+8.333333333333332% { transform: translate(-62.98207px,19.87690px); }
+9.722222222222223% { transform: translate(-74.31412px,20.41189px); }
+11.11111111111111% { transform: translate(-85.65899px,20.12179px); }
+12.5% { transform: translate(-96.93036px,19.00883px); }
+13.88888888888889% { transform: translate(-108.04243px,17.08146px); }
+15.277777777777779% { transform: translate(-118.91065px,14.35436px); }
+16.666666666666664% { transform: translate(-129.45228px,10.84828px); }
+18.055555555555554% { transform: translate(-139.58711px,6.58990px); }
+19.444444444444446% { transform: translate(-149.23801px,1.61164px); }
+20.833333333333336% { transform: translate(-158.33152px,-4.04862px); }
+22.22222222222222% { transform: translate(-166.79844px,-10.34780px); }
+23.61111111111111% { transform: translate(-174.57432px,-17.23796px); }
+25% { transform: translate(-181.60000px,-24.66667px); }
+26.38888888888889% { transform: translate(-187.82200px,-32.57737px); }
+27.77777777777778% { transform: translate(-193.19296px,-40.90988px); }
+29.166666666666668% { transform: translate(-197.67201px,-49.60077px); }
+30.555555555555557% { transform: translate(-201.22507px,-58.58391px); }
+31.944444444444443% { transform: translate(-203.82509px,-67.79091px); }
+33.33333333333333% { transform: translate(-205.45228px,-77.15172px); }
+34.72222222222222% { transform: translate(-206.09427px,-86.59510px); }
+36.11111111111111% { transform: translate(-205.74615px,-96.04916px); }
+37.5% { transform: translate(-204.41059px,-105.44197px); }
+38.88888888888889% { transform: translate(-202.09775px,-114.70203px); }
+40.27777777777778% { transform: translate(-198.82523px,-123.75887px); }
+41.66666666666667% { transform: translate(-194.61793px,-132.54357px); }
+43.05555555555556% { transform: translate(-189.50788px,-140.98926px); }
+44.44444444444444% { transform: translate(-183.53397px,-149.03167px); }
+45.83333333333333% { transform: translate(-176.74165px,-156.60960px); }
+47.22222222222222% { transform: translate(-169.18264px,-163.66536px); }
+48.61111111111111% { transform: translate(-160.91444px,-170.14527px); }
+50% { transform: translate(-152.00000px,-176.00000px); }
+51.388888888888886% { transform: translate(-142.50715px,-181.18500px); }
+52.77777777777778% { transform: translate(-132.50814px,-185.66080px); }
+54.166666666666664% { transform: translate(-122.07907px,-189.39335px); }
+55.55555555555556% { transform: translate(-111.29931px,-192.35423px); }
+56.94444444444444% { transform: translate(-100.25090px,-194.52091px); }
+58.333333333333336% { transform: translate(-89.01793px,-195.87690px); }
+59.72222222222222% { transform: translate(-77.68588px,-196.41189px); }
+61.111111111111114% { transform: translate(-66.34101px,-196.12179px); }
+62.5% { transform: translate(-55.06964px,-195.00883px); }
+63.888888888888886% { transform: translate(-43.95757px,-193.08146px); }
+65.27777777777779% { transform: translate(-33.08935px,-190.35436px); }
+66.66666666666666% { transform: translate(-22.54772px,-186.84828px); }
+68.05555555555556% { transform: translate(-12.41289px,-182.58990px); }
+69.44444444444444% { transform: translate(-2.76199px,-177.61164px); }
+70.83333333333334% { transform: translate(6.33152px,-171.95138px); }
+72.22222222222221% { transform: translate(14.79844px,-165.65220px); }
+73.61111111111111% { transform: translate(22.57432px,-158.76204px); }
+75% { transform: translate(29.60000px,-151.33333px); }
+76.38888888888889% { transform: translate(35.82200px,-143.42263px); }
+77.77777777777779% { transform: translate(41.19296px,-135.09012px); }
+79.16666666666666% { transform: translate(45.67201px,-126.39923px); }
+80.55555555555556% { transform: translate(49.22507px,-117.41609px); }
+81.94444444444444% { transform: translate(51.82509px,-108.20909px); }
+83.33333333333334% { transform: translate(53.45228px,-98.84828px); }
+84.72222222222221% { transform: translate(54.09427px,-89.40490px); }
+86.11111111111111% { transform: translate(53.74615px,-79.95084px); }
+87.5% { transform: translate(52.41059px,-70.55803px); }
+88.88888888888889% { transform: translate(50.09775px,-61.29797px); }
+90.27777777777779% { transform: translate(46.82523px,-52.24113px); }
+91.66666666666666% { transform: translate(42.61793px,-43.45643px); }
+93.05555555555556% { transform: translate(37.50788px,-35.01074px); }
+94.44444444444444% { transform: translate(31.53397px,-26.96833px); }
+95.83333333333334% { transform: translate(24.74165px,-19.39040px); }
+97.22222222222221% { transform: translate(17.18264px,-12.33464px); }
+98.61111111111111% { transform: translate(8.91444px,-5.85473px); }
+100% { transform: translate(0px,0px); }
+}
+.node-4 { animation: orbit-4 100s linear infinite; }
+@keyframes orbit-4 {
+0% { transform: translate(0px,0px); }
+1.3888888888888888% { transform: translate(-9.40694px,-6.45480px); }
+2.7777777777777777% { transform: translate(-18.10299px,-13.56825px); }
+4.166666666666666% { transform: translate(-26.02197px,-21.28623px); }
+5.555555555555555% { transform: translate(-33.10363px,-29.55000px); }
+6.944444444444445% { transform: translate(-39.29405px,-38.29665px); }
+8.333333333333332% { transform: translate(-44.54613px,-47.45964px); }
+9.722222222222223% { transform: translate(-48.81990px,-56.96921px); }
+11.11111111111111% { transform: translate(-52.08283px,-66.75300px); }
+12.5% { transform: translate(-54.31009px,-76.73654px); }
+13.88888888888889% { transform: translate(-55.48472px,-86.84386px); }
+15.277777777777779% { transform: translate(-55.59779px,-96.99803px); }
+16.666666666666664% { transform: translate(-54.64844px,-107.12178px); }
+18.055555555555554% { transform: translate(-52.64388px,-117.13805px); }
+19.444444444444446% { transform: translate(-49.59939px,-126.97061px); }
+20.833333333333336% { transform: translate(-45.53812px,-136.54464px); }
+22.22222222222222% { transform: translate(-40.49099px,-145.78726px); }
+23.61111111111111% { transform: translate(-34.49641px,-154.62814px); }
+25% { transform: translate(-27.60000px,-163.00000px); }
+26.38888888888889% { transform: translate(-19.85425px,-170.83911px); }
+27.77777777777778% { transform: translate(-11.31810px,-178.08582px); }
+29.166666666666668% { transform: translate(-2.05652px,-184.68498px); }
+30.555555555555557% { transform: translate(7.86000px,-190.58636px); }
+31.944444444444443% { transform: translate(18.35598px,-195.74504px); }
+33.33333333333333% { transform: translate(29.35156px,-200.12178px); }
+34.72222222222222% { transform: translate(40.76305px,-203.68325px); }
+36.11111111111111% { transform: translate(52.50360px,-206.40236px); }
+37.5% { transform: translate(64.48385px,-208.25841px); }
+38.88888888888889% { transform: translate(76.61264px,-209.23727px); }
+40.27777777777778% { transform: translate(88.79764px,-209.33149px); }
+41.66666666666667% { transform: translate(100.94613px,-208.54036px); }
+43.05555555555556% { transform: translate(112.96566px,-206.86990px); }
+44.44444444444444% { transform: translate(124.76473px,-204.33282px); }
+45.83333333333333% { transform: translate(136.25356px,-200.94844px); }
+47.22222222222222% { transform: translate(147.34471px,-196.74249px); }
+48.61111111111111% { transform: translate(157.95377px,-191.74701px); }
+50% { transform: translate(168.00000px,-186.00000px); }
+51.388888888888886% { transform: translate(177.40694px,-179.54520px); }
+52.77777777777778% { transform: translate(186.10299px,-172.43175px); }
+54.166666666666664% { transform: translate(194.02197px,-164.71377px); }
+55.55555555555556% { transform: translate(201.10363px,-156.45000px); }
+56.94444444444444% { transform: translate(207.29405px,-147.70335px); }
+58.333333333333336% { transform: translate(212.54613px,-138.54036px); }
+59.72222222222222% { transform: translate(216.81990px,-129.03079px); }
+61.111111111111114% { transform: translate(220.08283px,-119.24700px); }
+62.5% { transform: translate(222.31009px,-109.26346px); }
+63.888888888888886% { transform: translate(223.48472px,-99.15614px); }
+65.27777777777779% { transform: translate(223.59779px,-89.00197px); }
+66.66666666666666% { transform: translate(222.64844px,-78.87822px); }
+68.05555555555556% { transform: translate(220.64388px,-68.86195px); }
+69.44444444444444% { transform: translate(217.59939px,-59.02939px); }
+70.83333333333334% { transform: translate(213.53812px,-49.45536px); }
+72.22222222222221% { transform: translate(208.49099px,-40.21274px); }
+73.61111111111111% { transform: translate(202.49641px,-31.37186px); }
+75% { transform: translate(195.60000px,-23.00000px); }
+76.38888888888889% { transform: translate(187.85425px,-15.16089px); }
+77.77777777777779% { transform: translate(179.31810px,-7.91418px); }
+79.16666666666666% { transform: translate(170.05652px,-1.31502px); }
+80.55555555555556% { transform: translate(160.14000px,4.58636px); }
+81.94444444444444% { transform: translate(149.64402px,9.74504px); }
+83.33333333333334% { transform: translate(138.64844px,14.12178px); }
+84.72222222222221% { transform: translate(127.23695px,17.68325px); }
+86.11111111111111% { transform: translate(115.49640px,20.40236px); }
+87.5% { transform: translate(103.51615px,22.25841px); }
+88.88888888888889% { transform: translate(91.38736px,23.23727px); }
+90.27777777777779% { transform: translate(79.20236px,23.33149px); }
+91.66666666666666% { transform: translate(67.05387px,22.54036px); }
+93.05555555555556% { transform: translate(55.03434px,20.86990px); }
+94.44444444444444% { transform: translate(43.23527px,18.33282px); }
+95.83333333333334% { transform: translate(31.74644px,14.94844px); }
+97.22222222222221% { transform: translate(20.65529px,10.74249px); }
+98.61111111111111% { transform: translate(10.04623px,5.74701px); }
+100% { transform: translate(0px,0px); }
+}
+.node-5 { animation: orbit-5 100s linear infinite; }
+@keyframes orbit-5 {
+0% { transform: translate(0px,0px); }
+1.3888888888888888% { transform: translate(0.51372px,-9.80502px); }
+2.7777777777777777% { transform: translate(2.05095px,-19.53542px); }
+4.166666666666666% { transform: translate(4.60001px,-29.11714px); }
+5.555555555555555% { transform: translate(8.14150px,-38.47727px); }
+6.944444444444445% { transform: translate(12.64845px,-47.54455px); }
+8.333333333333332% { transform: translate(18.08657px,-56.25000px); }
+9.722222222222223% { transform: translate(24.41447px,-64.52735px); }
+11.11111111111111% { transform: translate(31.58400px,-72.31361px); }
+12.5% { transform: translate(39.54058px,-79.54951px); }
+13.88888888888889% { transform: translate(48.22367px,-86.18000px); }
+15.277777777777779% { transform: translate(57.56718px,-92.15460px); }
+16.666666666666664% { transform: translate(67.50000px,-97.42786px); }
+18.055555555555554% { transform: translate(77.94653px,-101.95963px); }
+19.444444444444446% { transform: translate(88.82728px,-105.71542px); }
+20.833333333333336% { transform: translate(100.05943px,-108.66666px); }
+22.22222222222222% { transform: translate(111.55750px,-110.79087px); }
+23.61111111111111% { transform: translate(123.23397px,-112.07190px); }
+25% { transform: translate(135.00000px,-112.50000px); }
+26.38888888888889% { transform: translate(146.76603px,-112.07190px); }
+27.77777777777778% { transform: translate(158.44250px,-110.79087px); }
+29.166666666666668% { transform: translate(169.94057px,-108.66666px); }
+30.555555555555557% { transform: translate(181.17272px,-105.71542px); }
+31.944444444444443% { transform: translate(192.05347px,-101.95963px); }
+33.33333333333333% { transform: translate(202.50000px,-97.42786px); }
+34.72222222222222% { transform: translate(212.43282px,-92.15460px); }
+36.11111111111111% { transform: translate(221.77633px,-86.18000px); }
+37.5% { transform: translate(230.45942px,-79.54951px); }
+38.88888888888889% { transform: translate(238.41600px,-72.31361px); }
+40.27777777777778% { transform: translate(245.58553px,-64.52735px); }
+41.66666666666667% { transform: translate(251.91343px,-56.25000px); }
+43.05555555555556% { transform: translate(257.35155px,-47.54455px); }
+44.44444444444444% { transform: translate(261.85850px,-38.47727px); }
+45.83333333333333% { transform: translate(265.39999px,-29.11714px); }
+47.22222222222222% { transform: translate(267.94905px,-19.53542px); }
+48.61111111111111% { transform: translate(269.48628px,-9.80502px); }
+50% { transform: translate(270.00000px,0px); }
+51.388888888888886% { transform: translate(269.48628px,9.80502px); }
+52.77777777777778% { transform: translate(267.94905px,19.53542px); }
+54.166666666666664% { transform: translate(265.39999px,29.11714px); }
+55.55555555555556% { transform: translate(261.85850px,38.47727px); }
+56.94444444444444% { transform: translate(257.35155px,47.54455px); }
+58.333333333333336% { transform: translate(251.91343px,56.25000px); }
+59.72222222222222% { transform: translate(245.58553px,64.52735px); }
+61.111111111111114% { transform: translate(238.41600px,72.31361px); }
+62.5% { transform: translate(230.45942px,79.54951px); }
+63.888888888888886% { transform: translate(221.77633px,86.18000px); }
+65.27777777777779% { transform: translate(212.43282px,92.15460px); }
+66.66666666666666% { transform: translate(202.50000px,97.42786px); }
+68.05555555555556% { transform: translate(192.05347px,101.95963px); }
+69.44444444444444% { transform: translate(181.17272px,105.71542px); }
+70.83333333333334% { transform: translate(169.94057px,108.66666px); }
+72.22222222222221% { transform: translate(158.44250px,110.79087px); }
+73.61111111111111% { transform: translate(146.76603px,112.07190px); }
+75% { transform: translate(135.00000px,112.50000px); }
+76.38888888888889% { transform: translate(123.23397px,112.07190px); }
+77.77777777777779% { transform: translate(111.55750px,110.79087px); }
+79.16666666666666% { transform: translate(100.05943px,108.66666px); }
+80.55555555555556% { transform: translate(88.82728px,105.71542px); }
+81.94444444444444% { transform: translate(77.94653px,101.95963px); }
+83.33333333333334% { transform: translate(67.50000px,97.42786px); }
+84.72222222222221% { transform: translate(57.56718px,92.15460px); }
+86.11111111111111% { transform: translate(48.22367px,86.18000px); }
+87.5% { transform: translate(39.54058px,79.54951px); }
+88.88888888888889% { transform: translate(31.58400px,72.31361px); }
+90.27777777777779% { transform: translate(24.41447px,64.52735px); }
+91.66666666666666% { transform: translate(18.08657px,56.25000px); }
+93.05555555555556% { transform: translate(12.64845px,47.54455px); }
+94.44444444444444% { transform: translate(8.14150px,38.47727px); }
+95.83333333333334% { transform: translate(4.60001px,29.11714px); }
+97.22222222222221% { transform: translate(2.05095px,19.53542px); }
+98.61111111111111% { transform: translate(0.51372px,9.80502px); }
+100% { transform: translate(0px,0px); }
+}
+@media (prefers-reduced-motion: reduce) { .orbit-lines, .orbit-node, .secondary-dot { animation: none; } }
+  </style>
   <!-- Orbital paths and connections -->
   <g stroke="#B5A18D" fill="none" stroke-width=".8">
     <circle cx="210" cy="160" r="103" stroke-dasharray="2 5"/>
@@ -9,43 +546,25 @@
              transform="rotate(-28 210 160)"/>
     <ellipse cx="210" cy="160" rx="143" ry="71"
              transform="rotate(48 210 160)" opacity=".6"/>
+    <g class="orbit-lines">
     <path d="M210 160L117 65L298 63L345 160L286 248L126 253L75 160L117 65"/>
     <path d="M210 160L298 63M210 160L345 160M210 160L286 248M210 160L126 253M210 160L75 160"
           stroke-dasharray="3 4"/>
     <path d="M117 65L286 248M75 160L298 63M126 253L345 160"
           opacity=".4"/>
-  </g>
-
-  <!-- Outer node rings -->
-  <g fill="#F5EFE5" stroke="#A05236" stroke-width=".8">
-    <circle cx="117" cy="65" r="12"/>
-    <circle cx="298" cy="63" r="13"/>
-    <circle cx="345" cy="160" r="11"/>
-    <circle cx="286" cy="248" r="11"/>
-    <circle cx="126" cy="253" r="12"/>
-    <circle cx="75" cy="160" r="11"/>
-  </g>
-
-  <!-- Main nodes -->
-  <g fill="#A05236">
-    <circle cx="117" cy="65" r="6"/>
-    <circle cx="298" cy="63" r="7"/>
-    <circle cx="345" cy="160" r="5"/>
-    <circle cx="286" cy="248" r="5"/>
-    <circle cx="126" cy="253" r="6"/>
-    <circle cx="75" cy="160" r="5"/>
+    </g>
   </g>
 
   <!-- Secondary points -->
   <g fill="#A05236" opacity=".6">
-    <circle cx="155" cy="94" r="1.8"/>
-    <circle cx="253" cy="109" r="1.8"/>
-    <circle cx="83" cy="204" r="1.8"/>
-    <circle cx="311" cy="207" r="1.8"/>
-    <circle cx="215" cy="28" r="1.8"/>
-    <circle cx="203" cy="278" r="1.8"/>
-    <circle cx="358" cy="111" r="1.8"/>
-    <circle cx="49" cy="93" r="1.8"/>
+    <circle class="secondary-dot" style="animation-delay:-0.00s;animation-duration:5s" cx="155" cy="94" r="1.8"/>
+    <circle class="secondary-dot" style="animation-delay:-1.37s;animation-duration:6s" cx="253" cy="109" r="1.8"/>
+    <circle class="secondary-dot" style="animation-delay:-2.74s;animation-duration:7s" cx="83" cy="204" r="1.8"/>
+    <circle class="secondary-dot" style="animation-delay:-4.11s;animation-duration:4s" cx="311" cy="207" r="1.8"/>
+    <circle class="secondary-dot" style="animation-delay:-5.48s;animation-duration:5s" cx="215" cy="28" r="1.8"/>
+    <circle class="secondary-dot" style="animation-delay:-6.85s;animation-duration:6s" cx="203" cy="278" r="1.8"/>
+    <circle class="secondary-dot" style="animation-delay:-8.22s;animation-duration:7s" cx="358" cy="111" r="1.8"/>
+    <circle class="secondary-dot" style="animation-delay:-9.59s;animation-duration:4s" cx="49" cy="93" r="1.8"/>
   </g>
 
   <!-- Central monogram -->
@@ -57,17 +576,35 @@
         font-family="Georgia, serif" font-size="23"
         fill="#594336">FW</text>
 
-  <!-- Interest labels -->
-  <g font-size="10" font-family="monospace"
-     fill="#705747" text-anchor="middle">
-    <text x="107" y="43">WEB DEVELOPMENT</text>
-    <text x="300" y="40">AI APPLICATIONS</text>
-    <text x="345" y="130">RETRIEVAL</text>
-    <text x="345" y="142">SYSTEMS</text>
-    <text x="298" y="274">INFRASTRUCTURE</text>
-    <text x="116" y="276">TESTING &amp; RELIABILITY</text>
-    <text x="75" y="130">CAREER</text>
-    <text x="75" y="142">EXPLORATION</text>
+  <!-- Orbiting nodes and upright labels -->
+  <g class="orbit-node node-0">
+    <circle cx="117" cy="65" r="12" fill="#F5EFE5" stroke="#A05236" stroke-width=".8"/>
+    <circle cx="117" cy="65" r="6" fill="#A05236"/>
+    <text x="117" y="43" font-size="10" font-family="monospace" fill="#705747" text-anchor="middle">WEB DEVELOPMENT</text>
   </g>
-
+  <g class="orbit-node node-1">
+    <circle cx="298" cy="63" r="13" fill="#F5EFE5" stroke="#A05236" stroke-width=".8"/>
+    <circle cx="298" cy="63" r="7" fill="#A05236"/>
+    <text x="298" y="40" font-size="10" font-family="monospace" fill="#705747" text-anchor="middle">AI APPLICATIONS</text>
+  </g>
+  <g class="orbit-node node-2">
+    <circle cx="345" cy="160" r="11" fill="#F5EFE5" stroke="#A05236" stroke-width=".8"/>
+    <circle cx="345" cy="160" r="5" fill="#A05236"/>
+    <text x="345" y="130" font-size="10" font-family="monospace" fill="#705747" text-anchor="middle">RETRIEVAL<tspan x="345" dy="12">SYSTEMS</tspan></text>
+  </g>
+  <g class="orbit-node node-3">
+    <circle cx="286" cy="248" r="11" fill="#F5EFE5" stroke="#A05236" stroke-width=".8"/>
+    <circle cx="286" cy="248" r="5" fill="#A05236"/>
+    <text x="286" y="274" font-size="10" font-family="monospace" fill="#705747" text-anchor="middle">INFRASTRUCTURE</text>
+  </g>
+  <g class="orbit-node node-4">
+    <circle cx="126" cy="253" r="12" fill="#F5EFE5" stroke="#A05236" stroke-width=".8"/>
+    <circle cx="126" cy="253" r="6" fill="#A05236"/>
+    <text x="126" y="276" font-size="10" font-family="monospace" fill="#705747" text-anchor="middle">TESTING &amp; RELIABILITY</text>
+  </g>
+  <g class="orbit-node node-5">
+    <circle cx="75" cy="160" r="11" fill="#F5EFE5" stroke="#A05236" stroke-width=".8"/>
+    <circle cx="75" cy="160" r="5" fill="#A05236"/>
+    <text x="75" y="130" font-size="10" font-family="monospace" fill="#705747" text-anchor="middle">CAREER<tspan x="75" dy="12">EXPLORATION</tspan></text>
+  </g>
 </svg>
