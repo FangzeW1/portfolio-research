@@ -6,7 +6,7 @@
   <meta name="description" content="Images, containers, Dockerfiles, Compose, isolation, and persistent storage.">
   <title>Containerization with Docker · Fangze Wang Portfolio</title>
   <link rel="stylesheet" href="style.css?v=unified-nav-2026-12-08"><script src="navigation.js?v=unified-nav-2026-12-08" defer></script>
-</head><body>
+<link rel="stylesheet" href="research-article.css?v=1"></head><body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <header class="site-header">
@@ -22,12 +22,34 @@
 </nav>
   </header>
 
-<main id="main-content" tabindex="-1" class="wrap">
+<main id="main-content" tabindex="-1" class="wrap research-article">
   <div class="hero"><div class="eyebrow">Research / engineering</div><h1>Containerization with Docker</h1><p class="lead">Images, containers, Dockerfiles, Compose, isolation, and persistent storage.</p><p class="meta"><a href="research.html">← All research</a> · December 8, 2026</p></div>
-  <section class="section panel"><h2>Images and containers</h2><p>An image is a packaged filesystem and runtime configuration, assembled from layers. A container is a running or stopped instance of an image with its own writable layer. Containers share the host kernel rather than booting a separate operating system like a virtual machine. Isolation is useful but is not an absolute security boundary.</p></section>
+  <section class="section panel"><h2>Images and containers</h2><p><a href="https://www.docker.com/">Docker</a> packages applications for isolated execution. An image is a packaged filesystem and runtime configuration, assembled from layers. A container is a running or stopped instance of an image with its own writable layer. Containers share the host kernel rather than booting a separate operating system like a virtual machine. Isolation is useful but is not an absolute security boundary.</p></section>
   <section class="section panel"><h2>Building and running</h2><p>A Dockerfile describes how to build an image: choose a base, install dependencies, copy application files, and define a startup command. A multi-stage build can separate build tools from runtime dependencies. A registry distributes images; tags are convenient names that can move, while digests identify specific image content. Docker Compose describes services, networks, volumes, environment settings, and resource limits together.</p></section>
   <section class="section panel"><h2>Data and security</h2><p>A container's writable layer can survive stopping and restarting the same container, but is normally lost when it is removed. Mount a volume for SQLite or other durable data; do not bake secrets or mutable databases into images. Run as a non-root user where practical, minimize dependencies, limit resources, and use health checks. A health check reports a defined condition, not complete correctness. See <a href="persistence.html">Persistence and Database Design</a>.</p></section>
-  <section class="section panel"><h2>Semester applications</h2><p><a href="atlas-case-study.html">ATLAS</a> and the <a href="rag-case-study.html">RAG chatbot</a> package their applications into production images. <a href="bench-bolt.html">Bench &amp; Bolt</a> runs Flask through Gunicorn and persists SQLite separately. The <a href="calculator-case-study.html">calculator exercise</a> used a supplied pinned image on an existing host; it was not a new application build. These examples distinguish packaging software from hosting it and routing traffic to it.</p></section>
+  <section class="section panel"><h2>How Docker works</h2><p>The Docker CLI communicates with the Docker daemon, which manages images, containers, networks and volumes. Linux namespaces isolate processes; cgroups control resource usage.</p><p><strong>Lifecycle:</strong> Source → build image → test → publish → pull → create container → verify.</p><p>Restarting a container does not load a new image. Recreate it from the replacement image to update the application.</p></section>
+<section class="section panel"><h2>Dockerfile reference</h2><pre><code>FROM python:3.13-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY . .
+RUN useradd --create-home appuser
+USER appuser
+EXPOSE 8000
+CMD ["gunicorn", "--bind", "0.0.0.0:8000", "app:app"]</code></pre><p>Illustrative Flask image: assumes Gunicorn is installed through requirements.txt and app.py exports app.</p><ul><li>FROM selects the base image.</li><li>WORKDIR sets the working directory.</li><li>COPY adds files; RUN executes during build.</li><li>USER selects the runtime identity.</li><li>EXPOSE documents a port; CMD defines the default startup command.</li></ul><p>Copy dependency manifests first to reuse cached layers. Use .dockerignore to exclude secrets and unnecessary files.</p></section>
+<section class="section panel"><h2>Compose and networking</h2><pre><code>services:
+  app:
+    image: my-app:local
+    ports:
+      - "127.0.0.1:8080:8000"
+    volumes:
+      - app-data:/data
+    restart: unless-stopped
+volumes:
+  app-data:</code></pre><p>Assumes the app listens on port 8000 and can write to /data. Compose manages services together. Services on a shared network can address one another by service name.</p><p>Inside a container, localhost means that container itself. Behind Traefik, use a shared proxy network instead of publishing every application port.</p><p>Named volumes are managed by Docker; bind mounts map host paths. Neither replaces backups.</p></section>
+<section class="section panel"><h2>Everyday commands</h2><dl><dt><code>docker build -t my-app:local .</code></dt><dd>Build an image.</dd><dt><code>docker run --name demo -p 127.0.0.1:8080:8000 my-app:local</code></dt><dd>Create and start a local example container.</dd><dt><code>docker ps -a</code></dt><dd>List containers.</dd><dt><code>docker images</code></dt><dd>List images.</dd><dt><code>docker logs --tail 100 demo</code></dt><dd>Read recent logs.</dd><dt><code>docker inspect demo</code></dt><dd>Inspect state, mounts and networks.</dd><dt><code>docker exec -it demo sh</code></dt><dd>Open a shell if available.</dd><dt><code>docker stats</code></dt><dd>Monitor resource use.</dd><dt><code>docker compose config</code></dt><dd>Validate configuration; output may contain secrets.</dd><dt><code>docker compose pull</code></dt><dd>Fetch configured images.</dd><dt><code>docker compose up -d</code></dt><dd>Create or reconcile services.</dd><dt><code>docker compose ps</code></dt><dd>Inspect service state.</dd></dl></section>
+<section class="section panel"><h2>Troubleshooting and updates</h2><ul><li>Startup failure: inspect state, logs and startup command.</li><li>Connectivity: check listening address, ports and networks.</li><li>Missing data: inspect mounts and storage paths.</li><li>Resource exhaustion: check memory and disk.</li></ul><p>Before a production update, record the image digest and back up data. Pull the verified image, recreate only the intended service and check actual workflows. Rollback may require a compatible database backup.</p><p><strong>Caution:</strong> docker compose down -v can delete volumes. Avoid broad prune commands on shared hosts.</p></section>
+<section class="section panel"><h2>Semester applications</h2><p><a href="atlas-case-study.html">ATLAS</a> and the <a href="rag-case-study.html">RAG chatbot</a> package their applications into production images. <a href="bench-bolt.html">Bench &amp; Bolt</a> runs Flask through Gunicorn and persists SQLite separately. The <a href="calculator-case-study.html">calculator exercise</a> used a supplied pinned image on an existing host; it was not a new application build. These examples distinguish packaging software from hosting it and routing traffic to it.</p></section>
   <section class="section panel"><h2>Further reading</h2><ul><li><a href="https://docs.docker.com/get-started/docker-overview/">Docker overview</a></li><li><a href="https://docs.docker.com/compose/">Docker Compose</a></li><li><a href="https://docs.docker.com/engine/storage/volumes/">Docker volumes</a></li></ul></section>
 </main>
 <footer class="footer">

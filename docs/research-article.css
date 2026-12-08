@@ -1,0 +1,6 @@
+.research-article > .section + .section { margin-top:24px; }
+.research-article > .section { margin-bottom:0; }
+.research-article pre { overflow-x:auto; max-width:100%; }
+.research-article dt { margin-top:12px; overflow-wrap:anywhere; }
+.research-article dd { margin:4px 0 12px; }
+@media(max-width:650px){.research-article > .section + .section { margin-top:16px; }}
