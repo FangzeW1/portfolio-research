@@ -58,6 +58,129 @@
 .orbit { transform-origin: 240px 220px; animation: revolve var(--orbit-duration, 100s) linear infinite; }
 .upright { animation: counter var(--orbit-duration, 100s) linear infinite; }
 .orbit.retrograde, .orbit.retrograde .upright { animation-direction: reverse; }
+.orbit.elliptical { transform-origin: 0 0; animation-name: diagonal-orbit; transform: translate(422.834px,367.640px); }
+.orbit.elliptical .upright { animation: none; }
+@keyframes diagonal-orbit { 0.000000% { transform: translate(422.834px,367.640px); }
+0.833333% { transform: translate(420.785px,374.367px); }
+1.666667% { transform: translate(418.241px,380.670px); }
+2.500000% { transform: translate(415.208px,386.534px); }
+3.333333% { transform: translate(411.695px,391.941px); }
+4.166667% { transform: translate(407.711px,396.876px); }
+5.000000% { transform: translate(403.268px,401.327px); }
+5.833333% { transform: translate(398.377px,405.281px); }
+6.666667% { transform: translate(393.052px,408.727px); }
+7.500000% { transform: translate(387.307px,411.656px); }
+8.333333% { transform: translate(381.159px,414.059px); }
+9.166667% { transform: translate(374.624px,415.931px); }
+10.000000% { transform: translate(367.720px,417.265px); }
+10.833333% { transform: translate(360.465px,418.059px); }
+11.666667% { transform: translate(352.881px,418.310px); }
+12.500000% { transform: translate(344.987px,418.017px); }
+13.333333% { transform: translate(336.805px,417.182px); }
+14.166667% { transform: translate(328.358px,415.806px); }
+15.000000% { transform: translate(319.669px,413.894px); }
+15.833333% { transform: translate(310.762px,411.450px); }
+16.666667% { transform: translate(301.660px,408.481px); }
+17.500000% { transform: translate(292.390px,404.995px); }
+18.333333% { transform: translate(282.976px,401.003px); }
+19.166667% { transform: translate(273.444px,396.514px); }
+20.000000% { transform: translate(263.820px,391.542px); }
+20.833333% { transform: translate(254.132px,386.100px); }
+21.666667% { transform: translate(244.404px,380.202px); }
+22.500000% { transform: translate(234.664px,373.865px); }
+23.333333% { transform: translate(224.939px,367.106px); }
+24.166667% { transform: translate(215.256px,359.944px); }
+25.000000% { transform: translate(205.640px,352.399px); }
+25.833333% { transform: translate(196.118px,344.491px); }
+26.666667% { transform: translate(186.717px,336.241px); }
+27.500000% { transform: translate(177.461px,327.673px); }
+28.333333% { transform: translate(168.377px,318.810px); }
+29.166667% { transform: translate(159.490px,309.676px); }
+30.000000% { transform: translate(150.823px,300.296px); }
+30.833333% { transform: translate(142.400px,290.696px); }
+31.666667% { transform: translate(134.245px,280.902px); }
+32.500000% { transform: translate(126.380px,270.941px); }
+33.333333% { transform: translate(118.826px,260.841px); }
+34.166667% { transform: translate(111.604px,250.629px); }
+35.000000% { transform: translate(104.735px,240.332px); }
+35.833333% { transform: translate(98.236px,229.981px); }
+36.666667% { transform: translate(92.125px,219.601px); }
+37.500000% { transform: translate(86.420px,209.223px); }
+38.333333% { transform: translate(81.136px,198.874px); }
+39.166667% { transform: translate(76.288px,188.584px); }
+40.000000% { transform: translate(71.888px,178.379px); }
+40.833333% { transform: translate(67.948px,168.288px); }
+41.666667% { transform: translate(64.481px,158.340px); }
+42.500000% { transform: translate(61.494px,148.560px); }
+43.333333% { transform: translate(58.997px,138.976px); }
+44.166667% { transform: translate(56.996px,129.614px); }
+45.000000% { transform: translate(55.496px,120.500px); }
+45.833333% { transform: translate(54.503px,111.658px); }
+46.666667% { transform: translate(54.017px,103.114px); }
+47.500000% { transform: translate(54.042px,94.890px); }
+48.333333% { transform: translate(54.576px,87.008px); }
+49.166667% { transform: translate(55.618px,79.492px); }
+50.000000% { transform: translate(57.166px,72.360px); }
+50.833333% { transform: translate(59.215px,65.633px); }
+51.666667% { transform: translate(61.759px,59.330px); }
+52.500000% { transform: translate(64.792px,53.466px); }
+53.333333% { transform: translate(68.305px,48.059px); }
+54.166667% { transform: translate(72.289px,43.124px); }
+55.000000% { transform: translate(76.732px,38.673px); }
+55.833333% { transform: translate(81.623px,34.719px); }
+56.666667% { transform: translate(86.948px,31.273px); }
+57.500000% { transform: translate(92.693px,28.344px); }
+58.333333% { transform: translate(98.841px,25.941px); }
+59.166667% { transform: translate(105.376px,24.069px); }
+60.000000% { transform: translate(112.280px,22.735px); }
+60.833333% { transform: translate(119.535px,21.941px); }
+61.666667% { transform: translate(127.119px,21.690px); }
+62.500000% { transform: translate(135.013px,21.983px); }
+63.333333% { transform: translate(143.195px,22.818px); }
+64.166667% { transform: translate(151.642px,24.194px); }
+65.000000% { transform: translate(160.331px,26.106px); }
+65.833333% { transform: translate(169.238px,28.550px); }
+66.666667% { transform: translate(178.340px,31.519px); }
+67.500000% { transform: translate(187.610px,35.005px); }
+68.333333% { transform: translate(197.024px,38.997px); }
+69.166667% { transform: translate(206.556px,43.486px); }
+70.000000% { transform: translate(216.180px,48.458px); }
+70.833333% { transform: translate(225.868px,53.900px); }
+71.666667% { transform: translate(235.596px,59.798px); }
+72.500000% { transform: translate(245.336px,66.135px); }
+73.333333% { transform: translate(255.061px,72.894px); }
+74.166667% { transform: translate(264.744px,80.056px); }
+75.000000% { transform: translate(274.360px,87.601px); }
+75.833333% { transform: translate(283.882px,95.509px); }
+76.666667% { transform: translate(293.283px,103.759px); }
+77.500000% { transform: translate(302.539px,112.327px); }
+78.333333% { transform: translate(311.623px,121.190px); }
+79.166667% { transform: translate(320.510px,130.324px); }
+80.000000% { transform: translate(329.177px,139.704px); }
+80.833333% { transform: translate(337.600px,149.304px); }
+81.666667% { transform: translate(345.755px,159.098px); }
+82.500000% { transform: translate(353.620px,169.059px); }
+83.333333% { transform: translate(361.174px,179.159px); }
+84.166667% { transform: translate(368.396px,189.371px); }
+85.000000% { transform: translate(375.265px,199.668px); }
+85.833333% { transform: translate(381.764px,210.019px); }
+86.666667% { transform: translate(387.875px,220.399px); }
+87.500000% { transform: translate(393.580px,230.777px); }
+88.333333% { transform: translate(398.864px,241.126px); }
+89.166667% { transform: translate(403.712px,251.416px); }
+90.000000% { transform: translate(408.112px,261.621px); }
+90.833333% { transform: translate(412.052px,271.712px); }
+91.666667% { transform: translate(415.519px,281.660px); }
+92.500000% { transform: translate(418.506px,291.440px); }
+93.333333% { transform: translate(421.003px,301.024px); }
+94.166667% { transform: translate(423.004px,310.386px); }
+95.000000% { transform: translate(424.504px,319.500px); }
+95.833333% { transform: translate(425.497px,328.342px); }
+96.666667% { transform: translate(425.983px,336.886px); }
+97.500000% { transform: translate(425.958px,345.110px); }
+98.333333% { transform: translate(425.424px,352.992px); }
+99.166667% { transform: translate(424.382px,360.508px); }
+100.000000% { transform: translate(422.834px,367.640px); } }
 @keyframes revolve { to { transform: rotate(360deg); } }
 @keyframes counter { to { transform: rotate(-360deg); } }
 .dot { animation: twinkle 5s ease-in-out infinite alternate; }
@@ -68,7 +191,7 @@
 <g fill="none" stroke="#B5A18D" stroke-width=".75" opacity=".65">
 <circle cx="240" cy="220" r="108" />
 <circle cx="240" cy="220" r="144" stroke-dasharray="2 5"/>
-<circle cx="240" cy="220" r="180" />
+<ellipse cx="240" cy="220" rx="244" ry="120" transform="rotate(48 240 220)"/>
 <circle cx="240" cy="220" r="216" stroke-dasharray="2 5"/>
 <circle cx="240" cy="220" r="252" />
 <circle cx="240" cy="220" r="288" stroke-dasharray="2 5"/>
@@ -86,27 +209,27 @@
 <circle cx="240" cy="220" r="35" fill="#F5EFE5" stroke="#A05236"/>
 <circle cx="240" cy="220" r="29" fill="none" stroke="#A05236" stroke-dasharray="1 4"/>
 <text x="240" y="227" text-anchor="middle" font-family="Georgia, serif" font-size="23" fill="#594336">FW</text>
-<g class="orbit" style="--orbit-duration:80s"><g transform="translate(163.633 143.633)"><g class="upright" style="transform-origin:0px 0px">
+<g class="orbit" style="--orbit-duration:80s"><g transform="translate(240.000 112.000)"><g class="upright" style="transform-origin:0px 0px">
 <circle r="8" fill="#F5EFE5" stroke="#A05236" stroke-width=".8"/><circle r="4" fill="#A05236"/>
 <text y="-13" font-size="9" font-family="monospace" fill="#705747" text-anchor="middle" paint-order="stroke" stroke="#F5EFE5" stroke-width="3" stroke-linejoin="round">WEB DEVELOPMENT</text>
 </g></g></g>
-<g class="orbit" style="--orbit-duration:88s"><g transform="translate(332.561 109.690)"><g class="upright" style="transform-origin:0px 0px">
+<g class="orbit retrograde" style="--orbit-duration:115s"><g transform="translate(364.708 148.000)"><g class="upright" style="transform-origin:0px 0px">
 <circle r="8" fill="#F5EFE5" stroke="#A05236" stroke-width=".8"/><circle r="4" fill="#A05236"/>
 <text y="-13" font-size="9" font-family="monospace" fill="#705747" text-anchor="middle" paint-order="stroke" stroke="#F5EFE5" stroke-width="3" stroke-linejoin="round">AI APPLICATIONS</text>
 </g></g></g>
-<g class="orbit" style="--orbit-duration:96s"><g transform="translate(420.000 220.000)"><g class="upright" style="transform-origin:0px 0px">
+<g class="orbit elliptical" style="--orbit-duration:155s"><g transform="translate(0 0)"><g class="upright" style="transform-origin:0px 0px">
 <circle r="8" fill="#F5EFE5" stroke="#A05236" stroke-width=".8"/><circle r="4" fill="#A05236"/>
 <text y="-13" font-size="9" font-family="monospace" fill="#705747" text-anchor="middle" paint-order="stroke" stroke="#F5EFE5" stroke-width="3" stroke-linejoin="round">RETRIEVAL SYSTEMS</text>
 </g></g></g>
-<g class="orbit" style="--orbit-duration:104s"><g transform="translate(384.532 380.520)"><g class="upright" style="transform-origin:0px 0px">
+<g class="orbit" style="--orbit-duration:210s"><g transform="translate(240.000 436.000)"><g class="upright" style="transform-origin:0px 0px">
 <circle r="8" fill="#F5EFE5" stroke="#A05236" stroke-width=".8"/><circle r="4" fill="#A05236"/>
 <text y="-13" font-size="9" font-family="monospace" fill="#705747" text-anchor="middle" paint-order="stroke" stroke="#F5EFE5" stroke-width="3" stroke-linejoin="round">INFRASTRUCTURE</text>
 </g></g></g>
-<g class="orbit retrograde" style="--orbit-duration:112s"><g transform="translate(-12.000 220.000)"><g class="upright" style="transform-origin:0px 0px">
+<g class="orbit retrograde" style="--orbit-duration:280s"><g transform="translate(21.762 346.000)"><g class="upright" style="transform-origin:0px 0px">
 <circle r="8" fill="#F5EFE5" stroke="#A05236" stroke-width=".8"/><circle r="4" fill="#A05236"/>
 <text y="-13" font-size="9" font-family="monospace" fill="#705747" text-anchor="middle" paint-order="stroke" stroke="#F5EFE5" stroke-width="3" stroke-linejoin="round">CAREER EXPLORATION</text>
 </g></g></g>
-<g class="orbit" style="--orbit-duration:120s"><g transform="translate(54.878 440.621)"><g class="upright" style="transform-origin:0px 0px">
+<g class="orbit" style="--orbit-duration:360s"><g transform="translate(-9.415 76.000)"><g class="upright" style="transform-origin:0px 0px">
 <circle r="8" fill="#F5EFE5" stroke="#A05236" stroke-width=".8"/><circle r="4" fill="#A05236"/>
 <text y="-13" font-size="9" font-family="monospace" fill="#705747" text-anchor="middle" paint-order="stroke" stroke="#F5EFE5" stroke-width="3" stroke-linejoin="round">TESTING &amp; RELIABILITY</text>
 </g></g></g>
