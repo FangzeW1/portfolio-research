@@ -48,10 +48,87 @@
         </div>
       </div>
       <div class="home-hero-visual">
-        <img class="portfolio-constellation"
-             src="images/portfolio-constellation.svg?v=retrograde-2026-12-08"
-             alt="Portfolio constellation connecting web development, AI applications, retrieval systems, infrastructure, testing and reliability, and career exploration."
-             width="550" height="490">
+        <svg class="portfolio-constellation" role="img" aria-label="Animated constellation of technical interests" width="550" height="490" xmlns="http://www.w3.org/2000/svg" viewBox="-35 -25 550 490">
+<style>
+.orbit { transform-origin: 240px 220px; animation: revolve var(--orbit-duration, 100s) linear infinite; }
+.upright { animation: counter var(--orbit-duration, 100s) linear infinite; }
+.orbit.retrograde, .orbit.retrograde .upright { animation-direction: reverse; }
+@keyframes revolve { to { transform: rotate(360deg); } }
+@keyframes counter { to { transform: rotate(-360deg); } }
+.dot { animation: twinkle 5s ease-in-out infinite alternate; }
+@keyframes twinkle { from { opacity:.12; } to { opacity:.85; } }
+@media (prefers-reduced-motion: reduce) { .orbit,.upright,.dot { animation:none; } }
+.upright text { transition: opacity .35s ease; }
+</style>
+<g fill="none" stroke="#B5A18D" stroke-width=".75" opacity=".65">
+<circle cx="240" cy="220" r="66" />
+<circle cx="240" cy="220" r="92" stroke-dasharray="2 5"/>
+<circle cx="240" cy="220" r="118" />
+<circle cx="240" cy="220" r="144" stroke-dasharray="2 5"/>
+<circle cx="240" cy="220" r="170" />
+<circle cx="240" cy="220" r="196" stroke-dasharray="2 5"/>
+</g>
+<g fill="#A05236">
+<circle class="dot" cx="55" cy="80" r="1.8" opacity=".6" style="animation-delay:-0s;animation-duration:4s"/>
+<circle class="dot" cx="170" cy="45" r="1.8" opacity=".6" style="animation-delay:-0.83s;animation-duration:5s"/>
+<circle class="dot" cx="330" cy="63" r="1.8" opacity=".6" style="animation-delay:-1.66s;animation-duration:6s"/>
+<circle class="dot" cx="420" cy="142" r="1.8" opacity=".6" style="animation-delay:-2.4899999999999998s;animation-duration:7s"/>
+<circle class="dot" cx="420" cy="330" r="1.8" opacity=".6" style="animation-delay:-3.32s;animation-duration:4s"/>
+<circle class="dot" cx="320" cy="401" r="1.8" opacity=".6" style="animation-delay:-4.1499999999999995s;animation-duration:5s"/>
+<circle class="dot" cx="105" cy="370" r="1.8" opacity=".6" style="animation-delay:-4.9799999999999995s;animation-duration:6s"/>
+<circle class="dot" cx="58" cy="260" r="1.8" opacity=".6" style="animation-delay:-5.81s;animation-duration:7s"/>
+</g>
+<circle cx="240" cy="220" r="35" fill="#F5EFE5" stroke="#A05236"/>
+<circle cx="240" cy="220" r="29" fill="none" stroke="#A05236" stroke-dasharray="1 4"/>
+<text x="240" y="227" text-anchor="middle" font-family="Georgia, serif" font-size="23" fill="#594336">FW</text>
+<g class="orbit" style="--orbit-duration:80s"><g transform="translate(193.331 173.331)"><g class="upright" style="transform-origin:0px 0px">
+<circle r="10" fill="#F5EFE5" stroke="#A05236" stroke-width=".8"/><circle r="5" fill="#A05236"/>
+<text y="-16" font-size="9" font-family="monospace" fill="#705747" text-anchor="middle" paint-order="stroke" stroke="#F5EFE5" stroke-width="3" stroke-linejoin="round">WEB DEV</text>
+</g></g></g>
+<g class="orbit" style="--orbit-duration:88s"><g transform="translate(299.136 149.524)"><g class="upright" style="transform-origin:0px 0px">
+<circle r="10" fill="#F5EFE5" stroke="#A05236" stroke-width=".8"/><circle r="5" fill="#A05236"/>
+<text y="-16" font-size="9" font-family="monospace" fill="#705747" text-anchor="middle" paint-order="stroke" stroke="#F5EFE5" stroke-width="3" stroke-linejoin="round">APPLIED AI</text>
+</g></g></g>
+<g class="orbit" style="--orbit-duration:96s"><g transform="translate(358.000 220.000)"><g class="upright" style="transform-origin:0px 0px">
+<circle r="10" fill="#F5EFE5" stroke="#A05236" stroke-width=".8"/><circle r="5" fill="#A05236"/>
+<text y="-16" font-size="9" font-family="monospace" fill="#705747" text-anchor="middle" paint-order="stroke" stroke="#F5EFE5" stroke-width="3" stroke-linejoin="round">RETRIEVAL</text>
+</g></g></g>
+<g class="orbit" style="--orbit-duration:104s"><g transform="translate(336.355 327.013)"><g class="upright" style="transform-origin:0px 0px">
+<circle r="10" fill="#F5EFE5" stroke="#A05236" stroke-width=".8"/><circle r="5" fill="#A05236"/>
+<text y="-16" font-size="9" font-family="monospace" fill="#705747" text-anchor="middle" paint-order="stroke" stroke="#F5EFE5" stroke-width="3" stroke-linejoin="round">INFRASTRUCTURE</text>
+</g></g></g>
+<g class="orbit retrograde" style="--orbit-duration:112s"><g transform="translate(70.000 220.000)"><g class="upright" style="transform-origin:0px 0px">
+<circle r="10" fill="#F5EFE5" stroke="#A05236" stroke-width=".8"/><circle r="5" fill="#A05236"/>
+<text y="-16" font-size="9" font-family="monospace" fill="#705747" text-anchor="middle" paint-order="stroke" stroke="#F5EFE5" stroke-width="3" stroke-linejoin="round">CAREERS</text>
+</g></g></g>
+<g class="orbit" style="--orbit-duration:120s"><g transform="translate(114.014 370.145)"><g class="upright" style="transform-origin:0px 0px">
+<circle r="10" fill="#F5EFE5" stroke="#A05236" stroke-width=".8"/><circle r="5" fill="#A05236"/>
+<text y="-16" font-size="9" font-family="monospace" fill="#705747" text-anchor="middle" paint-order="stroke" stroke="#F5EFE5" stroke-width="3" stroke-linejoin="round">RELIABILITY</text>
+</g></g></g>
+</svg>
+<script>
+(() => {
+ const svg = document.querySelector('svg.portfolio-constellation');
+ if (!svg) return;
+ const groups = [...svg.querySelectorAll('.orbit')];
+ const labels = groups.map(g => g.querySelector('text'));
+ const nodes = groups.map(g => g.querySelector('.upright circle'));
+ const center = svg.querySelector('circle[r="35"]');
+ const overlaps = (a,b,p=4) => a.left < b.right+p && a.right+p > b.left && a.top < b.bottom+p && a.bottom+p > b.top;
+ function check() {
+   if (document.hidden) return;
+   const boxes = labels.map(e => e.getBoundingClientRect());
+   const obstacles = nodes.map(e => e.getBoundingClientRect());
+   const central = center.getBoundingClientRect();
+   for (let i=0;i<labels.length;i++) {
+     const blocked = overlaps(boxes[i],central) || obstacles.some((b,j)=>i!==j && overlaps(boxes[i],b)) || boxes.some((b,j)=>j>i && overlaps(boxes[i],b,8));
+     labels[i].style.opacity = blocked ? '.25' : '1';
+   }
+ }
+ check();
+ setInterval(check, 100);
+})();
+</script>
       </div>
     </section>
 
