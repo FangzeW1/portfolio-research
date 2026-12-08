@@ -68,6 +68,20 @@ main { overflow-x: clip; }
   .home-hero-intro .hero-actions .text-link { padding-inline:10px; }
 }
 </style>
+<style>
+@media (min-width: 901px) {
+  .home-research-categories { grid-template-columns: repeat(4,minmax(0,1fr)); }
+}
+@media (min-width: 651px) and (max-width: 900px) {
+  .home-research-categories { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .home-research-categories .research-link:nth-child(3) { border-left:0; padding-left:0; }
+  .home-research-categories .research-link:nth-child(n+3) { border-top:1px solid var(--line); }
+}
+@media (max-width:650px) {
+  .home-research-categories { grid-template-columns:1fr; }
+  .home-research-categories .research-link { border-left:0; padding:17px 0; border-bottom:1px solid var(--line); }
+}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -566,7 +580,7 @@ main { overflow-x: clip; }
     </section>
 
     <section class="wrap home-section selected-work" aria-labelledby="selected-heading">
-      <div class="home-section-heading" style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+      <div class="home-section-heading" style="max-width:none;display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:12px;">
         <div>
           <p class="eyebrow">Selected work</p>
           <h2 id="selected-heading">Additional work</h2>
@@ -624,23 +638,27 @@ main { overflow-x: clip; }
       <div class="home-section-heading">
         <p class="eyebrow">Research</p>
         <h2 id="research-heading">Notes alongside the work</h2>
-        <p>Concise references, practice exercises, and career research collected in one place.</p>
+        <p>Technical references on AI, application engineering, and infrastructure, alongside career and planning notes.</p>
       </div>
-      <div class="research-links">
-        <a class="research-link" href="research.html">
-          <strong>Technical topics ↗</strong>
-          <span>RAG, MCP, chat APIs, and core AI engineering concepts.</span>
+      <div class="research-links home-research-categories">
+        <a class="research-link" href="research.html#ai-retrieval-heading">
+          <strong>AI &amp; Information Retrieval ↗</strong>
+          <span>RAG, MCP, chat APIs, and data ingestion.</span>
         </a>
-        <a class="research-link" href="study.html">
-          <strong>Interactive study lab ↗</strong>
-          <span>Practice retrieval, integration, and delivery scenarios.</span>
+        <a class="research-link" href="research.html#application-engineering-heading">
+          <strong>Application Engineering ↗</strong>
+          <span>Backend architecture, authentication, databases, and testing.</span>
         </a>
-        <a class="research-link" href="career.html">
-          <strong>Career research ↗</strong>
-          <span>Archived research on software and applied AI roles.</span>
+        <a class="research-link" href="research.html#infrastructure-operations-heading">
+          <strong>Infrastructure &amp; Development Operations ↗</strong>
+          <span>Docker, hosting, CI/CD, and version control.</span>
+        </a>
+        <a class="research-link" href="research.html#career-planning-heading">
+          <strong>Career &amp; Planning ↗</strong>
+          <span>Career exploration and earlier planning notes.</span>
         </a>
       </div>
-      <p class="meta"><a href="research.html">View the research index and planning notes →</a></p>
+      <p class="meta"><a href="research.html">View all research →</a> · <a href="study.html">Interactive study lab</a></p>
     </section>
 
     <section class="about-section" aria-labelledby="about-heading">
