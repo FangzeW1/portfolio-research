@@ -1603,3 +1603,65 @@ a.button-link:hover {
 .site-header .js .menu-toggle, .js .site-header .menu-toggle { background: #604536; color: #fff8ef; border-color: #e0c4ad; }
 .js .site-header .menu-toggle:hover { background: #755544; border-color: #f5cba7; }
 @media (max-width: 900px) { .site-header .links a { border-bottom-color: #947563; } .site-header .links a[aria-current="page"], .site-header .links a:hover { border-bottom-color: #e9b991; } }
+
+
+/* Project action alignment, pending applications, and availability explanation. */
+.selected-projects > .work-card {
+  display: flex;
+  flex-direction: column;
+}
+.selected-projects > .work-card > .work-card-copy {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.selected-projects > .work-card .work-card-links {
+  margin-top: auto;
+  padding-top: 10px;
+  align-items: center;
+}
+.project-app-card .project-app-actions {
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.project-try-pending {
+  display: inline-block;
+  padding: 9px 13px;
+  border: 1px solid #B3A9A0;
+  background: #E4E0DB;
+  color: #5C5752;
+  font: inherit;
+  font-weight: 700;
+  line-height: inherit;
+  cursor: help;
+}
+.project-try-pending:hover,
+.project-try-pending:focus-visible {
+  background: #D9D4CF;
+  border-color: #867C73;
+}
+.project-pending-notice {
+  position: relative;
+  display: inline-flex;
+}
+.project-pending-message {
+  display: block;
+  position: absolute;
+  z-index: 5;
+  bottom: calc(100% + 10px);
+  left: 0;
+  width: min(280px, 75vw);
+  padding: 10px 12px;
+  background: var(--dark);
+  color: var(--surface);
+  border: 1px solid var(--accent-soft);
+  box-shadow: 0 5px 16px #30282130;
+  font-size: .875rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.project-pending-message[hidden] { display: none; }
+@media (max-width: 850px) {
+  .selected-projects-single .work-card { display: flex; }
+}

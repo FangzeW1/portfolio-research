@@ -39,6 +39,7 @@ main { overflow-x: clip; }
   a.button-link.project-case-study:hover { background:#F3E5BF; border-color:#927020; box-shadow:inset 0 0 0 1px #927020; color:#624715; }
   a.button-link.project-try:hover { background:var(--accent-hover); border-color:var(--accent-hover); color:var(--surface); }
 </style>
+  <script src="project-availability.js?v=2026-12-08" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -611,6 +612,27 @@ main { overflow-x: clip; }
             <div class="work-card-links">
               <a class="button-link project-try" href="https://calc.fwang-is373.lol" target="_blank" rel="noopener noreferrer">Try it!</a>
           <a class="button-link project-case-study" href="calculator-case-study.html">Case study</a>
+            </div>
+          </div>
+        </article>
+        <article class="work-card">
+          <div class="work-card-visual">
+            <p class="eyebrow">Student career discovery · in development</p>
+            <div class="study-flow">
+              <span>Describe interests</span>
+              <span class="diagram-arrow" aria-hidden="true">→</span>
+              <span>Match pathways</span>
+              <span class="diagram-arrow" aria-hidden="true">→</span>
+              <span>Check BLS sources</span>
+            </div>
+          </div>
+          <div class="work-card-copy">
+            <h3>Career Pathway Explorer</h3>
+            <p>An IS373 group project helping IT students explore career paths using source-cited content and interest matching. The matching backend and separate interface prototype still need full integration and verification.</p>
+            <p class="project-meta">FastAPI · SQLite · TF-IDF · BLS</p>
+            <div class="work-card-links">
+              <span class="project-pending-notice"><button type="button" class="project-try-pending" aria-expanded="false" aria-controls="pathway-pending-home">Try it!</button><span id="pathway-pending-home" class="project-pending-message" role="status" hidden>The public student-facing application isn't available yet. The group is completing integration and verification.</span></span>
+              <a class="button-link project-case-study" href="career-pathway-case-study.html">Case study</a>
             </div>
           </div>
         </article>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="An individual IS373 case study on career-pathway content review, cited research, and a group interest-matching system in development.">
+  <title>Career Pathway Explorer · Fangze Wang Portfolio</title>
+  <link rel="stylesheet" href="style.css?v=project-card-actions-2026-12-06"><script src="navigation.js?v=mobile-nav-2026-12-04" defer></script>
+<style>
+  a.button-link.project-try { background:var(--accent); border-color:var(--accent); color:var(--surface); }
+  a.button-link.project-try:hover { background:var(--accent-hover); border-color:var(--accent-hover); color:var(--surface); }
+</style>
+  <script src="project-availability.js?v=2026-12-08" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Main navigation">
+      <a class="brand" href="index.html">Fangze Wang <span>/ Portfolio</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="menu-toggle-label">Menu</span> <span aria-hidden="true">+</span></button>
+      <div class="links" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="projects.html" aria-current="page">Projects</a>
+        <a href="research.html">Research</a>
+        <a href="topics.html">Topics</a>
+        <a href="study.html">Study Lab</a>
+        <a href="career.html">Career research</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" tabindex="-1" class="wrap">
+    <div class="hero">
+      <p class="eyebrow">IS373 group project / individual case study</p>
+      <h1>Career Pathway Explorer</h1>
+      <p class="lead">Helping IT students investigate possible career directions through transparent interest matching and traceable original sources.</p>
+      <p class="meta"><a href="projects.html#career-pathway">← Projects</a> · Fangze Wang · In development</p>
+      <div class="project-links">
+        <span class="project-pending-notice"><button type="button" class="project-try-pending" aria-expanded="false" aria-controls="pathway-pending-case">Try it!</button><span id="pathway-pending-case" class="project-pending-message" role="status" hidden>The public student-facing application isn't available yet. The group is completing integration and verification.</span></span>
+        <a class="button-link" href="https://github.com/edgaroj52218/is373-group-content-system">View source</a>
+      </div>
+    </div>
+    <section class="section panel">
+      <h2>The problem and student journey</h2>
+      <p>Undergraduate IT students may know what they enjoy without knowing which occupational titles to investigate. The planned experience starts with a short description of interests, suggests up to three relevant pathways, explains the matching evidence, and connects the student to the original occupational sources. The site should support further research, not promise a career outcome.</p>
+      <p>The scope is six career pathway articles, a student search screen, a matching API, and a GitHub content review and publication process.</p>
+    </section>
+    <section class="section panel">
+      <h2>How the system is being built</h2>
+      <p>The repository contains a FastAPI backend with a <code>/api/match</code> endpoint, a SQLite importer, and section-level TF-IDF vectors. The matcher ranks eligible published pathways by cosine similarity, uses a minimum similarity threshold of 0.06, and returns up to three suggestions with matching sections and source information.</p>
+      <p>Source records identify U.S. Bureau of Labor Statistics publications, their checked dates, and reuse information. The importer rejects missing or unknown source citations and excludes unpublished drafts from results. Citation checks do not independently establish that every factual claim is accurate.</p>
+      <p>Edgar's separate HTML, CSS, and JavaScript student-facing prototype has mock-response browser checks, but its proposed response shape differs from the backend's current contract. Connecting them and verifying the complete hosted experience remain outstanding.</p>
+    </section>
+    <section class="section panel">
+      <h2>My contributions</h2>
+      <p>I designed the content review and publication workflow, added a GitHub pull request checklist, and authored Data Analyst and Cloud Engineer pathway drafts. My drafts use registered BLS sources and explicitly distinguish specialized career labels from broader BLS occupations where statistics are reported.</p>
+      <p>The workflow requires another teammate to review source claims, reference years, contextual details, wording, and citation links. It records corrections, approval, and evidence in the pull request. Content progresses through draft, approved, and published; only published material is eligible to appear in matching results after import.</p>
+      <p>The workflow and both drafts were merged through <a href="https://github.com/edgaroj52218/is373-group-content-system/pull/2">PR #2</a>. Both of my career pages currently remain <strong>drafts</strong> awaiting independent source review and publication.</p>
+      <p><a href="https://github.com/edgaroj52218/is373-group-content-system/blob/main/docs/content-review.md">Editorial workflow</a> · <a href="https://github.com/edgaroj52218/is373-group-content-system/blob/main/pathways/data-analyst.md">Data Analyst draft</a> · <a href="https://github.com/edgaroj52218/is373-group-content-system/blob/main/pathways/cloud-engineer.md">Cloud Engineer draft</a></p>
+    </section>
+    <section class="section panel">
+      <h2>Team responsibilities</h2>
+      <p>Mohamad owns source registration, backend import and TF-IDF matching, hosting, and the security operations and IT support pages. Edgar owns the student-facing prototype, search-result explanations and source links, and the network administration and software development pages. I own editorial review rules, publication evidence, and the data analyst and cloud engineer pages. The team reviews one another's work.</p>
+      <p>IT Support has been reviewed and marked published in Git. The other pathways still require the appropriate reviews or publication decisions; publication on the hosted system must be checked independently.</p>
+    </section>
+    <section class="section panel">
+      <h2>Evidence, limits, and next steps</h2>
+      <p>In my editorial workflow pull request, the reported checks included 14 passing automated tests and an importer run that processed five registered sources, four pathways, and 28 sections. These are results recorded for that revision, not a claim that the complete application has passed end-to-end verification.</p>
+      <p>The repository also documents isolated frontend checks for keyboard interaction, error cases, and a simulated 360-pixel layout. Those tests used mock data, not live backend results or a physical device.</p>
+      <p>Remaining work includes adapting the frontend to the API, independently reviewing remaining pathway articles, reimporting reviewed content on the host, testing citations end to end, and checking the completed student experience on desktop and mobile. This case study will be updated as that evidence is recorded.</p>
+      <p><a href="https://github.com/edgaroj52218/is373-group-content-system/blob/main/README.md">Project status</a> · <a href="https://github.com/edgaroj52218/is373-group-content-system/blob/main/career-pathway/checks.md">Checks and planned verification</a></p>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap">Fangze Wang · Portfolio <a href="https://github.com/FangzeW1/portfolio-research">Site source</a> · Work in progress</div>
+  </footer>
+</body>
+</html>
