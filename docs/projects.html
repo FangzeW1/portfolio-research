@@ -91,14 +91,12 @@
         <div>
           <span class="pill">IS373 · Working prototype</span>
           <h2>RAG Chatbot</h2>
-          <p>The Portfolio Technical Knowledge Explorer is a Next.js chatbot for questions about portfolio architecture, deployment, testing, and limitations. It uses local MiniLM embeddings and LanceDB to retrieve up to eight candidates and sends up to five distinct passages to Groq.</p>
-          <p>Ingestion splits five Markdown documents by section, targeting about 1,100 characters per chunk without overlap. The repository has 11 automated tests covering chunking and response-stream handling.</p>
-          <p>The interface groups the passages sent to Groq by source document, numbers them in retrieval order, and links to each full document. Readers can use these passages to check individual claims.</p>
-          <p class="meta">Chunking · 384-dimensional embeddings · vector retrieval · streamed responses</p>
-          <p class="meta">The chatbot is publicly hosted on DigitalOcean as a rate-limited working prototype.</p>
+          <p>The Portfolio Technical Knowledge Explorer answers questions about portfolio architecture, deployment, testing, and limitations using project documentation.</p>
+          <p>It retrieves relevant passages with MiniLM and LanceDB, generates answers through Groq, and displays the retrieved evidence alongside links to full source documents.</p>
+          <p class="meta">Next.js · MiniLM · LanceDB · Groq · Docker</p>
         </div>
         <div class="project-app-actions">
-          <a class="button-link project-try" href="https://rag.fwang-is373.lol" target="_blank" rel="noopener noreferrer">Try it!</a>
+          <a class="button-link project-try" href="rag-chatbot.html">Try it!</a>
           <a class="button-link project-case-study" href="rag-case-study.html" aria-label="Case study for the RAG Chatbot">Case study</a>
         </div>
       </article>
