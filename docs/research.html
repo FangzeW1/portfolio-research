@@ -6,6 +6,34 @@
   <meta name="description" content="Technical topics, interactive study exercises, career research, and planning notes by Fangze Wang.">
   <title>Research · Fangze Wang Portfolio</title>
   <link rel="stylesheet" href="style.css?v=mobile-nav-2026-12-04"><script src="navigation.js?v=mobile-nav-2026-12-04" defer></script>
+<style>
+  a.button-link.project-research { background:var(--bg); border-color:#85817B; box-shadow:inset 0 0 0 1px #85817B; color:#55514C; }
+  a.button-link.project-research:hover { background:#E4E0DB; border-color:#625E58; box-shadow:inset 0 0 0 1px #625E58; color:#393632; }
+  .research-hero { display:grid; grid-template-columns:minmax(0,1fr) clamp(160px,22%,250px); column-gap:20px; align-items:center; }
+  .research-hero > .eyebrow { grid-column:1; grid-row:1; }
+  .research-hero > h1 { grid-column:1; grid-row:2; min-width:0; overflow-wrap:break-word; }
+  .research-hero > .lead { grid-column:1; grid-row:3; }
+  .research-instrument { grid-column:2; grid-row:1 / 4; width:100%; max-height:160px; display:block; pointer-events:none; }
+  .research-ring { transform-origin:80px 80px; animation:research-spin 80s linear infinite; }
+  .research-ring-reverse { transform-origin:80px 80px; animation:research-spin 110s linear infinite reverse; }
+  @keyframes research-spin { to { transform:rotate(360deg); } }
+  .research-catalogue { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:20px; }
+  .research-entry { display:flex; flex-direction:column; align-items:flex-start; min-width:0; padding:16px 20px; border:1px solid var(--line); background:var(--surface); }
+  .research-entry .eyebrow { margin:0 0 5px; color:#805E24; }
+  .research-entry h2 { font-size:clamp(1.2rem,1.8vw,1.5rem); margin:0 0 6px; }
+  .research-entry p:not(.eyebrow) { color:var(--muted); margin:0 0 12px; }
+  .research-entry .button-link { margin-top:auto; min-height:44px; }
+  @media(max-width:850px) {
+    .research-hero { grid-template-columns:minmax(0,1fr) clamp(84px,24%,140px); column-gap:8px; }
+    .research-hero > .lead { grid-column:1 / -1; }
+    .research-instrument { grid-row:1 / 3; }
+  }
+  @media(max-width:650px) {
+    .research-catalogue { grid-template-columns:minmax(0,1fr); gap:12px; }
+    .research-entry { padding:14px 16px; }
+  }
+  @media(prefers-reduced-motion:reduce) { .research-ring,.research-ring-reverse { animation:none; } }
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -27,31 +55,48 @@
   </header>
 
   <main id="main-content" tabindex="-1" class="wrap">
-    <div class="hero">
-      <p class="eyebrow">Research and learning</p>
-      <h1>Technical notes and practice.</h1>
-      <p class="lead">A compact index of technical references, interactive exercises, career research, and working planning notes.</p>
+    <div class="hero research-hero">
+      <p class="eyebrow">Index / research</p>
+      <h1>Research and exploration</h1>
+      <p class="lead">Technical references, practical exercises, and collected research.</p>
+      <svg class="research-instrument" viewBox="0 0 160 160" aria-hidden="true" focusable="false">
+        <g fill="none" stroke="#B38B35" stroke-width=".8"><circle cx="80" cy="80" r="72" stroke-dasharray="2 4"/><circle cx="80" cy="80" r="59"/><circle cx="80" cy="80" r="54"/><path d="M80 21V31" transform="rotate(0 80 80)"/><path d="M80 21V25" transform="rotate(10 80 80)"/><path d="M80 21V25" transform="rotate(20 80 80)"/><path d="M80 21V31" transform="rotate(30 80 80)"/><path d="M80 21V25" transform="rotate(40 80 80)"/><path d="M80 21V25" transform="rotate(50 80 80)"/><path d="M80 21V31" transform="rotate(60 80 80)"/><path d="M80 21V25" transform="rotate(70 80 80)"/><path d="M80 21V25" transform="rotate(80 80 80)"/><path d="M80 21V31" transform="rotate(90 80 80)"/><path d="M80 21V25" transform="rotate(100 80 80)"/><path d="M80 21V25" transform="rotate(110 80 80)"/><path d="M80 21V31" transform="rotate(120 80 80)"/><path d="M80 21V25" transform="rotate(130 80 80)"/><path d="M80 21V25" transform="rotate(140 80 80)"/><path d="M80 21V31" transform="rotate(150 80 80)"/><path d="M80 21V25" transform="rotate(160 80 80)"/><path d="M80 21V25" transform="rotate(170 80 80)"/><path d="M80 21V31" transform="rotate(180 80 80)"/><path d="M80 21V25" transform="rotate(190 80 80)"/><path d="M80 21V25" transform="rotate(200 80 80)"/><path d="M80 21V31" transform="rotate(210 80 80)"/><path d="M80 21V25" transform="rotate(220 80 80)"/><path d="M80 21V25" transform="rotate(230 80 80)"/><path d="M80 21V31" transform="rotate(240 80 80)"/><path d="M80 21V25" transform="rotate(250 80 80)"/><path d="M80 21V25" transform="rotate(260 80 80)"/><path d="M80 21V31" transform="rotate(270 80 80)"/><path d="M80 21V25" transform="rotate(280 80 80)"/><path d="M80 21V25" transform="rotate(290 80 80)"/><path d="M80 21V31" transform="rotate(300 80 80)"/><path d="M80 21V25" transform="rotate(310 80 80)"/><path d="M80 21V25" transform="rotate(320 80 80)"/><path d="M80 21V31" transform="rotate(330 80 80)"/><path d="M80 21V25" transform="rotate(340 80 80)"/><path d="M80 21V25" transform="rotate(350 80 80)"/><path d="M80 2V158M2 80H158" opacity=".45"/></g>
+        <g class="research-ring" fill="none" stroke="#A05236" stroke-width="1.6"><ellipse cx="80" cy="80" rx="51" ry="21" transform="rotate(-35 80 80)"/><ellipse cx="80" cy="80" rx="51" ry="23" transform="rotate(55 80 80)"/><circle cx="121" cy="48" r="3" fill="#25354B" stroke="none"/></g>
+        <g class="research-ring-reverse" fill="none" stroke="#B38B35" stroke-width="1.3"><ellipse cx="80" cy="80" rx="17" ry="50" transform="rotate(-12 80 80)"/><circle cx="80" cy="30" r="3" fill="#A05236" stroke="none"/></g>
+        <circle cx="80" cy="80" r="12" fill="#EDE2D3" stroke="#A05236"/><circle cx="80" cy="80" r="5" fill="#B38B35"/>
+      </svg>
     </div>
-
-    <section class="section" aria-label="Research resources">
-      <div class="resource-list">
-        <article class="resource-item">
-          <h2><a href="topics.html">Technical topics</a></h2>
-          <p>Reference notes on RAG and vector search, Model Context Protocol, chat APIs, embeddings, retrieval, and evaluation.</p>
-        </article>
-        <article class="resource-item">
-          <h2><a href="study.html">Interactive study lab</a></h2>
-          <p>Self-check questions and suggested approaches for RAG, MCP, API integration, and FDE scenarios.</p>
-        </article>
-        <article class="resource-item">
-          <h2><a href="career.html">Career research</a></h2>
-          <p>Archived research on software development, applied AI, and forward-deployed engineering roles.</p>
-        </article>
-        <article class="resource-item">
-          <h2><a href="planning.html">Planning notes</a></h2>
-          <p>Working roadmap and design notes. These are plans and concepts, not completed projects.</p>
-        </article>
-      </div>
+    <section class="section research-catalogue" aria-label="Research resources">
+      <article class="research-entry">
+        <p class="eyebrow">Catalogue / 01</p>
+        <h2>Technical topics</h2>
+        <p>Reference notes on RAG and vector search, Model Context Protocol, chat APIs, embeddings, retrieval, and evaluation.</p>
+        <a class="button-link project-research" href="topics.html" aria-label="Read research: Technical topics">Read research</a>
+      </article>
+      <article class="research-entry">
+        <p class="eyebrow">Catalogue / 02</p>
+        <h2>Interactive study lab</h2>
+        <p>Self-check questions and suggested approaches for RAG, MCP, API integration, and FDE scenarios.</p>
+        <a class="button-link project-research" href="study.html" aria-label="Read research: Interactive study lab">Read research</a>
+      </article>
+      <article class="research-entry">
+        <p class="eyebrow">Catalogue / 03</p>
+        <h2>AI and programming research</h2>
+        <p>Earlier research into applied AI and programming, kept as a separate reference.</p>
+        <a class="button-link project-research" href="https://fangzew1.github.io/is218-creative-plan/research.html" aria-label="Read research: AI and programming research">Read research</a>
+      </article>
+      <article class="research-entry">
+        <p class="eyebrow">Catalogue / 04</p>
+        <h2>Career research</h2>
+        <p>Archived research on software development, applied AI, and forward-deployed engineering roles, including portfolio and career directions.</p>
+        <a class="button-link project-research" href="career.html" aria-label="Read research: Career research">Read research</a>
+      </article>
+      <article class="research-entry">
+        <p class="eyebrow">Catalogue / 05</p>
+        <h2>Planning notes</h2>
+        <p>Earlier working roadmap and design notes. These are plans and concepts, not completed projects.</p>
+        <a class="button-link project-research" href="planning.html" aria-label="Read research: Planning notes">Read research</a>
+      </article>
     </section>
   </main>
 
