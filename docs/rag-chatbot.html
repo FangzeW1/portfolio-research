@@ -30,12 +30,12 @@
       <div class="eyebrow">Projects / working prototype</div>
       <h1>RAG Chatbot</h1>
       <p class="lead">The Portfolio Technical Knowledge Explorer answers questions about portfolio architecture, deployment, testing, and limitations using project-owned Markdown documentation.</p>
-      <p class="meta"><a href="projects.html">← All projects</a> · Updated December 6, 2026</p>
+      <p class="meta"><a href="projects.html">← All projects</a> · Documentation updated December 9, 2026 · Redesigned application pending verification</p>
     </div>
 
     <section class="section panel" id="run-rag">
       <h2>Try the live chatbot</h2>
-      <p>Ask a question about portfolio projects and technical decisions. Groq streams the response to the application, and the browser displays the answer once the stream completes successfully.</p>
+      <p>Ask a question about portfolio projects and technical decisions. The currently deployed version displays its answer after stream completion. A redesigned conversation interface with progressive token display, generation cancellation, and clearer evidence states is being prepared on a separate feature branch; it has not yet been deployed.</p>
       <p class="meta">Example: Why was LanceDB selected for this project?</p>
       <iframe class="rag-frame" src="https://rag.fwang-is373.lol" title="Interactive RAG Chatbot" referrerpolicy="strict-origin-when-cross-origin"></iframe>
       <p class="rag-demo-note"><a class="rag-demo-link" href="https://rag.fwang-is373.lol" target="_blank" rel="noopener noreferrer">Open the standalone chatbot ↗</a> if the embedded view does not load.</p>
@@ -53,7 +53,7 @@
           <span class="eyebrow">Document-grounded generation</span>
         </div>
         <div class="diagram-row" aria-label="Document ingestion flow">
-          <div class="diagram-node"><strong>Project documents</strong><span>Five technical Markdown files</span></div>
+          <div class="diagram-node"><strong>Project documents</strong><span>Seven project-focused Markdown files in the upcoming release</span></div>
           <span class="diagram-arrow" aria-hidden="true">→</span>
           <div class="diagram-node"><strong>Markdown sections</strong><span>About 1,100 characters per chunk · no overlap</span></div>
           <span class="diagram-arrow" aria-hidden="true">→</span>
@@ -64,19 +64,19 @@
           <span class="diagram-arrow" aria-hidden="true">→</span>
           <div class="diagram-node"><strong>Search LanceDB</strong><span>Up to eight candidates · up to five distinct passages for Groq</span></div>
           <span class="diagram-arrow" aria-hidden="true">→</span>
-          <div class="diagram-node diagram-node-accent"><strong>Groq LLM</strong><span>Answer displayed after stream completion</span></div>
+          <div class="diagram-node diagram-node-accent"><strong>Groq LLM</strong><span>Current live release: answer after completion; proposed revision: progressive display</span></div>
         </div>
         <p id="rag-diagram-description" class="diagram-caption">Within longer sections, the splitter prefers paragraph boundaries, then sentence boundaries, then word boundaries. Ingestion and retrieval both use Xenova/all-MiniLM-L6-v2 to produce normalized 384-dimensional embeddings.</p>
       </div>
 
-      <p>The repository has <strong>11 automated tests</strong> covering chunking and response-stream handling. GitHub Actions runs them before building and publishing the Docker image.</p>
+      <p>Earlier verification recorded <strong>11 automated tests</strong> covering chunking and response-stream handling. GitHub Actions runs them before building and publishing the Docker image.</p>
       <p>The interface displays the passages sent to Groq in expandable panels grouped by source. Each panel shows a passage count, numbered passages in retrieval order, and a link to the full Markdown document. The renderer supports basic Markdown and displays raw HTML as text.</p>
       <p class="meta"><strong>Evidence note:</strong> Retrieved passages identify the context returned by vector search. They are not verified claim-level citations and do not by themselves establish that every generated statement is supported.</p>
     </section>
 
     <section class="section panel" id="rag-walkthrough">
       <h2>RAG Chatbot walkthrough</h2>
-      <p>These screenshots capture an earlier version of the portfolio chatbot. They show a technical question, how to inspect retrieved evidence, and an answer that acknowledges insufficient evidence.</p>
+      <p>These screenshots document the earlier deployed interface and are not previews of the new conversational redesign. Updated screenshots will replace them after the redesigned build has been run and captured. They show a technical question, how to inspect retrieved evidence, and an answer that acknowledges insufficient evidence.</p>
       <div class="walkthrough-images">
         <figure>
           <h3>1. Technical question and response</h3>
@@ -109,11 +109,13 @@
         <li><a href="https://github.com/FangzeW1/is373-rag-prototype/blob/main/documents/04-testing-development.md" target="_blank" rel="noopener noreferrer">Testing and development</a></li>
         <li><a href="https://github.com/FangzeW1/is373-rag-prototype/blob/main/documents/05-limitations.md" target="_blank" rel="noopener noreferrer">Known limitations</a></li>
 
+        <li><a href="https://github.com/FangzeW1/is373-rag-prototype/blob/feature/final-rag-overhaul/documents/06-atlas.md">ATLAS documentation (unreleased branch)</a></li>
+        <li><a href="https://github.com/FangzeW1/is373-rag-prototype/blob/feature/final-rag-overhaul/documents/07-bench-bolt.md">Bench &amp; Bolt documentation (unreleased branch)</a></li>
       </ul>
 
       <h3>Deployment and limitations</h3>
       <p>The Next.js application runs in Docker on DigitalOcean behind Traefik HTTPS. The image includes the embedded LanceDB database, which is rebuilt from the Markdown files during the image build. The demo is public. The server authenticates to Groq using a server-side API key, and Traefik and the app apply request limits.</p>
-      <p>Vector search has no minimum relevance threshold, so it may return unrelated passages. The model is instructed to acknowledge gaps in the evidence, and generated claims still require checking against the source. The chatbot searches the documentation packaged in the deployed image. Updates to that knowledge base require rebuilding and redeploying the image.</p>
+      <p>Vector search currently has no minimum relevance threshold, so it may return unrelated passages. The model is instructed to acknowledge gaps in the evidence, and generated claims still require checking against the source. The chatbot searches the documentation packaged in the deployed image. Updates to that knowledge base require rebuilding and redeploying the image.</p>
     </section>
   </main>
   <footer class="footer">
