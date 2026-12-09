@@ -49,7 +49,7 @@
     iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
     iframe.setAttribute("loading", "lazy");
     // The frame may ask the RAG API but cannot navigate its parent.
-    iframe.setAttribute("sandbox", "allow-scripts allow-same-origin allow-forms allow-popups");
+    iframe.setAttribute("sandbox", "allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox");
     iframe.src = CHAT_URL;
     panel.append(iframe);
   }
