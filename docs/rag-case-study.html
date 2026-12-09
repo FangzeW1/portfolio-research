@@ -48,7 +48,7 @@
     <section class="section panel">
       <h2>Problem and solution</h2>
       <p>Technical information about software projects is often scattered across documents. I built a retrieval-augmented generation (RAG) chatbot that searches my portfolio documentation before answering. Visitors can expand the retrieved passages and open the full source documents.</p>
-      <p>The project began as a local research prototype using TaskNest documentation. The current hosted application uses a portfolio knowledge base covering architecture, deployment, testing, and limitations. An unreleased revision expands it with dedicated ATLAS and Bench &amp; Bolt documents to cover cross-industry opportunity discovery, evidence-based classification, persistent accounts, Flask authorization, and controlled repair workflows. The <a href="https://github.com/FangzeW1/is373-rag-prototype/blob/main/research/evaluation.md">TaskNest evaluation</a> records manual checks on the original corpus.</p>
+      <p>The project began as a local research prototype using TaskNest documentation. The current hosted application uses a portfolio knowledge base covering architecture, deployment, testing, and limitations. The release adds dedicated ATLAS and Bench &amp; Bolt documents, alongside summarized portfolio research articles to cover cross-industry opportunity discovery, evidence-based classification, persistent accounts, Flask authorization, and controlled repair workflows. The <a href="https://github.com/FangzeW1/is373-rag-prototype/blob/main/research/evaluation.md">TaskNest evaluation</a> records manual checks on the original corpus.</p>
     </section>
     <section class="section panel">
       <h2>Architecture and design decisions</h2>
@@ -57,7 +57,7 @@
     </section>
     <section class="section panel">
       <h2>Development and verification</h2>
-      <p>I implemented the retrieval system, browser interface, deployment, and portfolio integration. The feature-branch redesign adds a compact conversational composer, suggested project questions, a visible progressive streaming state, cancellation controls, and a source-oriented presentation. ChatGPT and Codex assisted with implementation, documentation, and troubleshooting. I reviewed changes and checked retrieval and the evidence display, as illustrated in the walkthrough. The repository includes automated tests for chunking and response-stream handling. All 11 local automated tests passed during the December 6, 2026 documentation review. Classmates contributed through peer review.</p>
+      <p>I implemented the retrieval system, browser interface, deployment, and portfolio integration. The conversational redesign adds a compact conversational composer, suggested project questions, a visible progressive streaming state, cancellation controls, and a source-oriented presentation. ChatGPT and Codex assisted with implementation, documentation, and troubleshooting. I reviewed changes and checked retrieval and the evidence display, as illustrated in the walkthrough. The repository includes automated tests for chunking and response-stream handling. All 11 local automated tests passed during the December 6, 2026 documentation review. Classmates contributed through peer review.</p>
     </section>
     <section class="section panel">
       <h2>Improve and hand off</h2>
@@ -65,12 +65,12 @@
         <li>A reviewer asked for a walkthrough. I added screenshots showing an answer, its retrieved evidence, and how the app handles an unsupported question. <a href="https://github.com/FangzeW1/is373-rag-prototype/issues/2#issuecomment-6955527045">Issue #2 follow-up</a></li>
         <li>Reviewers flagged missing tests in CI, outdated README wording, an unlabeled question field, and partial answers that appeared complete. I added tests before image publishing, clarified the README’s historical context, added a persistent field label, and required stream completion before displaying an answer. <a href="https://github.com/FangzeW1/is373-rag-prototype/issues/10">CI #10</a>, <a href="https://github.com/FangzeW1/is373-rag-prototype/issues/11">README #11</a>, <a href="https://github.com/FangzeW1/is373-rag-prototype/issues/12">Accessibility #12</a>, <a href="https://github.com/FangzeW1/is373-rag-prototype/issues/13">Streaming #13</a>, <a href="https://github.com/FangzeW1/is373-rag-prototype/pull/14">Merged PR #14</a></li>
       </ul>
-      <p>Successful peer retesting has yet to be confirmed. The December 9 interface and streaming work is committed to a feature branch, not yet merged or deployed. Live examples and screenshots continue to describe the earlier public release.</p>
-      <p>To test the proposed release locally: run the documented ingestion step, start the Next.js development server, ask a question about ATLAS, inspect the numbered evidence, then interrupt a longer response to confirm partial content is not marked complete. Enter submits and Shift+Enter inserts a newline in the new interface. The <a href="https://github.com/FangzeW1/is373-rag-prototype/blob/main/README.md#run-locally">local setup instructions</a> explain how to run the app. The <a href="#rag-walkthrough">portfolio walkthrough</a> shows what visitors can try.</p>
+      <p>Successful peer retesting has yet to be confirmed. The December 9 revision adds streaming and expanded research coverage. Deployment status should be checked against the published image; the historical screenshots below remain explicitly labeled as captures of an earlier interface.</p>
+      <p>To test the application locally: run the documented ingestion step, start the Next.js development server, ask a question about ATLAS, inspect the numbered evidence, then interrupt a longer response to confirm partial content is not marked complete. Enter submits and Shift+Enter inserts a newline in the new interface. The <a href="https://github.com/FangzeW1/is373-rag-prototype/blob/main/README.md#run-locally">local setup instructions</a> explain how to run the app. The <a href="#rag-walkthrough">portfolio walkthrough</a> shows what visitors can try.</p>
     </section>
     <section class="section panel">
       <h2>Evidence, limitations and next steps</h2>
-      <p>Answer quality depends on the coverage and accuracy of the source documents. Retrieved passages help visitors check an answer, but individual claims can still be unsupported. The revised corpus covers more projects but requires new ingestion and question-level verification. Vector nearest-neighbor search has no calibrated relevance threshold, and model-produced numbered references are not independently verified. Interruption must not be mistaken for completion; the new browser discards incomplete responses. Future work includes a systematic answer-quality evaluation and claim-level citation checking.</p>
+      <p>Answer quality depends on the coverage and accuracy of the source documents. Retrieved passages help visitors check an answer, but individual claims can still be unsupported. The expanded corpus covers more projects and research topics. Automated retrieval diagnostics are useful, but new questions and generated responses still need independent evaluation. Vector nearest-neighbor search has no calibrated relevance threshold, and model-produced numbered references are not independently verified. Interruption must not be mistaken for completion; the new browser discards incomplete responses. Future work includes a systematic answer-quality evaluation and claim-level citation checking.</p>
     </section>
     <section class="section panel">
       <h2>Implementation evidence and release status</h2>
@@ -80,7 +80,7 @@
         <li><a href="https://github.com/FangzeW1/is373-rag-prototype/blob/main/chat/">Application source</a> and <a href="https://github.com/FangzeW1/is373-rag-prototype/blob/main/documents/">current knowledge base</a></li>
         <li><a href="https://github.com/FangzeW1/is373-rag-prototype/blob/main/research/RAG-PLAN-EVIDENCE.md">Historical research and design decisions</a></li>
         <li><a href="https://github.com/FangzeW1/is373-rag-prototype/actions">Automated checks</a></li>
-        <li><a href="https://github.com/FangzeW1/is373-rag-prototype/tree/feature/final-rag-overhaul">Unreleased RAG redesign and updated corpus branch</a></li>
+        <li><a href="https://github.com/FangzeW1/is373-rag-prototype/commits/main/">RAG application release history</a></li>
       </ul>
     </section>
     <section class="section panel" aria-labelledby="rag-architecture-heading">
@@ -91,7 +91,7 @@
           <span class="eyebrow">Document-grounded generation</span>
         </div>
         <div class="diagram-row" aria-label="Document ingestion flow">
-          <div class="diagram-node"><strong>Project documents</strong><span>Seven project-focused Markdown files in the upcoming release</span></div>
+          <div class="diagram-node"><strong>Project documents</strong><span>Eight project and research Markdown files in the release</span></div>
           <span class="diagram-arrow" aria-hidden="true">→</span>
           <div class="diagram-node"><strong>Markdown sections</strong><span>About 1,100 characters per chunk · no overlap</span></div>
           <span class="diagram-arrow" aria-hidden="true">→</span>
@@ -102,19 +102,19 @@
           <span class="diagram-arrow" aria-hidden="true">→</span>
           <div class="diagram-node"><strong>Search LanceDB</strong><span>Up to eight candidates · up to five distinct passages for Groq</span></div>
           <span class="diagram-arrow" aria-hidden="true">→</span>
-          <div class="diagram-node diagram-node-accent"><strong>Groq LLM</strong><span>Current live release: answer after completion; proposed revision: progressive display</span></div>
+          <div class="diagram-node diagram-node-accent"><strong>Groq LLM</strong><span>Progressive browser display with completion verification</span></div>
         </div>
         <p id="rag-diagram-description" class="diagram-caption">Within longer sections, the splitter prefers paragraph boundaries, then sentence boundaries, then word boundaries. Ingestion and retrieval both use Xenova/all-MiniLM-L6-v2 to produce normalized 384-dimensional embeddings.</p>
       </div>
 
-      <p>Earlier verification recorded <strong>11 automated tests</strong> covering chunking and response-stream handling. GitHub Actions runs them before building and publishing the Docker image.</p>
+      <p>Earlier verification recorded automated tests covering chunking and response-stream handling. GitHub Actions runs them before building and publishing the Docker image.</p>
       <p>The interface displays the passages sent to Groq in expandable panels grouped by source. Each panel shows a passage count, numbered passages in retrieval order, and a link to the full Markdown document. The renderer supports basic Markdown and displays raw HTML as text.</p>
       <p class="meta"><strong>Evidence note:</strong> Retrieved passages identify the context returned by vector search. They are not verified claim-level citations and do not by themselves establish that every generated statement is supported.</p>
     </section>
 
     <section class="section panel" id="rag-walkthrough">
       <h2>RAG Chatbot walkthrough</h2>
-      <p>These screenshots document the earlier deployed interface and are not previews of the new conversational redesign. Updated screenshots will replace them after the redesigned build has been run and captured. They show a technical question, how to inspect retrieved evidence, and an answer that acknowledges insufficient evidence.</p>
+      <p>These are historical screenshots from the earlier deployed interface, not images of the new conversational redesign. Genuine updated screenshots may be added after the redesigned release is captured. They show a technical question, how to inspect retrieved evidence, and an answer that acknowledges insufficient evidence.</p>
       <div class="walkthrough-images">
         <figure>
           <h3>1. Technical question and response</h3>
@@ -147,8 +147,9 @@
         <li><a href="https://github.com/FangzeW1/is373-rag-prototype/blob/main/documents/04-testing-development.md" target="_blank" rel="noopener noreferrer">Testing and development</a></li>
         <li><a href="https://github.com/FangzeW1/is373-rag-prototype/blob/main/documents/05-limitations.md" target="_blank" rel="noopener noreferrer">Known limitations</a></li>
 
-        <li><a href="https://github.com/FangzeW1/is373-rag-prototype/blob/feature/final-rag-overhaul/documents/06-atlas.md">ATLAS documentation (unreleased branch)</a></li>
-        <li><a href="https://github.com/FangzeW1/is373-rag-prototype/blob/feature/final-rag-overhaul/documents/07-bench-bolt.md">Bench &amp; Bolt documentation (unreleased branch)</a></li>
+        <li><a href="https://github.com/FangzeW1/is373-rag-prototype/blob/main/documents/06-atlas.md">ATLAS project documentation</a></li>
+        <li><a href="https://github.com/FangzeW1/is373-rag-prototype/blob/main/documents/07-bench-bolt.md">Bench &amp; Bolt project documentation</a></li>
+        <li><a href="https://github.com/FangzeW1/is373-rag-prototype/blob/main/documents/08-portfolio-research.md">Research articles and implementation boundaries</a></li>
       </ul>
 
       <h3>Deployment and limitations</h3>
