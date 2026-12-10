@@ -27,9 +27,9 @@
   const header = document.createElement("div");
   header.className = "portfolio-assistant-header";
   const heading = document.createElement("strong");
-  heading.textContent = "✦ Knowledge Explorer";
+  heading.textContent = "✦ RAG-powered portfolio guide";
   const subtitle = document.createElement("span");
-  subtitle.textContent = "RAG-powered portfolio guide";
+  subtitle.textContent = "Knowledge Explorer";
 
   const close = document.createElement("button");
   close.type = "button";
