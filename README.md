@@ -38,3 +38,12 @@ See docs/index.html for dated source notes, employer comparisons, assumptions, e
 
 Peer review: pending. No classmate feedback or reviewer retry has occurred.
 No finished portfolio is claimed.
+
+
+## Site-wide Portfolio Knowledge Explorer
+
+The portfolio embeds the public [RAG Knowledge Explorer](https://rag.fwang-is373.lol/) through an opt-in, bottom-right celestial assistant. The shared `docs/portfolio-assistant.js` and `docs/portfolio-assistant.css` add a lazy iframe that can be minimized without losing the current page's chat. Across static HTML page loads, completed turns are restored by the RAG app from its browser-tab session storage, when available. The portfolio launcher remembers whether a visitor opened it, but it never opens uninvited on a new browser session.
+
+The dedicated [chatbot page](https://fangzew1.github.io/portfolio-research/rag-chatbot.html) continues to use a full-size sandboxed iframe, and the standalone app remains available. The RAG repository keeps a ninth navigation document and an explicit allowlist of clickable destinations. Generated answers cannot redirect the parent page; visitors choose which suggested link to open.
+
+Browser checks before release: open/close with keyboard and touch; test 320px and 375px widths; navigate Home → Projects → Research while retaining completed chat; inspect grouped evidence and citation links; Stop a streamed answer; verify both dedicated and standalone experiences. Deploy the RAG backend first so the compact interface exists before enabling this launcher on the public portfolio.
