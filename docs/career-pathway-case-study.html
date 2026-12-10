@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="An individual IS373 case study on career-pathway content review, cited research, and a group interest-matching system in development.">
+  <meta name="description" content="An individual IS373 case study on career-pathway content review, cited research, and a hosted group interest-matching system.">
   <title>Career Pathway Explorer · Fangze Wang Portfolio</title>
   <link rel="stylesheet" href="style.css?v=unified-nav-2026-12-08"><script src="navigation.js?v=unified-nav-2026-12-08" defer></script>
 <style>
@@ -37,9 +37,9 @@
       <p class="eyebrow">IS373 group project / individual case study</p>
       <h1>Career Pathway Explorer</h1>
       <p class="lead">Helping IT students investigate possible career directions through transparent interest matching and traceable original sources.</p>
-      <p class="meta"><a href="projects.html#career-pathway">← Projects</a> · Fangze Wang · In development</p>
+      <p class="meta"><a href="projects.html#career-pathway">← Projects</a> · Fangze Wang · Live demo</p>
       <div class="project-links">
-        <span class="project-pending-notice"><button type="button" class="project-try-pending" aria-expanded="false" aria-controls="pathway-pending-case">Try it!</button><span id="pathway-pending-case" class="project-pending-message" role="status" hidden>The public student-facing application isn't available yet. The group is completing integration and verification.</span></span>
+        <a class="button-link project-try" href="https://pathways.mohammedhammoudeh.duckdns.org/">Try it!</a>
         <a class="button-link" href="https://github.com/edgaroj52218/is373-group-content-system">View source</a>
       </div>
     </div>
@@ -49,10 +49,10 @@
       <p>The scope is six career pathway articles, a student search screen, a matching API, and a GitHub content review and publication process.</p>
     </section>
     <section class="section panel">
-      <h2>How the system is being built</h2>
+      <h2>How the system works</h2>
       <p>The repository contains a FastAPI backend with a <code>/api/match</code> endpoint, a SQLite importer, and section-level TF-IDF vectors. The matcher ranks eligible published pathways by cosine similarity, uses a minimum similarity threshold of 0.06, and returns up to three suggestions with matching sections and source information.</p>
       <p>Source records identify U.S. Bureau of Labor Statistics publications, their checked dates, and reuse information. The importer rejects missing or unknown source citations and excludes unpublished drafts from results. Citation checks do not independently establish that every factual claim is accurate.</p>
-      <p>Edgar's separate HTML, CSS, and JavaScript student-facing prototype has mock-response browser checks, but its proposed response shape differs from the backend's current contract. Connecting them and verifying the complete hosted experience remain outstanding.</p>
+      <p>Edgar's HTML, CSS, and JavaScript student interface is now served by the FastAPI application following integration in PR #4. On December 9, I tested the hosted interface with “fixing computers and helping people”; it returned IT Support with a matching explanation and a BLS source link.</p>
     </section>
     <section class="section panel">
       <h2>My contributions</h2>
@@ -70,7 +70,7 @@
       <h2>Evidence, limits, and next steps</h2>
       <p>In my editorial workflow pull request, the reported checks included 14 passing automated tests and an importer run that processed five registered sources, four pathways, and 28 sections. These are results recorded for that revision, not a claim that the complete application has passed end-to-end verification.</p>
       <p>The repository also documents isolated frontend checks for keyboard interaction, error cases, and a simulated 360-pixel layout. Those tests used mock data, not live backend results or a physical device.</p>
-      <p>Remaining work includes adapting the frontend to the API, independently reviewing remaining pathway articles, reimporting reviewed content on the host, testing citations end to end, and checking the completed student experience on desktop and mobile. This case study will be updated as that evidence is recorded.</p>
+      <p>A hosted search smoke test succeeded on December 9. I also reported an incidental keyword match for “walking” in <a href="https://github.com/edgaroj52218/is373-group-content-system/issues/5">issue #5</a>. Remaining work includes improving matching relevance, independently reviewing remaining articles, reimporting published content, and broader desktop, mobile, and citation verification.</p>
       <p><a href="https://github.com/edgaroj52218/is373-group-content-system/blob/main/README.md">Project status</a> · <a href="https://github.com/edgaroj52218/is373-group-content-system/blob/main/career-pathway/checks.md">Checks and planned verification</a></p>
     </section>
   </main>
