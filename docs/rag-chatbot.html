@@ -27,7 +27,20 @@
   </header>
   <main id="main-content" tabindex="-1" class="wrap">
     <section id="run-rag" aria-label="Portfolio Technical Knowledge Explorer" style="margin:20px auto 24px;max-width:1040px">
-      <iframe class="rag-frame" style="display:block;width:100%;height:min(890px,calc(100dvh - 165px));min-height:590px;border:0;border-radius:14px;overflow:hidden;" src="https://rag.fwang-is373.lol/?embed=portfolio" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox" title="Interactive Portfolio Technical Knowledge Explorer" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      <iframe class="rag-frame" style="display:block;width:100%;height:890px;border:0;border-radius:14px;overflow:hidden;" src="https://rag.fwang-is373.lol/?embed=portfolio" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox" title="Interactive Portfolio Technical Knowledge Explorer" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      <script>
+        (() => {
+          const frame = document.querySelector("#run-rag .rag-frame");
+          const expectedOrigin = "https://rag.fwang-is373.lol";
+          window.addEventListener("message", (event) => {
+            if (event.origin !== expectedOrigin || event.source !== frame.contentWindow) return;
+            const data = event.data;
+            if (!data || typeof data !== "object" || data.type !== "portfolio-rag-height") return;
+            if (!Number.isSafeInteger(data.height) || data.height < 250 || data.height > 100000) return;
+            frame.style.height = data.height + "px";
+          });
+        })();
+      </script>
       <p class="rag-demo-note"><a href="https://rag.fwang-is373.lol/" target="_blank" rel="noopener noreferrer">Open standalone explorer ↗</a> · <a href="rag-case-study.html">Case study</a> · <a href="https://github.com/FangzeW1/is373-rag-prototype">Source code</a></p>
     </section>
   </main>
