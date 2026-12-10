@@ -35,3 +35,12 @@ test("Mobile assistant is bounded to the viewport", () => {
   assert.match(css, /100dvh/);
   assert.match(css, /\.portfolio-assistant-panel\[hidden\]/);
 });
+
+test("Dedicated RAG frame validates sender before handling resize or clear reset", () => {
+  const page = readFileSync(join(docs, "rag-chatbot.html"), "utf8");
+  assert.match(page, /event\.origin !== expectedOrigin \|\| event\.source !== frame\.contentWindow/);
+  assert.match(page, /data\.type === "portfolio-rag-reset-scroll"/);
+  assert.match(page, /scrollIntoView\(\{ block: "start", behavior: "instant" \}\)/);
+  assert.match(page, /Number\.isSafeInteger\(data\.height\)/);
+  assert.match(page, /frame\.style\.height = data\.height \+ "px"/);
+});
