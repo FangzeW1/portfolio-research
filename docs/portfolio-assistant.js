@@ -4,7 +4,7 @@
   // Avoid a second chat inside the dedicated full-size RAG experience.
   if (location.pathname.endsWith("/rag-chatbot.html")) return;
 
-  const CHAT_URL = "https://rag.fwang-is373.lol/";
+  const CHAT_URL = "https://rag.fwang-is373.lol/?compact=1";
   const OPEN_KEY = "portfolio-assistant-open-v1";
   const root = document.createElement("aside");
   root.className = "portfolio-assistant";
@@ -29,7 +29,7 @@
   const heading = document.createElement("strong");
   heading.textContent = "✦ Knowledge Explorer";
   const subtitle = document.createElement("span");
-  subtitle.textContent = "Grounded answers · Portfolio directions";
+  subtitle.textContent = "RAG-powered knowledge explorer";
 
   const close = document.createElement("button");
   close.type = "button";
