@@ -35,7 +35,12 @@
           window.addEventListener("message", (event) => {
             if (event.origin !== expectedOrigin || event.source !== frame.contentWindow) return;
             const data = event.data;
-            if (!data || typeof data !== "object" || data.type !== "portfolio-rag-height") return;
+            if (!data || typeof data !== "object") return;
+            if (data.type === "portfolio-rag-reset-scroll") {
+              document.getElementById("run-rag").scrollIntoView({ block: "start", behavior: "instant" });
+              return;
+            }
+            if (data.type !== "portfolio-rag-height") return;
             if (!Number.isSafeInteger(data.height) || data.height < 250 || data.height > 100000) return;
             frame.style.height = data.height + "px";
           });
