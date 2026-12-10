@@ -86,10 +86,17 @@
     </section>
 
     <section class="section panel">
+      <h2>Final interface and presentation polish</h2>
+      <p>I redesigned the shared visual presentation around a fictional bicycle workshop: a forest-green and brass palette, an illustrated bicycle homepage, and three workflow cards explaining intake, review, and resolution. The signed-out homepage gives visitors a clear coordinator sign-in entry point; signed-in staff can open the inquiry form or queue directly. I removed redundant navigation links on the homepage and login page while retaining navigation on the protected workflow pages.</p>
+      <p>The redesign was deliberately limited to the landing page, shared layout and CSS. It preserved Joseph's intake form, Joshua's coordinator workflow, and the existing authentication and persistence implementation. Pull-request and production-image CI passed. I backed up the production configuration and SQLite database before deploying the new image on December 9, 2026 (Eastern time), and checked the live appearance in a browser.</p>
+      <p><a href="https://github.com/FangzeW1/Group-Customer-Studio/pull/15">Interface polish PR #15</a> · <a href="https://bench-bolt.fwang-is373.lol/">View the updated live application</a></p>
+    </section>
+
+    <section class="section panel">
       <h2>Limitations and remaining verification</h2>
       <p>The application covers staff intake, review, decisions, and handoff using fictional data. Public rider intake, appointment booking, quotes, payments, and automatic messages are outside its scope.</p>
       <p>The two peer review issues have documented retests. The project record still lists independent end-to-end verification as outstanding, including a classmate working through the handoff and a manual stop-and-restart check. The team still needs to record final approval and simulated-customer acceptance.</p>
-      <p><a href="https://github.com/FangzeW1/Group-Customer-Studio#current-project-status">Current project status</a> · <a href="https://github.com/FangzeW1/Group-Customer-Studio/blob/main/HANDOFF.md">Verification handoff</a></p>
+      <p><a href="https://github.com/FangzeW1/Group-Customer-Studio#project-status--december-9-2026">Current project status</a> · <a href="https://github.com/FangzeW1/Group-Customer-Studio/blob/main/HANDOFF.md">Verification handoff</a></p>
     </section>
   </main>
   <footer class="footer">
