@@ -9,3 +9,7 @@
 .research-article > .hero + .section { margin-top:24px; }
 .research-article > .hero > :last-child { margin-bottom:0; }
 @media(max-width:650px){.research-article > .hero + .section { margin-top:16px; }}
+
+/* Separate the final article panel from the site footer. */
+.research-article { padding-bottom:24px; }
+@media(max-width:650px){.research-article { padding-bottom:16px; }}
