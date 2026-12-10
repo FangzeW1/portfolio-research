@@ -29,7 +29,7 @@
   const heading = document.createElement("strong");
   heading.textContent = "✦ Knowledge Explorer";
   const subtitle = document.createElement("span");
-  subtitle.textContent = "Grounded answers · Portfolio directions";
+  subtitle.textContent = "RAG-powered knowledge explorer";
 
   const close = document.createElement("button");
   close.type = "button";
