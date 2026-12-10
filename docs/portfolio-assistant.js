@@ -1,5 +1,6 @@
 (() => {
   "use strict";
+  if (document.querySelector(".portfolio-assistant")) return;
   // Avoid a second chat inside the dedicated full-size RAG experience.
   if (location.pathname.endsWith("/rag-chatbot.html")) return;
 

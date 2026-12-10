@@ -15,8 +15,8 @@ test("All portfolio pages include the opt-in assistant except the dedicated RAG 
       assert.doesNotMatch(html, /<script\s+src="portfolio-assistant\.js/);
       assert.match(html, /sandbox="allow-scripts allow-same-origin allow-forms allow-popups/);
     } else {
-      assert.match(html, /<script\s+src="portfolio-assistant\.js/);
-      assert.match(html, /<link\s+rel="stylesheet"\s+href="portfolio-assistant\.css/);
+      assert.equal((html.match(/<script\s+src="portfolio-assistant\.js/g) || []).length, 1, name);
+      assert.equal((html.match(/<link\s+rel="stylesheet"\s+href="portfolio-assistant\.css/g) || []).length, 1, name);
     }
   }
 });
