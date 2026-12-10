@@ -534,11 +534,17 @@ main { overflow-x: clip; }
 
     <section class="feature-band" id="featured-project" aria-labelledby="featured-heading">
       <div class="wrap feature-section">
-        <div class="section-head">
+        <div class="section-head" style="display:flex;align-items:center;justify-content:space-between;gap:16px">
           <div>
-            <p class="eyebrow">Featured project · live application</p>
+            <p class="eyebrow"><span aria-hidden="true" style="color:#a67d3d">✦</span> Featured project · live application</p>
             <h2 id="featured-heading">ATLAS</h2>
+            <span aria-hidden="true" style="display:block;width:48px;height:2px;background:#ad8950;margin-top:8px"></span>
           </div>
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 144 64" style="width:clamp(64px,12vw,144px);height:auto;flex-shrink:0;opacity:.65">
+            <path d="M8 43 L39 19 L75 35 L111 12 L136 29" fill="none" stroke="#a98b65" stroke-width="1"/>
+            <g fill="#a98b65"><circle cx="8" cy="43" r="2"/><circle cx="39" cy="19" r="2.5"/><circle cx="111" cy="12" r="2"/><circle cx="136" cy="29" r="2"/></g>
+            <path d="M75 27 Q77 33 83 35 Q77 37 75 43 Q73 37 67 35 Q73 33 75 27Z" fill="#a05236"/>
+          </svg>
         </div>
         <div class="feature-layout">
           <div class="feature-copy project-copy">
