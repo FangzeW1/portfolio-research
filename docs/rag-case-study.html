@@ -61,7 +61,7 @@
     </section>
     <section class="section panel">
       <h2>Development and verification</h2>
-      <p>I implemented the retrieval system, browser interface, deployment, and portfolio integration. The conversational redesign adds a compact conversational composer, suggested project questions, a visible progressive streaming state, cancellation controls, and a source-oriented presentation. ChatGPT and Codex assisted with implementation, documentation, and troubleshooting. I reviewed changes and checked retrieval and the evidence display, as illustrated in the walkthrough. The repository includes automated tests for chunking and response-stream handling. All 11 local automated tests passed during the December 6, 2026 documentation review. Classmates contributed through peer review.</p>
+      <p>I implemented the retrieval system, browser interface, deployment, and portfolio integration. The conversational redesign adds a compact conversational composer, suggested project questions, a visible progressive streaming state, cancellation controls, and a source-oriented presentation. ChatGPT and Codex assisted with implementation, documentation, and troubleshooting. I reviewed changes and checked retrieval and the evidence display, as illustrated in the walkthrough. The repository includes automated tests for chunking and response-stream handling. The December 10 release passed its automated verification workflow, including 32 unit and streaming tests, and its production image build. Classmates contributed through peer review.</p>
     </section>
     <section class="section panel">
       <h2>Improve and hand off</h2>
@@ -69,7 +69,8 @@
         <li>A reviewer asked for a walkthrough. I added screenshots showing an answer, its retrieved evidence, and how the app handles an unsupported question. <a href="https://github.com/FangzeW1/is373-rag-prototype/issues/2#issuecomment-6955527045">Issue #2 follow-up</a></li>
         <li>Reviewers flagged missing tests in CI, outdated README wording, an unlabeled question field, and partial answers that appeared complete. I added tests before image publishing, clarified the README’s historical context, added a persistent field label, and required stream completion before displaying an answer. <a href="https://github.com/FangzeW1/is373-rag-prototype/issues/10">CI #10</a>, <a href="https://github.com/FangzeW1/is373-rag-prototype/issues/11">README #11</a>, <a href="https://github.com/FangzeW1/is373-rag-prototype/issues/12">Accessibility #12</a>, <a href="https://github.com/FangzeW1/is373-rag-prototype/issues/13">Streaming #13</a>, <a href="https://github.com/FangzeW1/is373-rag-prototype/pull/14">Merged PR #14</a></li>
       </ul>
-      <p>Successful peer retesting has yet to be confirmed. The December 9 revision adds streaming and expanded research coverage. Deployment status should be checked against the published image; the historical screenshots below remain explicitly labeled as captures of an earlier interface.</p>
+      <p>Successful peer retesting has yet to be confirmed. The December 9–10 revisions add streaming, expanded research coverage, a floating portfolio assistant, vetted navigation destinations and shorter compact responses. The December 10 release was deployed successfully and returned HTTP 200. Manual browser checks confirmed that broad project questions identify all five projects and that an AI experience question identifies ATLAS and the Knowledge Explorer.</p>
+      <p>The floating assistant is available across the portfolio except on the dedicated chatbot page. Completed exchanges are retained in the browser tab when storage is available; each question is retrieved independently. Navigation suggestions use approved destinations rather than automatic redirects.</p>
       <p>To test the application locally: run the documented ingestion step, start the Next.js development server, ask a question about ATLAS, inspect the numbered evidence, then interrupt a longer response to confirm partial content is not marked complete. Enter submits and Shift+Enter inserts a newline in the new interface. The <a href="https://github.com/FangzeW1/is373-rag-prototype/blob/main/README.md#run-locally">local setup instructions</a> explain how to run the app. The <a href="#rag-walkthrough">portfolio walkthrough</a> shows what visitors can try.</p>
     </section>
     <section class="section panel">
@@ -95,7 +96,7 @@
           <span class="eyebrow">Document-grounded generation</span>
         </div>
         <div class="diagram-row" aria-label="Document ingestion flow">
-          <div class="diagram-node"><strong>Project documents</strong><span>Eight project and research Markdown files in the release</span></div>
+          <div class="diagram-node"><strong>Project documents</strong><span>Nine project, research and navigation Markdown files</span></div>
           <span class="diagram-arrow" aria-hidden="true">→</span>
           <div class="diagram-node"><strong>Markdown sections</strong><span>About 1,100 characters per chunk · no overlap</span></div>
           <span class="diagram-arrow" aria-hidden="true">→</span>
@@ -118,22 +119,32 @@
 
     <section class="section panel" id="rag-walkthrough">
       <h2>RAG Chatbot walkthrough</h2>
-      <p>These are historical screenshots from the earlier deployed interface, not images of the new conversational redesign. Genuine updated screenshots may be added after the redesigned release is captured. They show a technical question, how to inspect retrieved evidence, and an answer that acknowledges insufficient evidence.</p>
+      <p>These five screenshots show the December 9–10 conversational redesign and final floating assistant. The first four were captured before the final wording corrections; the fifth shows the deployed December 10 release.</p>
       <div class="walkthrough-images">
         <figure>
-          <h3>1. Technical question and response</h3>
-          <a href="images/rag-architecture.png" target="_blank" rel="noopener noreferrer"><img src="images/rag-architecture.png" alt="RAG Chatbot answering why LanceDB was chosen over a graph database" loading="lazy" class="walkthrough-image"></a>
-          <figcaption class="meta">The chatbot explains the engineering rationale behind its vector database choice.</figcaption>
+          <h3>1. Start a conversation</h3>
+          <a href="images/rag-current-interface.webp" target="_blank" rel="noopener noreferrer"><img src="images/rag-current-interface.webp" alt="Standalone Knowledge Explorer with suggested questions and composer" loading="lazy" class="walkthrough-image"></a>
+          <figcaption class="meta">The dedicated chatbot page offers suggested questions and a conversational composer.</figcaption>
         </figure>
         <figure>
-          <h3>2. Inspecting retrieved evidence</h3>
-          <a href="images/rag-deployment.png" target="_blank" rel="noopener noreferrer"><img src="images/rag-deployment.png" alt="Expanded source panel showing numbered passages, readable Markdown, and a full-source link" loading="lazy" class="walkthrough-image"></a>
-          <figcaption class="meta">This screenshot shows three passages grouped by source, with passage numbers and a link to the full document.</figcaption>
+          <h3>2. Ask about a project</h3>
+          <a href="images/rag-current-answer.webp" target="_blank" rel="noopener noreferrer"><img src="images/rag-current-answer.webp" alt="Completed answer about ATLAS with numbered evidence" loading="lazy" class="walkthrough-image"></a>
+          <figcaption class="meta">The chatbot answers a project question and identifies a source. This pre-fix capture contains an overstatement about mainstream job boards; the December 10 release explicitly limits discovery claims to registered employers.</figcaption>
         </figure>
         <figure>
-          <h3>3. Insufficient evidence</h3>
-          <a href="images/rag-insufficient-evidence.png" target="_blank" rel="noopener noreferrer"><img src="images/rag-insufficient-evidence.png" alt="RAG Chatbot responding that the documents do not establish an answer while showing retrieved passages separately as evidence, not verified claim-level citations" loading="lazy" class="walkthrough-image"></a>
-          <figcaption class="meta">The response acknowledges insufficient evidence; nearest retrieved passages may still be shown and are not, on their own, verified citations.</figcaption>
+          <h3>3. Inspect the source</h3>
+          <a href="images/rag-current-evidence.webp" target="_blank" rel="noopener noreferrer"><img src="images/rag-current-evidence.webp" alt="Expanded ATLAS evidence with numbered passage and full document link" loading="lazy" class="walkthrough-image"></a>
+          <figcaption class="meta">The expanded evidence lets a visitor compare the answer with the source, including its explicit coverage limitation.</figcaption>
+        </figure>
+        <figure>
+          <h3>4. Recognize missing evidence</h3>
+          <a href="images/rag-current-insufficient.webp" target="_blank" rel="noopener noreferrer"><img src="images/rag-current-insufficient.webp" alt="Response acknowledging that Bench and Bolt revenue is not documented" loading="lazy" class="walkthrough-image"></a>
+          <figcaption class="meta">The chatbot acknowledges that revenue information is absent rather than inventing a figure.</figcaption>
+        </figure>
+        <figure>
+          <h3>5. Ask from anywhere in the portfolio</h3>
+          <a href="images/rag-current-floating.webp" target="_blank" rel="noopener noreferrer"><img src="images/rag-current-floating.webp" alt="Homepage with floating assistant answering a broad project question" loading="lazy" class="walkthrough-image"></a>
+          <figcaption class="meta">The December 10 release identifies all five documented projects in the floating assistant, distinguishing individual and team work.</figcaption>
         </figure>
       </div>
       <p class="meta">Example outputs illustrate behavior but do not guarantee that every response will be identical.</p>
@@ -154,6 +165,7 @@
         <li><a href="https://github.com/FangzeW1/is373-rag-prototype/blob/main/documents/06-atlas.md">ATLAS project documentation</a></li>
         <li><a href="https://github.com/FangzeW1/is373-rag-prototype/blob/main/documents/07-bench-bolt.md">Bench &amp; Bolt project documentation</a></li>
         <li><a href="https://github.com/FangzeW1/is373-rag-prototype/blob/main/documents/08-portfolio-research.md">Research articles and implementation boundaries</a></li>
+        <li><a href="https://github.com/FangzeW1/is373-rag-prototype/blob/main/documents/09-portfolio-navigation.md">Portfolio navigation guidance</a></li>
       </ul>
 
       <h3>Deployment and limitations</h3>
