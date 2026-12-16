@@ -202,18 +202,7 @@ main { overflow-x: clip; }
 
   <main id="main-content" tabindex="-1">
     <section class="wrap home-hero home-hero-intro" aria-labelledby="intro-heading">
-      <div class="hero-space-swimmer" aria-hidden="true" style="position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2">
-        <svg class="hero-astronaut" viewBox="0 0 48 48" width="42" height="42" focusable="false" style="position:absolute;left:0;top:0;visibility:hidden;opacity:.48;will-change:transform">
-          <g fill="none" stroke="#947563" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="24" cy="10" r="7"/><path d="M19 9 Q24 5 29 9 L28 13 H20 Z"/>
-            <rect x="19" y="18" width="10" height="14" rx="3"/><path d="M19 20 H15 V29 H19 M21 23 H27"/>
-            <g><path d="M19 20 L12 25 L7 19"/><animateTransform attributeName="transform" type="rotate" values="0 19 20;-85 19 20;-85 19 20;0 19 20" dur="2.4s" repeatCount="indefinite"/></g>
-            <g><path d="M29 20 L36 24 L41 18"/><animateTransform attributeName="transform" type="rotate" values="0 29 20;85 29 20;85 29 20;0 29 20" dur="2.4s" repeatCount="indefinite"/></g>
-            <g><path d="M22 32 L17 39 L12 41"/><animateTransform attributeName="transform" type="rotate" values="-9 22 32;9 22 32;-9 22 32" dur="1.8s" repeatCount="indefinite"/></g>
-            <g><path d="M26 32 L31 39 L36 41"/><animateTransform attributeName="transform" type="rotate" values="9 26 32;-9 26 32;9 26 32" dur="1.8s" repeatCount="indefinite"/></g>
-          </g>
-        </svg>
-      </div>
+
       <svg class="hero-sky-pattern" style="left:-5%;top:4%;width:45px;transform:translateX(-50%) rotate(-25deg)" viewBox="0 0 100 55" aria-hidden="true" focusable="false"><polyline points="10,12 28,37 48,16 67,38 90,10" fill="none" stroke="#947563" stroke-opacity="0.26" stroke-width=".8"/><circle cx="10" cy="12" r="2" fill="#805039" fill-opacity="0.3"/><circle cx="28" cy="37" r="1.4" fill="#805039" fill-opacity="0.3"/><circle cx="48" cy="16" r="1.4" fill="#805039" fill-opacity="0.3"/><circle cx="67" cy="38" r="2" fill="#805039" fill-opacity="0.3"/><circle cx="90" cy="10" r="1.4" fill="#805039" fill-opacity="0.3"/></svg>
 <svg class="hero-sky-pattern" style="left:5%;top:7%;width:74px;transform:translateX(-50%) rotate(-2deg)" viewBox="0 0 100 55" aria-hidden="true" focusable="false"><polyline points="8,12 28,18 48,27 67,15 85,21 82,45 62,39 67,15" fill="none" stroke="#947563" stroke-opacity="0.26" stroke-width=".8"/><circle cx="8" cy="12" r="2" fill="#805039" fill-opacity="0.3"/><circle cx="28" cy="18" r="1.4" fill="#805039" fill-opacity="0.3"/><circle cx="48" cy="27" r="1.4" fill="#805039" fill-opacity="0.3"/><circle cx="67" cy="15" r="2" fill="#805039" fill-opacity="0.3"/><circle cx="85" cy="21" r="1.4" fill="#805039" fill-opacity="0.3"/><circle cx="82" cy="45" r="1.4" fill="#805039" fill-opacity="0.3"/><circle cx="62" cy="39" r="2" fill="#805039" fill-opacity="0.3"/></svg>
 <svg class="hero-sky-pattern" style="left:16%;top:2%;width:103px;transform:translateX(-50%) rotate(21deg)" viewBox="0 0 100 55" aria-hidden="true" focusable="false"><polyline points="12,8 38,23 62,26 88,43" fill="none" stroke="#947563" stroke-opacity="0.26" stroke-width=".8"/><circle cx="12" cy="8" r="2" fill="#805039" fill-opacity="0.3"/><circle cx="38" cy="23" r="1.4" fill="#805039" fill-opacity="0.3"/><circle cx="62" cy="26" r="1.4" fill="#805039" fill-opacity="0.3"/><circle cx="88" cy="43" r="2" fill="#805039" fill-opacity="0.3"/></svg>
@@ -902,6 +891,18 @@ main { overflow-x: clip; }
             </div>
           </div>
       </section>
+      <div class="hero-space-swimmer" aria-hidden="true" style="position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:10">
+        <svg class="hero-astronaut" viewBox="0 0 48 48" width="42" height="42" focusable="false" style="position:absolute;left:0;top:0;visibility:hidden;opacity:.48;will-change:transform">
+          <g fill="none" stroke="#947563" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="24" cy="10" r="7"/><path d="M19 9 Q24 5 29 9 L28 13 H20 Z"/>
+            <rect x="19" y="18" width="10" height="14" rx="3"/><path d="M19 20 H15 V29 H19 M21 23 H27"/>
+            <g><path d="M19 20 L12 25 L7 19"/><animateTransform attributeName="transform" type="rotate" values="0 19 20;-85 19 20;-85 19 20;0 19 20" dur="2.4s" repeatCount="indefinite"/></g>
+            <g><path d="M29 20 L36 24 L41 18"/><animateTransform attributeName="transform" type="rotate" values="0 29 20;85 29 20;85 29 20;0 29 20" dur="2.4s" repeatCount="indefinite"/></g>
+            <g><path d="M22 32 L17 39 L12 41"/><animateTransform attributeName="transform" type="rotate" values="-9 22 32;9 22 32;-9 22 32" dur="1.8s" repeatCount="indefinite"/></g>
+            <g><path d="M26 32 L31 39 L36 41"/><animateTransform attributeName="transform" type="rotate" values="9 26 32;-9 26 32;9 26 32" dur="1.8s" repeatCount="indefinite"/></g>
+          </g>
+        </svg>
+      </div>
     </section>
 
     <section class="feature-band selected-work-band" aria-labelledby="selected-heading">
