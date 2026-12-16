@@ -101,6 +101,9 @@ main { overflow-x: clip; }
 .home-hero-intro .home-hero-visual { justify-self:center; min-width:0; width:100%; }
 .home-hero-visual .portfolio-constellation { max-width:700px; transform:none; }
 .selected-work-band .selected-work { border-bottom:0; padding-block:40px 50px; }
+.selected-work .selected-projects > .work-card { border:2px solid #ad8950; }
+.selected-work .work-card-preview { border-bottom-color:#d3b986; }
+#selected-work { scroll-margin-top: max(0px, calc(var(--intro-header-height,76px) + 24px - var(--sticky-nav-offset))); }
 .selected-work .work-card-preview { border-bottom:1px solid var(--line); background:var(--bg-alt); overflow:hidden; }
 .selected-work .work-card-preview img { display:block; width:100%; height:auto; aspect-ratio:1003 / 560; object-fit:contain; }
 .selected-work-heading { max-width:none; display:grid; grid-template-columns:minmax(max-content,1fr) minmax(0,1.5fr) minmax(max-content,1fr); align-items:center; gap:16px; }
@@ -432,7 +435,7 @@ main { overflow-x: clip; }
         <div class="hero-actions">
           <a class="text-link profile-link" href="https://github.com/FangzeW1" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
           <a class="text-link profile-link" href="https://www.linkedin.com/in/fangze-wang-6306033b9/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-          <a class="text-link text-link-primary" href="#selected-heading">Explore more projects <span aria-hidden="true">↓</span></a>
+          <a class="text-link text-link-primary" href="#selected-work">Explore more projects <span aria-hidden="true">↓</span></a>
         </div>
       </div>
       <div class="home-hero-visual">
@@ -844,7 +847,7 @@ main { overflow-x: clip; }
 
     <section class="feature-band selected-work-band" aria-labelledby="selected-heading">
       <div class="wrap home-section selected-work">
-      <div class="home-section-heading selected-work-heading">
+      <div class="home-section-heading selected-work-heading" id="selected-work">
         <div>
           <p class="eyebrow">Selected projects</p>
           <h2 id="selected-heading">Additional work</h2>
