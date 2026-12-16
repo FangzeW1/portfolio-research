@@ -86,7 +86,13 @@ main { overflow-x: clip; }
 /* Three-column homepage: symmetric side columns keep the constellation centered. */
 .home-hero.home-hero-intro { width:min(100% - 48px,1540px); gap:clamp(18px,2vw,32px); }
 .home-hero-intro .hero-intro-copy, .home-hero-intro .hero-featured-project { min-width:0; }
-.hero-featured-project { padding-left:clamp(16px,1.7vw,26px); }
+.home-hero-intro .hero-intro-copy,
+.home-hero-intro .hero-featured-project { text-align:center; }
+.hero-featured-project { padding-left:0; }
+.home-hero-intro .hero-subtitle,
+.home-hero-intro .hero-intro-copy .lead { margin-inline:auto; text-wrap:balance; }
+.home-hero-intro .hero-actions { margin-inline:auto; }
+.hero-featured-project .project-links { justify-content:center; }
 .hero-featured-project #featured-heading { font-size:clamp(1.5rem,2.4vw,2rem); font-weight:700; letter-spacing:-.035em; line-height:1.15; margin:0 0 10px; text-wrap:balance; }
 .hero-featured-project .project-copy p { font-size:.9375rem; line-height:1.65; color:var(--muted); }
 .hero-featured-project .project-copy .lead { color:var(--ink); font-weight:600; }
@@ -129,50 +135,22 @@ main { overflow-x: clip; }
 }
 </style>
 <style>
-/* Let the copy hug the empty space around the constellation, without clipping text. */
+/* Center the two side columns while retaining the balanced text widths. */
 .hero-atlas-preview {
   display:block;
   width:clamp(156px,15vw,224px);
   height:auto;
-  margin:0 0 12px;
+  margin:0 auto 12px;
   border:1px solid var(--line);
   border-radius:4px;
   box-shadow:0 3px 12px #60453615;
 }
 @media (min-width:1100px) {
-  .home-hero-intro .hero-featured-project { text-align:right; padding-left:0; }
-  .home-hero-intro .home-hero-visual { position:relative; }
-  .home-hero-intro .home-hero-visual::before,
-  .home-hero-intro .home-hero-visual::after {
-    content:"";
-    position:absolute;
-    top:50%;
-    transform:translateY(-50%);
-    width:2px;
-    height:min(440px,70svh);
-    background:#ad8950;
-    pointer-events:none;
-  }
-  .home-hero-intro .home-hero-visual::before { left:clamp(-16px,-1vw,-9px); }
-  .home-hero-intro .home-hero-visual::after { right:clamp(-16px,-1vw,-9px); }
   .hero-featured-project #featured-heading { font-size:clamp(1.35rem,2vw,2rem); }
-  .hero-featured-project .project-links { justify-content:flex-end; }
-  .hero-featured-project .hero-atlas-preview { margin-left:auto; }
   .hero-intro-flow, .hero-featured-flow { display:flow-root; }
-  .hero-intro-flow::before {
-    content:"";
-    display:block;
-    width:clamp(24px,calc(8vw - 64px),62px);
-    pointer-events:none;
-  }
-  .hero-intro-flow::before {
-    float:right;
-    height:clamp(185px,calc(390px - 11vw),275px);
-    shape-outside:ellipse(100% 50% at 100% 50%);
-  }
-  /* Balance whole paragraphs instead of crowding individual lines against a float. */
+  .home-hero-intro .hero-intro-copy .lead { max-width:min(100%,320px); }
   .hero-featured-flow > p {
-    margin-left:auto;
+    margin-inline:auto;
     text-wrap:balance;
   }
   .hero-featured-flow > p.lead { max-width:min(100%,26ch); }
