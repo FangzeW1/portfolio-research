@@ -734,7 +734,7 @@ main { overflow-x: clip; }
       const outside=limits&&(box.l<limits.l||box.r>limits.r||box.t<limits.t||box.b>limits.b);
       const blocked=outside||(labelArea&&(overlap(box,labelArea.copy)||overlap(box,labelArea.feature)))||
         obstacles.some(b=>overlap(box,b))||accepted.some(b=>overlap(box,b));
-      o.label.style.opacity=blocked?'0':'1';
+      o.label.style.opacity=blocked?'0.35':'1';
       o.label.classList.toggle('is-active',o.node===active);
       if(!blocked) accepted.push(box);
     }
