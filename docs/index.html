@@ -140,7 +140,7 @@ main { overflow-x: clip; }
   box-shadow:0 3px 12px #60453615;
 }
 @media (min-width:1100px) {
-  .home-hero-intro .hero-featured-project { text-align:right; padding-left:0; position:relative; top:-8px; }
+  .home-hero-intro .hero-featured-project { text-align:right; padding-left:0; }
   .hero-featured-project #featured-heading { font-size:clamp(1.35rem,2vw,2rem); }
   .hero-featured-project .project-links { justify-content:flex-end; }
   .hero-featured-project .hero-atlas-preview { margin-left:auto; }
@@ -161,7 +161,8 @@ main { overflow-x: clip; }
     margin-left:auto;
     text-wrap:balance;
   }
-  .hero-featured-flow > p:nth-child(2) { max-width:95%; }
+  .hero-featured-flow > p.lead { max-width:min(100%,26ch); }
+  .hero-featured-flow > p:nth-child(2) { max-width:min(100%,clamp(220px,19vw,290px)); }
   .hero-featured-flow > p:last-child { margin-bottom:4px; }
 }
 </style>
@@ -835,8 +836,8 @@ main { overflow-x: clip; }
         <h2 id="featured-heading">Featured Project: ATLAS</h2>
         <div class="hero-featured-copy project-copy">
           <div class="hero-featured-flow">
-            <p class="lead">Discover career opportunities across industries.</p>
-            <p>Search selected employers’ job boards, check application pages, and use AI to explore how roles match your skills. Import your résumé for a more personalized search.</p>
+            <p class="lead">Discover career opportunities across a range of industries.</p>
+            <p>Explore jobs from selected employers, check application pages, and use AI to assess how roles match your skills. Import your résumé for a tailored search.</p>
           </div>
             <p class="project-meta">Lever · Groq · Better Auth · SQLite</p>
             <div class="project-links">
