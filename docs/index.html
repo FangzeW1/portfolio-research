@@ -200,10 +200,12 @@ main { overflow-x: clip; }
 }
 </style>
 <style>
-.hero-little-earth { display:none; }
+.hero-little-earth, .hero-featured-side-star { display:none; }
 @media (min-width:1100px) {
-  .hero-featured-project .project-links { position:relative; }
+  .hero-featured-project .project-links, .hero-featured-copy { position:relative; }
   .hero-little-earth { display:block; position:absolute; width:86px; height:86px; left:calc(50% - 186.5px); top:calc(100% + 22px); opacity:.48; pointer-events:none; }
+  .hero-featured-side-star { display:block; position:absolute; visibility:hidden; right:0; top:12px; width:clamp(34px,3.2vw,48px); height:auto; pointer-events:none; }
+  .hero-featured-side-star.secondary { right:5px; top:auto; bottom:57px; width:clamp(32px,3vw,44px); }
 }
 </style>
 </head>
@@ -567,9 +569,9 @@ main { overflow-x: clip; }
 <circle r="10" fill="url(#constellation-brown)" stroke="#805039" stroke-width=".8"/>
   <text y="-17" font-size="12" font-family="monospace" fill="#705747" text-anchor="middle" paint-order="stroke" stroke="#F5EFE5" stroke-width="3" stroke-linejoin="round">CAREER PATHWAYS</text>
 </a>
-<a class="constellation-node constellation-link" transform="translate(51.775 296.479)" data-phase-offset="100" data-radius="398" data-period="155" data-direction="1" data-inclination="0" data-x="506.314" data-y="515.772" data-ellipse="true" href="research.html#ai-retrieval-heading" aria-label="Applied AI and information retrieval research">
+<a class="constellation-node constellation-link" transform="translate(51.775 296.479)" data-phase-offset="100" data-radius="398" data-period="155" data-direction="1" data-inclination="0" data-x="506.314" data-y="515.772" data-ellipse="true" href="research.html#ai-retrieval-heading" aria-label="AI research and information retrieval">
 <circle r="10" fill="url(#constellation-brown)" stroke="#805039" stroke-width=".8"/>
-  <text y="-17" font-size="12" font-family="monospace" fill="#705747" text-anchor="middle" paint-order="stroke" stroke="#F5EFE5" stroke-width="3" stroke-linejoin="round">APPLIED AI</text>
+  <text y="-17" font-size="12" font-family="monospace" fill="#705747" text-anchor="middle" paint-order="stroke" stroke="#F5EFE5" stroke-width="3" stroke-linejoin="round">AI RESEARCH</text>
 </a>
 </g>
 <g class="constellation-labels" pointer-events="none"></g>
@@ -900,6 +902,14 @@ document.addEventListener('DOMContentLoaded', () => {
         <a class="hero-preview-link" href="https://atlas.fwang-is373.lol/" aria-label="Open the live ATLAS application"><img class="hero-atlas-preview" src="images/atlas-homepage-preview.jpg" alt="ATLAS homepage showing opportunity filters, job listings, and career profile" width="650" height="371"></a>
         <h2 id="featured-heading">Featured Project: ATLAS</h2>
         <div class="hero-featured-copy project-copy">
+          <svg class="hero-featured-side-star" viewBox="0 0 60 44" aria-hidden="true" focusable="false">
+            <path d="M7 31 L20 12 L39 18 L53 36 M39 18 L32 5" fill="none" stroke="#947563" stroke-opacity=".26" stroke-width=".8" stroke-linecap="round" stroke-linejoin="round"/>
+            <g fill="#805039" fill-opacity=".3"><circle cx="7" cy="31" r="1.5"/><circle cx="20" cy="12" r="1.7"/><circle cx="39" cy="18" r="2"/><circle cx="53" cy="36" r="1.5"/><circle cx="32" cy="5" r="1.4"/></g>
+          </svg>
+          <svg class="hero-featured-side-star secondary" viewBox="0 0 60 36" aria-hidden="true" focusable="false">
+            <path d="M5 9 L19 20 L34 16 L53 29 M34 16 L46 5" fill="none" stroke="#947563" stroke-opacity=".26" stroke-width=".8" stroke-linecap="round" stroke-linejoin="round"/>
+            <g fill="#805039" fill-opacity=".3"><circle cx="5" cy="9" r="1.5"/><circle cx="19" cy="20" r="1.6"/><circle cx="34" cy="16" r="2"/><circle cx="53" cy="29" r="1.5"/><circle cx="46" cy="5" r="1.4"/></g>
+          </svg>
           <div class="hero-featured-flow">
             <p class="lead">Discover career opportunities across a range of industries.</p>
             <p>Explore jobs from selected employers, check application pages, and use AI to assess how roles match your skills. Import your résumé for a tailored search.</p>
@@ -1056,14 +1066,37 @@ document.addEventListener('DOMContentLoaded', () => {
  const copy=hero.querySelector('.hero-intro-copy');
  const visual=hero.querySelector('.home-hero-visual');
  const feature=hero.querySelector('.hero-featured-project');
+ const earth=feature.querySelector('.hero-little-earth');
+ const sideStars=[...feature.querySelectorAll('.hero-featured-side-star')];
+ function clipEarth(){
+   const earthRect=earth.getBoundingClientRect();
+   if(!earthRect.height) return;
+   const overhang=Math.max(0,earthRect.bottom-hero.getBoundingClientRect().bottom);
+   earth.style.clipPath=overhang?'inset(0 0 '+overhang+'px 0)':'none';
+ }
  let ready=false;
  const hits=(b,a,p)=>b.left<a.right+p&&b.right>a.left-p&&b.top<a.bottom+p&&b.bottom>a.top-p;
  function clearContent(){
+   clipEarth();
    if(!ready) return;
    const text=copy.getBoundingClientRect(),v=visual.getBoundingClientRect(),project=feature.getBoundingClientRect();
+   // Use rendered text lines instead of full-width paragraph boxes.
+   const contentRects=[...feature.querySelectorAll('.hero-featured-copy p')].flatMap(p=>{
+     const range=document.createRange();
+     range.selectNodeContents(p);
+     return [...range.getClientRects()];
+   });
+   contentRects.push(...[...feature.querySelectorAll('.project-links a')].map(a=>a.getBoundingClientRect()));
+   const visibleSideStars=[];
+   for(const star of sideStars){
+     const b=star.getBoundingClientRect();
+     const show=b.width&&b.height&&!contentRects.some(r=>hits(b,r,12))&&!visibleSideStars.some(r=>hits(b,r,10));
+     star.style.visibility=show?'visible':'hidden';
+     if(show) visibleSideStars.push(b);
+   }
    const inset={left:v.left+Math.min(35,v.width*.05),right:v.right-Math.min(35,v.width*.05),top:v.top+Math.min(65,v.height*.09),bottom:v.bottom-Math.min(65,v.height*.09)};
    const arrows=[...feature.querySelectorAll('.atlas-arrow-constellations')].map(el=>el.getBoundingClientRect()).filter(r=>r.width&&r.height);
-   const shown=[...arrows];
+   const shown=[...arrows,...visibleSideStars];
    for(const star of patterns){
      const b=star.getBoundingClientRect();
      const hide=hits(b,text,12)||hits(b,project,12)||hits(b,inset,12)||shown.some(a=>hits(b,a,7));
@@ -1095,10 +1128,15 @@ document.addEventListener('DOMContentLoaded', () => {
      }
    }
  }
+ clipEarth();
  const reveal=()=>{ready=true;clearContent();};
  if(document.fonts) document.fonts.ready.then(reveal,reveal); else reveal();
  window.addEventListener('resize',clearContent);
- if(window.ResizeObserver) new ResizeObserver(clearContent).observe(hero);
+ if(window.ResizeObserver) {
+   const observer=new ResizeObserver(clearContent);
+   observer.observe(hero);
+   observer.observe(feature);
+ }
 })();
 </script>
 <script>
@@ -1238,7 +1276,7 @@ document.addEventListener('DOMContentLoaded', () => {
    for(const item of items)item.el.style.display='none';
    if(!media.matches)return;
    const b=hero.getBoundingClientRect(),w=hero.clientWidth,h=hero.clientHeight;
-   const occupied=[...hero.querySelectorAll('h1,h2,p,a,button,.constellation-center,.constellation-node,.hero-atlas-preview,.hero-little-earth,.hero-little-rocket,.hero-smiley-constellation,.atlas-arrow-constellations,.hero-sky-pattern:not(.hero-sky-dot)')].map(e=>e.getBoundingClientRect()).filter(r=>r.width&&r.height).map(r=>({l:r.left-b.left-12,r:r.right-b.left+12,t:r.top-b.top-12,b:r.bottom-b.top+12}));
+   const occupied=[...hero.querySelectorAll('h1,h2,p,a,button,.constellation-center,.constellation-node,.hero-atlas-preview,.hero-little-earth,.hero-little-rocket,.hero-smiley-constellation,.atlas-arrow-constellations,.hero-featured-side-star,.hero-sky-pattern:not(.hero-sky-dot)')].map(e=>e.getBoundingClientRect()).filter(r=>r.width&&r.height).map(r=>({l:r.left-b.left-12,r:r.right-b.left+12,t:r.top-b.top-12,b:r.bottom-b.top+12}));
    const rocket=hero.querySelector('.hero-little-rocket').getBoundingClientRect();
    const more=hero.querySelector('.hero-actions').getBoundingClientRect();
    // Target the right-hand portion of the space beneath the profile links,
