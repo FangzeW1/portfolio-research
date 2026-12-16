@@ -11,7 +11,25 @@
   a.button-link.project-case-study { background:var(--bg); border-color:#B38B35; box-shadow:inset 0 0 0 1px #B38B35; color:#805E24; }
   a.button-link.project-case-study:hover { background:#F3E5BF; border-color:#927020; box-shadow:inset 0 0 0 1px #927020; color:#624715; }
   a.button-link.project-try:hover { background:var(--accent-hover); border-color:var(--accent-hover); color:var(--surface); }
-  .project-app-card .project-app-actions { flex-direction:row; flex-wrap:wrap; align-items:center; }
+  /* Mirror the homepage's gold-framed project previews, with a larger lead card. */
+  .project-showcase-grid { gap:clamp(18px,2vw,24px); padding-bottom:40px; }
+  .project-showcase-grid .project-app-card { min-width:0; padding:0; border:2px solid #ad8950; overflow:hidden; background:var(--surface); }
+  .project-app-preview { background:var(--bg-alt); border-bottom:1px solid #d3b986; overflow:hidden; }
+  .project-app-preview img { display:block; width:100%; height:auto; aspect-ratio:1003 / 560; object-fit:contain; }
+  .project-app-copy { display:flex; flex-direction:column; align-items:flex-start; flex:1; min-width:0; padding:clamp(18px,2vw,26px); }
+  .project-app-copy .pill { margin-bottom:12px; }
+  .project-app-copy h2 { margin:0 0 8px; }
+  .project-app-copy p { margin:0 0 12px; }
+  .project-app-copy .meta { margin-bottom:10px; }
+  .project-app-card .project-app-actions { flex-direction:row; flex-wrap:wrap; align-items:center; margin-top:auto; padding-top:12px; }
+  .project-showcase-grid .flagship-project { grid-column:1 / -1; }
+  .flagship-project .project-app-preview { background:#edf2f2; }
+  @media (min-width:1000px) {
+    .project-showcase-grid .flagship-project { display:grid; grid-template-columns:minmax(0,1.18fr) minmax(0,1fr); }
+    .flagship-project .project-app-preview { display:flex; align-items:center; border-right:1px solid #d3b986; border-bottom:0; }
+    .flagship-project .project-app-copy { padding:clamp(22px,2.3vw,32px); }
+    .flagship-project .project-app-copy h2 { font-size:clamp(1.7rem,2.4vw,2.2rem); }
+  }
   a.button-link.project-research { background:var(--bg); border-color:#85817B; box-shadow:inset 0 0 0 1px #85817B; color:#55514C; }
   a.button-link.project-research:hover { background:#E4E0DB; border-color:#625E58; box-shadow:inset 0 0 0 1px #625E58; color:#393632; }
   .project-research-card { display:flex; flex-direction:column; align-items:flex-start; }
@@ -66,70 +84,84 @@
         <g fill="#A05236" opacity=".65"><circle cx="24" cy="25" r="2"/><circle cx="210" cy="45" r="2"/><circle cx="219" cy="128" r="1.5"/></g>
       </svg>
     </div>
-    <div class="grid">
-      <article class="card project-app-card" id="atlas">
-        <div>
+    <div class="grid project-showcase-grid">
+      <article class="card project-app-card flagship-project" id="atlas">
+        <div class="project-app-preview">
+          <img src="images/atlas-homepage-preview.jpg" alt="ATLAS application with job search filters, opportunities, and a career profile editor" width="650" height="371" fetchpriority="high" decoding="async">
+        </div>
+        <div class="project-app-copy">
           <span class="pill">Live application · job discovery</span>
           <h2>ATLAS</h2>
           <p>Browse and filter jobs from selected employers’ job boards without signing in. Independent application-page checks provide availability evidence to review.</p>
           <p>Optional AI analysis uses the posting and the career profile you submit to help assess fit. Confirm the role’s status and eligibility requirements with the employer. Sign in to save opportunities privately.</p>
           <p class="meta">Lever · Groq · Better Auth · SQLite</p>
-        </div>
-        <div class="project-app-actions">
-          <a class="button-link project-try" href="https://atlas.fwang-is373.lol/">Try it!</a>
-          <a class="button-link project-case-study" href="atlas-case-study.html" aria-label="Case study for ATLAS">Case study</a>
+          <div class="project-app-actions">
+            <a class="button-link project-try" href="https://atlas.fwang-is373.lol/">Try it!</a>
+            <a class="button-link project-case-study" href="atlas-case-study.html" aria-label="Case study for ATLAS">Case study</a>
+          </div>
         </div>
       </article>
       <article class="card project-app-card" id="rag">
-        <div>
+        <div class="project-app-preview">
+          <img src="images/rag-home-preview.webp" alt="RAG Chatbot interface with suggested questions and a message composer" width="1003" height="560" loading="lazy" decoding="async">
+        </div>
+        <div class="project-app-copy">
           <span class="pill">IS373 · Working prototype</span>
           <h2>RAG Chatbot</h2>
           <p>The Portfolio Technical Knowledge Explorer answers questions about portfolio architecture, deployment, testing, and limitations using project documentation.</p>
           <p>It retrieves relevant passages with MiniLM and LanceDB, generates answers through Groq, and displays the retrieved evidence alongside links to full source documents.</p>
           <p class="meta">Next.js · MiniLM · LanceDB · Groq · Docker</p>
-        </div>
-        <div class="project-app-actions">
-          <a class="button-link project-try" href="rag-chatbot.html">Try it!</a>
-          <a class="button-link project-case-study" href="rag-case-study.html" aria-label="Case study for the RAG Chatbot">Case study</a>
+          <div class="project-app-actions">
+            <a class="button-link project-try" href="rag-chatbot.html">Try it!</a>
+            <a class="button-link project-case-study" href="rag-case-study.html" aria-label="Case study for the RAG Chatbot">Case study</a>
+          </div>
         </div>
       </article>
       <article class="card project-app-card" id="bench-bolt">
-        <div>
+        <div class="project-app-preview">
+          <img src="images/bench-bolt-home-preview.webp" alt="Bench &amp; Bolt repair workshop homepage with employee login" width="1003" height="560" loading="lazy" decoding="async">
+        </div>
+        <div class="project-app-copy">
           <span class="pill">IS218 · Group project</span>
           <h2>Bench &amp; Bolt</h2>
           <p>A staff-only repair inquiry queue for a fictional bicycle shop. Coordinators record requests, review saved details, and update each inquiry as the shop makes a decision or finishes a repair.</p>
           <p class="meta">Flask · SQLite · Docker · GitHub Actions</p>
-        </div>
-        <div class="project-app-actions">
-          <a class="button-link project-try" href="https://bench-bolt.fwang-is373.lol/">Try it!</a>
-          <a class="button-link project-case-study" href="bench-bolt.html">Case study</a>
+          <div class="project-app-actions">
+            <a class="button-link project-try" href="https://bench-bolt.fwang-is373.lol/">Try it!</a>
+            <a class="button-link project-case-study" href="bench-bolt.html">Case study</a>
+          </div>
         </div>
       </article>
       <article class="card project-app-card" id="career-pathway">
-        <div>
+        <div class="project-app-preview">
+          <img src="images/career-pathway-preview.webp" alt="Career Pathway Explorer showing a sample interests search and a Data Analyst result with occupational sources" width="1003" height="560" loading="lazy" decoding="async">
+        </div>
+        <div class="project-app-copy">
           <span class="pill">IS373 · Group project · Live demo</span>
           <h2>Career Pathway Explorer</h2>
           <p>A student-focused tool for exploring up to three suggested IT career pathways from a short description of interests. Each result is designed to explain a match and link back to its original occupational source.</p>
           <p>The hosted application connects a student-facing interface to a FastAPI matching backend and SQLite content storage. Results use published BLS-cited pathway articles; coverage remains limited while other articles await review.</p>
           <p class="meta">FastAPI · SQLite · TF-IDF · BLS</p>
-        </div>
-        <div class="project-app-actions">
-          <a class="button-link project-try" href="https://pathways.fwang-is373.lol/">Try it!</a>
-          <a class="button-link project-case-study" href="career-pathway-case-study.html">Case study</a>
+          <div class="project-app-actions">
+            <a class="button-link project-try" href="https://pathways.fwang-is373.lol/">Try it!</a>
+            <a class="button-link project-case-study" href="career-pathway-case-study.html">Case study</a>
+          </div>
         </div>
       </article>
       <article class="card project-app-card" id="calculator">
-        <div>
+        <div class="project-app-preview">
+          <img src="images/calculator-preview.webp" alt="Calculator deployment showing matching JavaScript and Python results for six multiplied by seven" width="1003" height="560" loading="lazy" decoding="async">
+        </div>
+        <div class="project-app-copy">
           <span class="pill">Verified deployment · existing host</span>
           <h2>Calculator on Docker + Traefik</h2>
           <p>A pinned calculator image was deployed to an existing host through the Server Studio workflow. HTTPS, API responses, and neighboring services were checked.</p>
           <p class="meta">Existing infrastructure · human-approved launch</p>
           <p class="meta">A deployment exercise, not a new server build or source-to-production pipeline.</p>
-        </div>
-        <div class="project-app-actions">
-          <a class="button-link project-try" href="https://calc.fwang-is373.lol" target="_blank" rel="noopener noreferrer">Try it!</a>
-          <a class="button-link project-case-study" href="calculator-case-study.html">Case study</a>
-          
+          <div class="project-app-actions">
+            <a class="button-link project-try" href="https://calc.fwang-is373.lol" target="_blank" rel="noopener noreferrer">Try it!</a>
+            <a class="button-link project-case-study" href="calculator-case-study.html">Case study</a>
+          </div>
         </div>
       </article>
     </div>
