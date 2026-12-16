@@ -202,13 +202,13 @@ main { overflow-x: clip; }
 
   <main id="main-content" tabindex="-1">
     <section class="wrap home-hero home-hero-intro" aria-labelledby="intro-heading">
-      <div class="hero-space-swimmer" aria-hidden="true" style="position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1">
+      <div class="hero-space-swimmer" aria-hidden="true" style="position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2">
         <svg class="hero-astronaut" viewBox="0 0 48 48" width="42" height="42" focusable="false" style="position:absolute;left:0;top:0;visibility:hidden;opacity:.48;will-change:transform">
           <g fill="none" stroke="#947563" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="24" cy="10" r="7"/><path d="M19 9 Q24 5 29 9 L28 13 H20 Z"/>
             <rect x="19" y="18" width="10" height="14" rx="3"/><path d="M19 20 H15 V29 H19 M21 23 H27"/>
-            <g><path d="M19 20 L12 25 L7 19"/><animateTransform attributeName="transform" type="rotate" values="-12 19 20;12 19 20;-12 19 20" dur="2.4s" repeatCount="indefinite"/></g>
-            <g><path d="M29 20 L36 24 L41 18"/><animateTransform attributeName="transform" type="rotate" values="12 29 20;-12 29 20;12 29 20" dur="2.4s" repeatCount="indefinite"/></g>
+            <g><path d="M19 20 L12 25 L7 19"/><animateTransform attributeName="transform" type="rotate" values="0 19 20;-85 19 20;-85 19 20;0 19 20" dur="2.4s" repeatCount="indefinite"/></g>
+            <g><path d="M29 20 L36 24 L41 18"/><animateTransform attributeName="transform" type="rotate" values="0 29 20;85 29 20;85 29 20;0 29 20" dur="2.4s" repeatCount="indefinite"/></g>
             <g><path d="M22 32 L17 39 L12 41"/><animateTransform attributeName="transform" type="rotate" values="-9 22 32;9 22 32;-9 22 32" dur="1.8s" repeatCount="indefinite"/></g>
             <g><path d="M26 32 L31 39 L36 41"/><animateTransform attributeName="transform" type="rotate" values="9 26 32;-9 26 32;9 26 32" dur="1.8s" repeatCount="indefinite"/></g>
           </g>
@@ -1078,7 +1078,24 @@ main { overflow-x: clip; }
    if(now>change){target=angle+(Math.random()-.5)*2.4;change=now+1800+Math.random()*3000;}
    const turn=Math.atan2(Math.sin(target-angle),Math.cos(target-angle));
    angle+=Math.max(-dt*1.3,Math.min(dt*1.3,turn));
-   x+=Math.cos(angle)*34*dt;y+=Math.sin(angle)*34*dt;
+   const bounds=hero.getBoundingClientRect();
+   const obstacles=[...hero.querySelectorAll('.constellation-center, .hero-actions a, .project-links a, .hero-atlas-preview, .hero-intro-copy h1, .hero-intro-copy p, .hero-featured-project h2, .hero-featured-copy p')].map(el=>el.getBoundingClientRect()).filter(b=>b.width&&b.height).map(b=>({l:b.left-bounds.left-24,r:b.right-bounds.left+24,t:b.top-bounds.top-24,b:b.bottom-bounds.top+24}));
+   const blocked=(px,py)=>obstacles.some(b=>px>b.l&&px<b.r&&py>b.t&&py<b.b);
+   if(blocked(x,y)){
+     let best=null;
+     for(let py=pad;py<h-pad;py+=20)for(let px=pad;px<w-pad;px+=20){
+       if(!blocked(px,py)){const d=(px-x)**2+(py-y)**2;if(!best||d<best.d)best={px,py,d};}
+     }
+     if(best){x=best.px;y=best.py;}
+   }
+   const safe=(a,d)=>!blocked(x+Math.cos(a)*d,y+Math.sin(a)*d);
+   if(!safe(angle,42)){
+     const options=[.45,-.45,.9,-.9,1.4,-1.4,2,-2,Math.PI].map(v=>angle+v);
+     const next=options.find(a=>safe(a,42));
+     if(next!==undefined){target=next;change=now+1800;}
+   }
+   if(safe(angle,34*dt)){x+=Math.cos(angle)*34*dt;y+=Math.sin(angle)*34*dt;}
+   else {angle=target;}
    if(x<pad||x>w-pad){x=Math.max(pad,Math.min(w-pad,x));angle=Math.PI-angle;target=angle;change=now+1200;}
    if(y<pad||y>h-pad){y=Math.max(pad,Math.min(h-pad,y));angle=-angle;target=angle;change=now+1200;}
    swimmer.style.visibility='visible';
