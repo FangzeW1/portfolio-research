@@ -363,7 +363,6 @@ main { overflow-x: clip; }
             <!-- A friendly little face mapped as an irregular constellation. -->
             <g fill="none" stroke="#a98b72" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
               <path d="M29 29 50 17 76 20 96 38 103 62 91 85 68 101 43 97 23 80 16 54 29 29"/>
-              <path d="m34 40 9-4 9 4m21-1 8-4 8 4" stroke="#a98b72" stroke-width="1.35"/>
               <path d="m61 46-6 17 8 3" stroke="#9b6c51" stroke-width="1.65"/>
               <path d="m43 74 9 8 11 3 12-5 6-8" stroke="#a05236" stroke-width="1.75"/>
             </g>
@@ -381,7 +380,6 @@ main { overflow-x: clip; }
             </g>
             <g fill="#f8f4ed"><circle cx="44.15" cy="48.75" r="1"/><circle cx="81.15" cy="46.75" r="1"/></g>
             <g fill="#c58e68" opacity=".75"><circle cx="33" cy="65" r="1.7"/><circle cx="37" cy="67" r="1"/><circle cx="90" cy="63" r="1.7"/><circle cx="86" cy="65" r="1"/></g>
-            <path d="M105 12v9m-4.5-4.5h9M13 96v6m-3-3h6" stroke="#c3a27b" stroke-width="1" stroke-linecap="round" opacity=".8"/>
           </svg>
         </div>
         <p class="hero-subtitle">Building practical software and intelligent systems.</p>
@@ -444,9 +442,10 @@ main { overflow-x: clip; }
 </g>
 <g class="constellation-back-rings" fill="none" stroke="#B5A18D" stroke-width=".75" opacity=".65"></g>
 <g class="constellation-back-nodes"></g>
-<a class="constellation-center constellation-link" href="projects.html" aria-label="All projects">
+<a class="constellation-center constellation-link" href="projects.html" aria-label="My Work — view all projects">
 <circle cx="240" cy="220" r="35" fill="url(#constellation-ivory)" stroke="#A05236"/>
-<text x="240" y="225" text-anchor="middle" font-family="Georgia, serif" font-size="15" fill="#594336" pointer-events="none">Projects</text>
+<path class="constellation-center-grid" d="M240 185 A18 35 0 0 1 240 255 M240 185 A18 35 0 0 0 240 255 M205 220 Q240 238 275 220 M215 195 Q240 208 265 195 M215 245 Q240 258 265 245" fill="none" stroke="#987c63" stroke-width=".8" opacity=".32" pointer-events="none"/>
+<text x="240" y="225" text-anchor="middle" font-family="Georgia, serif" font-size="14.5" fill="#594336" stroke="#eee5d8" stroke-width="2" stroke-linejoin="round" paint-order="stroke" pointer-events="none">My Work</text>
 </a>
 <g class="constellation-front-rings" fill="none" stroke="#B5A18D" stroke-width=".75" opacity=".65"></g>
 <g class="constellation-front-nodes">
@@ -572,6 +571,51 @@ main { overflow-x: clip; }
     orbit.back.setAttribute('d',far);
     orbit.front.setAttribute('d',near);
   }
+  // Only the central orb carries a softly drawn geographic grid.
+  const centerGrid=svg.querySelector('.constellation-center-grid');
+  const globeCurves=[];
+  const globeSamples=72;
+  for(const latitude of [-40,0,40]){
+    const phi=latitude*rad, c=Math.cos(phi), s=Math.sin(phi);
+    globeCurves.push(Array.from({length:globeSamples+1},(_,i)=>{
+      const theta=i*tau/globeSamples;
+      return [centerRadius*c*Math.cos(theta),centerRadius*s,centerRadius*c*Math.sin(theta)];
+    }));
+  }
+  for(const longitude of [0,60,120]){
+    const theta=longitude*rad;
+    globeCurves.push(Array.from({length:globeSamples+1},(_,i)=>{
+      const phi=i*tau/globeSamples;
+      return [centerRadius*Math.cos(phi)*Math.cos(theta),centerRadius*Math.sin(phi),centerRadius*Math.cos(phi)*Math.sin(theta)];
+    }));
+  }
+  function drawCenterGrid(){
+    const spin=elapsed*tau/95+.65, cs=Math.cos(spin), ss=Math.sin(spin);
+    const tilt=18*rad, ct=Math.cos(tilt), st=Math.sin(tilt);
+    const project=([x,y,z])=>{
+      const a=x*cs+z*ss, b=-x*ss+z*cs;
+      return rotatePoint([a,y*ct-b*st,y*st+b*ct]);
+    };
+    const xy=p=>`${(cx+p[0]).toFixed(2)} ${(cy+p[1]).toFixed(2)}`;
+    let d='';
+    for(const curve of globeCurves){
+      const points=curve.map(project);
+      let drawing=false;
+      for(let i=1;i<points.length;i++){
+        const a=points[i-1], b=points[i], nearA=a[2]>=0, nearB=b[2]>=0;
+        if(!nearA&&!nearB){drawing=false;continue;}
+        let p=a,q=b;
+        if(nearA!==nearB){
+          const t=a[2]/(a[2]-b[2]);
+          const m=[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,0];
+          if(nearA) q=m; else p=m;
+        }
+        d+=(drawing?'L ':'M '+xy(p)+' L ')+xy(q)+' ';
+        drawing=nearB;
+      }
+    }
+    centerGrid.setAttribute('d',d);
+  }
   let ringsDirty=true, labelArea=null;
   function measureLabelArea() {
     const hero=svg.closest('.home-hero-intro');
@@ -603,6 +647,7 @@ main { overflow-x: clip; }
       orbits.forEach(arcs);
       ringsDirty=false;
     }
+    drawCenterGrid();
     const positions=orbits.map(o=>{
       const p=rotatePoint(o.point(o.phase+o.direction*elapsed*tau/o.period));
       return {o,x:cx+p[0],y:cy+p[1],z:p[2]};
