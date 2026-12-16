@@ -7,14 +7,14 @@
   <title>Fangze Wang · Portfolio</title>
   <link rel="stylesheet" href="style.css?v=unified-nav-2026-12-08"><script src="navigation.js?v=unified-nav-2026-12-08" defer></script>
 <style>
-  .hero-actions .profile-link { position:relative; display:grid; place-items:center; width:clamp(80px,7.7vw,116px); aspect-ratio:1; box-sizing:border-box; padding:0; border:0; border-radius:50%; color:#fff; font-weight:700; text-decoration:none; isolation:isolate; }
+  .hero-actions .profile-link { position:relative; display:grid; place-items:center; width:clamp(76px,6.35vw,96px); aspect-ratio:1; box-sizing:border-box; padding:0; border:0; border-radius:50%; color:#fff; font-weight:700; text-decoration:none; isolation:isolate; }
   .hero-actions .profile-planet { display:block; position:absolute; inset:0; width:100%; height:100%; pointer-events:none; filter:drop-shadow(0 2px 3px #17203320); transition:filter .2s ease; }
   .hero-actions .profile-planet-label { position:relative; z-index:1; white-space:nowrap; text-shadow:0 1px 2px #0c1425,0 0 5px #142137; }
   .hero-actions .profile-link:hover { color:#fff; text-decoration:none; }
   .hero-actions .profile-link:hover .profile-planet { filter:brightness(1.13) drop-shadow(0 2px 3px #17203320); }
   .hero-actions .profile-link:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
   @media(max-width:1099px) {
-    .hero-actions .profile-link { width:100px; }
+    .hero-actions .profile-link { width:86px; }
   }
   @media(prefers-reduced-motion:reduce) {
     .hero-actions .profile-planet { transition:none; }
@@ -99,7 +99,7 @@ main { overflow-x: clip; }
 .hero-featured-project { padding-left:0; }
 .home-hero-intro .hero-subtitle,
 .home-hero-intro .hero-intro-copy .lead { margin-inline:auto; text-wrap:balance; }
-.home-hero-intro .hero-actions { margin-inline:auto; margin-top:13px; }
+.home-hero-intro .hero-actions { margin-inline:auto; margin-top:27px; }
 .home-hero-intro .hero-intro-copy .lead { margin-bottom:5px; }
 .hero-featured-project .project-links { justify-content:center; }
 .hero-featured-project #featured-heading { color:#a37027; font-size:clamp(1.5rem,2.4vw,2rem); font-weight:700; letter-spacing:-.035em; line-height:1.15; margin:0 0 10px; text-wrap:balance; }
@@ -1299,9 +1299,20 @@ document.addEventListener('DOMContentLoaded', () => {
  {className:'hero-celestial-satellite',w:54,h:44,svg:'<rect x="31" y="23" width="18" height="18" rx="2"/><rect x="5" y="25" width="22" height="14"/><rect x="53" y="25" width="22" height="14"/><path d="M27 32 H31 M49 32 H53 M12 25 V39 M20 25 V39 M60 25 V39 M68 25 V39 M5 32 H27 M53 32 H75 M40 23 V12 M34 12 Q40 18 46 12"/>'}
  ];
  for(const item of items){const el=document.createElement('div');el.className=item.className;el.style.cssText='position:absolute;display:none;opacity:.36;pointer-events:none';el.innerHTML='<svg width="'+item.w+'" height="'+item.h+'" viewBox="0 0 80 64"><g fill="none" stroke="#947563" stroke-width="1.2" stroke-linejoin="round">'+item.svg+'</g></svg>';layer.append(el);item.el=el;}
+ // Two quiet star patterns fill the space below GitHub without taking up layout space.
+ const littlePatterns=[
+   {w:57,h:32,points:[[8,27],[33,9],[51,25],[82,13]]},
+   {w:46,h:31,points:[[10,10],[36,34],[62,26],[88,42]]}
+ ].map(p=>{
+   const el=document.createElement('div');
+   el.className='hero-profile-constellation';
+   el.style.cssText='position:absolute;display:none;pointer-events:none';
+   el.innerHTML='<svg width="'+p.w+'" height="'+p.h+'" viewBox="0 0 100 55" style="display:block"><polyline points="'+p.points.map(q=>q.join(',')).join(' ')+'" fill="none" stroke="#947563" stroke-opacity=".26" stroke-width="1"/>'+p.points.map((q,i)=>'<circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+(i%2?1.5:2.2)+'" fill="#805039" fill-opacity=".3"/>').join('')+'</svg>';
+   layer.append(el);return {...p,el};
+ });
  let rotation;
  function layout(){
-   for(const item of items)item.el.style.display='none';
+   for(const item of [...items,...littlePatterns])item.el.style.display='none';
    if(!media.matches)return;
    const b=hero.getBoundingClientRect(),w=hero.clientWidth,h=hero.clientHeight;
    const occupied=[...hero.querySelectorAll('h1,h2,p,a,button,.constellation-center,.constellation-node,.hero-atlas-preview,.hero-little-earth,.hero-little-rocket,.hero-smiley-constellation,.atlas-arrow-constellations,.hero-featured-side-star,.hero-sky-pattern:not(.hero-sky-dot)')].map(e=>e.getBoundingClientRect()).filter(r=>r.width&&r.height).map(r=>({l:r.left-b.left-12,r:r.right-b.left+12,t:r.top-b.top-12,b:r.bottom-b.top+12}));
@@ -1327,6 +1338,26 @@ document.addEventListener('DOMContentLoaded', () => {
        if(!best||score<best.score)best={x,y,score};
      }
      if(best){item.el.style.left=best.x+'px';item.el.style.top=best.y+'px';item.el.style.display='block';if(i===1)item.el.style.opacity='.42';occupied.push({l:best.x-20,r:best.x+item.w+20,t:best.y-20,b:best.y+item.h+20});}
+   }
+   // Fit the patterns into the pocket below GitHub; omit them if the sky is
+   // too shallow rather than letting them collide with links or the next section.
+   const gx=github.left-b.left,gy=github.bottom-b.top;
+   const copy=hero.querySelector('.hero-intro-copy').getBoundingClientRect();
+   for(const [i,pattern] of littlePatterns.entries()){
+     const targetX=gx+(i===0?-24:github.width*.47);
+     const targetY=gy+(i===0?30:66);
+     let best=null;
+     for(let y=Math.ceil(gy+20);y<=h-pattern.h-16;y+=6)
+       for(let x=Math.max(8,Math.floor(gx-66));x<=Math.min(copy.right-b.left-pattern.w, gx+github.width+38);x+=6){
+         const hits=r=>x-5<r.r&&x+pattern.w+5>r.l&&y-5<r.b&&y+pattern.h+5>r.t;
+         if(occupied.some(hits)||hits(visualBounds))continue;
+         const score=(x-targetX)**2+(y-targetY)**2;
+         if(!best||score<best.score)best={x,y,score};
+       }
+     if(best){
+       pattern.el.style.left=best.x+'px';pattern.el.style.top=best.y+'px';pattern.el.style.display='block';
+       occupied.push({l:best.x-14,r:best.x+pattern.w+14,t:best.y-14,b:best.y+pattern.h+14});
+     }
    }
    if(rotation)rotation.cancel();
    if(motion.matches)rotation=items[1].el.firstElementChild.animate([{transform:'rotate(-9deg)'},{transform:'rotate(9deg)'},{transform:'rotate(-9deg)'}],{duration:9000,iterations:Infinity,easing:'ease-in-out'});
