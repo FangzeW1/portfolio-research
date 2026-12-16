@@ -98,7 +98,8 @@ main { overflow-x: clip; }
 .hero-featured-project .project-copy .lead { color:var(--ink); font-weight:600; }
 .hero-featured-project .project-copy .project-meta { font-size:.75rem; color:var(--muted); margin-block:4px 12px; }
 .hero-featured-project .project-links { margin-top:16px; }
-.home-hero-intro .home-hero-visual { justify-self:center; min-width:0; width:100%; }
+.home-hero-intro .home-hero-visual { justify-self:center; min-width:0; width:100%; position:relative; }
+.home-hero-visual .constellation-hint { position:absolute; top:100%; left:0; right:0; margin:2px 0 0; text-align:center; color:var(--muted); font-size:.75rem; line-height:1.4; pointer-events:none; }
 .home-hero-visual .portfolio-constellation { max-width:700px; transform:none; }
 .selected-work-band .selected-work { border-bottom:0; padding-block:40px 50px; }
 .selected-work .selected-projects > .work-card { border:2px solid #ad8950; }
@@ -827,6 +828,7 @@ main { overflow-x: clip; }
   requestRender();
 })();
 </script>
+        <p class="constellation-hint">Drag to rotate · Select a node to explore</p>
       </div>
       <section class="hero-featured-project" id="featured-project" aria-labelledby="featured-heading">
         <img class="hero-atlas-preview" src="images/atlas-homepage-preview.jpg" alt="ATLAS homepage showing opportunity filters, job listings, and career profile" width="650" height="371">
@@ -885,7 +887,7 @@ main { overflow-x: clip; }
           </div>
           <div class="work-card-copy">
             <h3>Bench &amp; Bolt</h3>
-            <p>An IS218 group project that gives a fictional bicycle repair shop one place to record inquiries, review requests, and track their status. I built the application foundation and authentication, managed deployment, and refined the interface.</p>
+            <p>An IS218 group project for managing a bicycle repair shop’s inquiries and tracking their status. I built the app foundation and authentication, managed deployment, and refined the interface.</p>
             <p class="project-meta">Flask · SQLite · Docker</p>
             <div class="work-card-links">
               <a class="button-link project-try" href="https://bench-bolt.fwang-is373.lol/">Try it!</a>
