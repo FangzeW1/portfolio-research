@@ -101,6 +101,8 @@ main { overflow-x: clip; }
 .home-hero-intro .home-hero-visual { justify-self:center; min-width:0; width:100%; }
 .home-hero-visual .portfolio-constellation { max-width:700px; transform:none; }
 .selected-work-band .selected-work { border-bottom:0; padding-block:40px 50px; }
+.selected-work .work-card-preview { border-bottom:1px solid var(--line); background:var(--bg-alt); overflow:hidden; }
+.selected-work .work-card-preview img { display:block; width:100%; height:auto; aspect-ratio:1003 / 560; object-fit:contain; }
 .selected-work-heading { max-width:none; display:grid; grid-template-columns:minmax(max-content,1fr) minmax(0,1.5fr) minmax(max-content,1fr); align-items:center; gap:16px; }
 .selected-work-heading .selected-work-stars { display:block; width:min(100%,420px); height:auto; margin-inline:auto; opacity:.85; }
 .selected-work-heading > a { justify-self:end; }
@@ -857,19 +859,12 @@ main { overflow-x: clip; }
             <path d="M0 -12 Q2 -2 12 0 Q2 2 0 12 Q-2 2 -12 0 Q-2 -2 0 -12Z" transform="translate(240 22) scale(0.65)" fill="#a05236"/>
             <path d="M0 -12 Q2 -2 12 0 Q2 2 0 12 Q-2 2 -12 0 Q-2 -2 0 -12Z" transform="translate(285 22) scale(0.35)" fill="#ad8950"/>
           </svg>
-        <a class="button-link project-case-study" href="projects.html">View more projects <strong aria-hidden="true">→</strong></a>
+        <a class="button-link project-case-study" href="projects.html">Other Projects <strong aria-hidden="true">→</strong></a>
       </div>
       <div class="selected-projects">
         <article class="work-card">
-          <div class="work-card-visual">
-            <p class="eyebrow">Document-grounded chat</p>
-            <div class="study-flow">
-              <span>Project docs</span>
-              <span class="diagram-arrow" aria-hidden="true">→</span>
-              <span>Vector retrieval</span>
-              <span class="diagram-arrow" aria-hidden="true">→</span>
-              <span>Streamed response</span>
-            </div>
+          <div class="work-card-preview">
+            <img src="images/rag-home-preview.webp" alt="RAG Chatbot interface with suggested questions and a message composer" width="1003" height="560" loading="lazy" decoding="async">
           </div>
           <div class="work-card-copy">
             <h3>RAG Chatbot</h3>
@@ -882,15 +877,8 @@ main { overflow-x: clip; }
           </div>
         </article>
         <article class="work-card">
-          <div class="work-card-visual">
-            <p class="eyebrow">Bicycle repair inquiries</p>
-            <div class="study-flow">
-              <span>Record inquiry</span>
-              <span class="diagram-arrow" aria-hidden="true">→</span>
-              <span>Review queue</span>
-              <span class="diagram-arrow" aria-hidden="true">→</span>
-              <span>Share next step</span>
-            </div>
+          <div class="work-card-preview">
+            <img src="images/bench-bolt-home-preview.webp" alt="Bench &amp; Bolt homepage with workshop information and employee login" width="1003" height="560" loading="lazy" decoding="async">
           </div>
           <div class="work-card-copy">
             <h3>Bench &amp; Bolt</h3>
