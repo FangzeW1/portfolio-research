@@ -7,8 +7,8 @@
   <title>Fangze Wang · Portfolio</title>
   <link rel="stylesheet" href="style.css?v=unified-nav-2026-12-08"><script src="navigation.js?v=unified-nav-2026-12-08" defer></script>
 <style>
-  .hero-actions .profile-link { min-height:44px; padding:10px 18px; border:1px solid #334155; border-radius:6px; background:#172033; color:#fff; text-decoration:none; }
-  .hero-actions .profile-link:hover { background:#334155; color:#fff; }
+   .hero-actions .profile-link { min-height:36px; padding:6px 8px; color:#705747; font-size:.8125rem; font-weight:600; text-decoration:none; justify-content:center; }
+  .hero-actions .profile-link:hover { color:var(--accent-hover); text-decoration:underline; }
   .hero-actions .profile-link:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
 .home-hero-visual .portfolio-constellation { max-width: 700px; transform: scale(1.05); transform-origin: center; }
 @media (min-width: 901px) {
@@ -83,7 +83,7 @@ main { overflow-x: clip; }
 }
 </style>
 <style>
-/* Three-column homepage: symmetric side columns keep the constellation centered. */
+/* Lead with the personal introduction and give the flagship project a generous showcase. */
 .home-hero.home-hero-intro { width:min(100% - 48px,1540px); gap:clamp(18px,2vw,32px); }
 .home-hero-intro .hero-intro-copy, .home-hero-intro .hero-featured-project { min-width:0; }
 .home-hero-intro .hero-intro-copy,
@@ -93,7 +93,7 @@ main { overflow-x: clip; }
 .home-hero-intro .hero-intro-copy .lead { margin-inline:auto; text-wrap:balance; }
 .home-hero-intro .hero-actions { margin-inline:auto; }
 .hero-featured-project .project-links { justify-content:center; }
-.hero-featured-project #featured-heading { color:#E5A84B; font-size:clamp(1.5rem,2.4vw,2rem); font-weight:700; letter-spacing:-.035em; line-height:1.15; margin:0 0 10px; text-wrap:balance; }
+.hero-featured-project #featured-heading { color:#a37027; font-size:clamp(1.5rem,2.4vw,2rem); font-weight:700; letter-spacing:-.035em; line-height:1.15; margin:0 0 10px; text-wrap:balance; }
 .hero-featured-project .project-copy p { font-size:.9375rem; line-height:1.65; color:var(--muted); }
 .hero-featured-project .project-copy .lead { color:var(--ink); font-weight:600; }
 .hero-featured-project .project-copy .project-meta { font-size:.75rem; color:var(--muted); margin-block:4px 12px; }
@@ -112,9 +112,9 @@ main { overflow-x: clip; }
 .selected-work-heading > a { justify-self:end; }
 .home-hero-intro .hero-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; max-width:280px; }
 .home-hero-intro .hero-actions .text-link { justify-content:center; font-size:.875rem; padding-inline:8px; }
-.home-hero-intro .hero-actions .text-link-primary { grid-column:1/-1; }
+.home-hero-intro .hero-actions .text-link-primary { grid-column:1/-1; grid-row:1; border-radius:6px; font-size:1rem; box-shadow:0 3px 10px #60453620; }
 @media (min-width:1100px) {
-  .home-hero.home-hero-intro { grid-template-columns:minmax(0,1fr) minmax(0,1.8fr) minmax(0,1fr); min-height:calc(100svh - var(--intro-header-height,76px)); padding-block:48px; }
+  .home-hero.home-hero-intro { grid-template-columns:minmax(0,1.06fr) minmax(0,1.32fr) minmax(0,1.36fr); min-height:calc(100svh - var(--intro-header-height,76px)); padding-block:54px; }
   .home-hero-intro #intro-heading { font-size:clamp(2.7rem,3.55vw,3.75rem); line-height:1.06; }
   .home-hero-intro .hero-intro-copy .eyebrow { font-size:.7rem; letter-spacing:.075em; }
   .home-hero-intro .hero-subtitle { font-size:clamp(1.125rem,1.52vw,1.5rem); }
@@ -125,11 +125,13 @@ main { overflow-x: clip; }
   .home-hero.home-hero-intro { min-height:0; grid-template-columns:repeat(2,minmax(0,1fr)); padding-block:40px; gap:28px; }
   .home-hero-intro #intro-heading { font-size:clamp(2.75rem,5vw,3.6rem); }
   .home-hero-intro .hero-subtitle { font-size:clamp(1.3rem,2.2vw,1.625rem); }
-  .home-hero-intro .hero-featured-project { grid-column:1/-1; }
+  .home-hero-intro .hero-featured-project { grid-column:2; grid-row:1; }
+  .home-hero-intro .home-hero-visual { grid-column:1/-1; grid-row:2; width:min(100%,560px); margin-top:10px; }
 }
 @media (max-width:700px) {
   .home-hero.home-hero-intro { width:min(100% - 36px,1280px); grid-template-columns:minmax(0,1fr); padding-block:32px; min-height:0; gap:28px; }
-  .hero-featured-project { border-left:0; border-top:1px solid #ad8950; padding:24px 0 0; }
+  .hero-featured-project { border-left:0; border-top:1px solid #ad8950; padding:24px 0 0; grid-row:2; }
+  .home-hero-intro .home-hero-visual { display:none; }
   .selected-work-heading { grid-template-columns:minmax(0,1fr) auto; }
   .selected-work-heading .selected-work-stars { grid-column:1/-1; grid-row:2; width:min(75%,280px); }
   .selected-work-heading > a { text-align:center; }
@@ -141,53 +143,43 @@ main { overflow-x: clip; }
 }
 </style>
 <style>
-/* Center the two side columns while retaining the balanced text widths. */
+/* Three restrained constellation arrows lead the eye toward the ATLAS preview. */
 .atlas-arrow-constellations { display:none; }
 @media (min-width:1100px) {
   .hero-featured-project { position:relative; }
   .atlas-arrow-constellations {
-    display:block; position:absolute; width:118px; height:76px;
-    top:-64px; left:calc(50% - clamp(78px,7.5vw,112px) - 79px);
-    pointer-events:none;
+    display:block; position:absolute; width:76px; height:49px;
+    top:-51px; left:8%; pointer-events:none;
   }
   .atlas-arrow-constellations.atlas-arrow-top {
-    width:clamp(132px,13vw,194px); height:52px;
-    top:-55px; left:50%; transform:translateX(-50%);
+    width:68px; height:45px;
+    top:-49px; left:50%; transform:translateX(-50%);
   }
   .atlas-arrow-constellations.atlas-arrow-right {
-    left:auto; right:calc(50% - clamp(78px,7.5vw,112px) - 79px);
-    transform:scaleX(-1);
-  }
-  .atlas-arrow-constellations.atlas-arrow-left-side {
-    width:clamp(36px,3.4vw,54px); height:auto;
-    left:calc(50% - clamp(78px,7.5vw,112px) - clamp(36px,3.4vw,54px) - 9px);
-    top:8px;
-  }
-  .atlas-arrow-constellations.atlas-arrow-right-side {
-    width:clamp(36px,3.3vw,52px); height:auto;
-    left:auto; right:calc(50% - clamp(78px,7.5vw,112px) - clamp(36px,3.3vw,52px) - 10px);
-    top:14px;
+    left:auto; right:8%; transform:scaleX(-1);
   }
 }
+.hero-preview-link { display:block; text-decoration:none; }
+.hero-preview-link:focus-visible { outline:2px solid var(--accent); outline-offset:5px; border-radius:7px; }
 .hero-atlas-preview {
   display:block;
-  width:clamp(156px,15vw,224px);
+  width:min(100%,460px);
   height:auto;
-  margin:0 auto 12px;
-  border:1px solid var(--line);
-  border-radius:4px;
-  box-shadow:0 3px 12px #60453615;
+  margin:0 auto 16px;
+  border:1px solid #c8af82;
+  border-radius:7px;
+  box-shadow:0 6px 22px #60453620;
 }
 @media (min-width:1100px) {
-  .hero-featured-project #featured-heading { font-size:clamp(1.35rem,2vw,2rem); }
+  .hero-featured-project #featured-heading { font-size:clamp(1.55rem,2.3vw,2.25rem); color:#a37027; }
   .hero-intro-flow, .hero-featured-flow { display:flow-root; }
   .home-hero-intro .hero-intro-copy .lead { max-width:min(100%,320px); }
   .hero-featured-flow > p {
     margin-inline:auto;
     text-wrap:balance;
   }
-  .hero-featured-flow > p.lead { max-width:min(100%,26ch); }
-  .hero-featured-flow > p:nth-child(2) { max-width:min(100%,clamp(220px,19vw,290px)); }
+  .hero-featured-flow > p.lead { max-width:min(100%,34ch); }
+  .hero-featured-flow > p:nth-child(2) { max-width:min(100%,38ch); }
   .hero-featured-flow > p:last-child { margin-bottom:4px; }
 }
 </style>
@@ -494,9 +486,9 @@ main { overflow-x: clip; }
         <p class="lead">I explore how AI, web applications, and infrastructure can work together to solve real-world problems. My projects focus on useful applications, automation, and reliable systems as I pursue a career in applied AI and software engineering.</p>
         </div>
         <div class="hero-actions">
+          <a class="text-link text-link-primary" href="atlas-case-study.html">Explore ATLAS <span aria-hidden="true">→</span></a>
           <a class="text-link profile-link" href="https://github.com/FangzeW1" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
           <a class="text-link profile-link" href="https://www.linkedin.com/in/fangze-wang-6306033b9/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-          <a class="text-link text-link-primary" href="#selected-work">Explore more projects <span aria-hidden="true">↓</span></a>
         </div>
       </div>
       <div class="home-hero-visual">
@@ -527,6 +519,11 @@ main { overflow-x: clip; }
     <stop offset="55%" stop-color="#E9DCCB"/>
     <stop offset="100%" stop-color="#CCB8A1"/>
   </radialGradient>
+  <radialGradient id="constellation-featured" cx="32%" cy="28%" r="90%">
+    <stop offset="0%" stop-color="#FFF5DF"/>
+    <stop offset="58%" stop-color="#F1D6A5"/>
+    <stop offset="100%" stop-color="#D4AD6F"/>
+  </radialGradient>
   <radialGradient id="constellation-orange" cx="32%" cy="28%" r="90%">
     <stop offset="0%" stop-color="#D39365"/>
     <stop offset="55%" stop-color="#C66D35"/>
@@ -545,51 +542,42 @@ main { overflow-x: clip; }
 </defs>
 
 <g class="constellation-static-rings" fill="none" stroke="#B9AA99" stroke-width="1.05" opacity=".88">
-<circle cx="240" cy="220" r="108" />
-<circle cx="240" cy="220" r="144" stroke-dasharray="4 4.5"/>
-<ellipse cx="240" cy="220" rx="380" ry="180" transform="rotate(48 240 220)"/>
-<circle cx="240" cy="220" r="216" stroke-dasharray="4 4.5"/>
-<circle cx="240" cy="220" r="252" />
-<circle cx="240" cy="220" r="288" stroke-dasharray="4 4.5"/>
+<circle cx="240" cy="220" r="148" />
+<circle cx="240" cy="220" r="222" stroke-dasharray="4 4.5"/>
+<circle cx="240" cy="220" r="296" />
+<ellipse cx="240" cy="220" rx="370" ry="180" transform="rotate(48 240 220)"/>
 </g>
 <g class="constellation-back-rings" fill="none" stroke="#B9AA99" stroke-width="1.05" opacity=".78"></g>
 <g class="constellation-back-nodes"></g>
-<a class="constellation-center constellation-link" href="projects.html" aria-label="My Work — view all projects">
-<circle cx="240" cy="220" r="35" fill="url(#constellation-ivory)" stroke="#A05236"/>
-<path class="constellation-center-grid" d="M 268.52 199.73 L 268.23 199.43 L 267.69 199.09 L 266.94 198.76 L 265.98 198.43 L 264.83 198.13 L 263.49 197.83 L 261.96 197.56 L 260.27 197.30 L 258.43 197.06 L 256.44 196.85 L 254.34 196.66 L 252.12 196.50 L 249.81 196.37 L 247.42 196.27 L 244.98 196.19 L 242.50 196.15 L 240.00 196.13 L 237.50 196.15 L 235.02 196.19 L 232.58 196.27 L 230.19 196.37 L 227.88 196.50 L 225.66 196.66 L 223.56 196.85 L 221.57 197.06 L 219.73 197.30 L 218.04 197.56 L 216.51 197.83 L 215.17 198.13 L 214.02 198.43 L 213.06 198.76 L 212.31 199.09 L 211.77 199.43 L 211.48 199.73 M 275.00 220.00 L 274.87 219.58 L 274.47 219.15 L 273.81 218.74 L 272.89 218.33 L 271.72 217.94 L 270.31 217.56 L 268.67 217.21 L 266.81 216.87 L 264.75 216.56 L 262.50 216.27 L 260.08 216.01 L 257.50 215.78 L 254.79 215.59 L 251.97 215.42 L 249.06 215.29 L 246.08 215.20 L 243.05 215.15 L 240.00 215.13 L 236.95 215.15 L 233.92 215.20 L 230.94 215.29 L 228.03 215.42 L 225.21 215.59 L 222.50 215.78 L 219.92 216.01 L 217.50 216.27 L 215.25 216.56 L 213.19 216.87 L 211.33 217.21 L 209.69 217.56 L 208.28 217.94 L 207.11 218.33 L 206.19 218.74 L 205.53 219.15 L 205.13 219.58 L 205.00 220.00 M 268.52 240.27 L 268.56 240.23 L 268.67 239.88 L 268.56 239.53 L 268.23 239.19 L 267.69 238.85 L 266.94 238.52 L 265.98 238.19 L 264.83 237.88 L 263.49 237.59 L 261.96 237.31 L 260.27 237.06 L 258.43 236.82 L 256.44 236.61 L 254.34 236.42 L 252.12 236.26 L 249.81 236.13 L 247.42 236.03 L 244.98 235.95 L 242.50 235.90 L 240.00 235.89 L 237.50 235.90 L 235.02 235.95 L 232.58 236.03 L 230.19 236.13 L 227.88 236.26 L 225.66 236.42 L 223.56 236.61 L 221.57 236.82 L 219.73 237.06 L 218.04 237.31 L 216.51 237.59 L 215.17 237.88 L 214.02 238.19 L 213.06 238.52 L 212.31 238.85 L 211.77 239.19 L 211.44 239.53 L 211.33 239.88 L 211.44 240.23 L 211.48 240.27 M 248.20 254.01 L 247.85 254.11 L 245.26 254.56 L 242.64 254.74 L 240.00 254.66 L 237.36 254.32 L 234.74 253.71 L 232.15 252.85 L 229.63 251.74 L 227.19 250.38 L 224.84 248.80 L 222.61 246.99 L 220.52 244.99 L 218.57 242.79 L 216.78 240.41 L 215.17 237.88 L 213.75 235.22 L 212.53 232.44 L 211.52 229.57 L 210.72 226.62 L 210.15 223.62 L 209.80 220.59 L 209.69 217.56 L 209.80 214.55 L 210.15 211.58 L 210.72 208.68 L 211.52 205.86 L 212.53 203.14 L 213.75 200.56 L 215.17 198.13 L 216.78 195.86 L 218.57 193.77 L 220.52 191.88 L 222.61 190.21 L 224.84 188.77 L 227.19 187.56 L 229.63 186.60 L 231.80 185.99 M 270.31 217.56 L 270.20 220.59 L 269.85 223.62 L 269.28 226.62 L 268.48 229.57 L 267.47 232.44 L 266.25 235.22 L 264.83 237.88 L 263.22 240.41 L 261.43 242.79 L 259.48 244.99 L 257.39 246.99 L 255.16 248.80 L 252.81 250.38 L 250.37 251.74 L 247.85 252.85 L 245.26 253.71 L 242.64 254.32 L 240.00 254.66 L 237.36 254.74 L 234.74 254.56 L 232.15 254.11 L 231.80 254.01 M 248.20 185.99 L 250.37 186.60 L 252.81 187.56 L 255.16 188.77 L 257.39 190.21 L 259.48 191.88 L 261.43 193.77 L 263.22 195.86 L 264.83 198.13 L 266.25 200.56 L 267.47 203.14 L 268.48 205.86 L 269.28 208.68 L 269.85 211.58 L 270.20 214.55 L 270.31 217.56 M 240.00 215.13 L 240.00 218.17 L 240.00 221.22 L 240.00 224.27 L 240.00 227.28 L 240.00 230.23 L 240.00 233.11 L 240.00 235.89 L 240.00 238.55 L 240.00 241.06 L 240.00 243.42 L 240.00 245.60 L 240.00 247.58 L 240.00 249.35 L 240.00 250.90 L 240.00 252.22 L 240.00 253.29 L 240.00 254.10 L 240.00 254.66 L 240.00 254.95 L 240.00 254.97 M 240.00 185.03 L 240.00 185.02 L 240.00 185.26 L 240.00 185.76 L 240.00 186.53 L 240.00 187.55 L 240.00 188.81 L 240.00 190.32 L 240.00 192.05 L 240.00 193.99 L 240.00 196.13 L 240.00 198.45 L 240.00 200.94 L 240.00 203.57 L 240.00 206.32 L 240.00 209.18 L 240.00 212.13 L 240.00 215.13" fill="none" stroke="#987c63" stroke-width=".8" opacity=".32" pointer-events="none"/>
-<text x="240" y="225" text-anchor="middle" font-family="Georgia, serif" font-size="14.5" fill="#594336" stroke="#eee5d8" stroke-width="2" stroke-linejoin="round" paint-order="stroke" pointer-events="none">My Work</text>
+<a class="constellation-center constellation-link" href="atlas-case-study.html" aria-label="Featured project: ATLAS case study">
+<circle cx="240" cy="220" r="100" fill="url(#constellation-featured)" stroke="#A87535" stroke-width="1.5"/>
+<path class="constellation-center-grid" d="M 321.49 162.09 L 320.65 161.23 L 319.12 160.26 L 316.97 159.32 L 314.23 158.37 L 310.95 157.51 L 307.12 156.65 L 302.74 155.88 L 297.91 155.14 L 292.65 154.46 L 286.97 153.86 L 280.97 153.32 L 274.63 152.86 L 268.03 152.49 L 261.21 152.21 L 254.23 151.97 L 247.14 151.86 L 240.00 151.79 L 232.86 151.86 L 225.77 151.97 L 218.79 152.21 L 211.97 152.49 L 205.37 152.86 L 199.03 153.32 L 193.03 153.86 L 187.35 154.46 L 182.09 155.14 L 177.26 155.88 L 172.88 156.65 L 169.05 157.51 L 165.77 158.37 L 163.03 159.32 L 160.88 160.26 L 159.35 161.23 L 158.51 162.09 M 340.00 220.00 L 339.63 218.79 L 338.49 217.58 L 336.60 216.40 L 333.97 215.23 L 330.63 214.12 L 326.60 213.03 L 321.91 212.03 L 316.60 211.05 L 310.72 210.17 L 304.28 209.35 L 297.37 208.60 L 290.00 207.95 L 282.26 207.40 L 274.21 206.91 L 265.88 206.54 L 257.37 206.28 L 248.72 206.14 L 240.00 206.09 L 231.28 206.14 L 222.63 206.28 L 214.12 206.54 L 205.79 206.91 L 197.74 207.40 L 190.00 207.95 L 182.63 208.60 L 175.72 209.35 L 169.28 210.17 L 163.40 211.05 L 158.09 212.03 L 153.40 213.03 L 149.37 214.12 L 146.03 215.23 L 143.40 216.40 L 141.51 217.58 L 140.37 218.79 L 140.00 220.00 M 321.49 277.91 L 321.60 277.79 L 321.91 276.79 L 321.60 275.79 L 320.65 274.83 L 319.12 273.86 L 316.97 272.91 L 314.23 271.97 L 310.95 271.09 L 307.12 270.26 L 302.74 269.46 L 297.91 268.74 L 292.65 268.05 L 286.97 267.46 L 280.97 266.91 L 274.63 266.46 L 268.03 266.09 L 261.21 265.79 L 254.23 265.58 L 247.14 265.42 L 240.00 265.40 L 232.86 265.42 L 225.77 265.58 L 218.79 265.79 L 211.97 266.09 L 205.37 266.46 L 199.03 266.91 L 193.03 267.46 L 187.35 268.05 L 182.09 268.74 L 177.26 269.46 L 172.88 270.26 L 169.05 271.09 L 165.77 271.97 L 163.03 272.91 L 160.88 273.86 L 159.35 274.83 L 158.40 275.79 L 158.09 276.79 L 158.40 277.79 L 158.51 277.91 M 263.42 317.17 L 262.42 317.46 L 255.03 318.74 L 247.54 319.26 L 240.00 319.03 L 232.46 318.05 L 224.97 316.32 L 217.58 313.86 L 210.37 310.68 L 203.40 306.79 L 196.68 302.28 L 190.32 297.12 L 184.35 291.40 L 178.77 285.12 L 173.65 278.32 L 169.05 271.09 L 165.00 263.49 L 161.51 255.54 L 158.63 247.35 L 156.35 238.91 L 154.72 230.35 L 153.72 221.68 L 153.40 213.03 L 153.72 204.42 L 154.72 195.95 L 156.35 187.65 L 158.63 179.60 L 161.51 171.83 L 165.00 164.46 L 169.05 157.51 L 173.65 151.03 L 178.77 145.05 L 184.35 139.65 L 190.32 134.88 L 196.68 130.77 L 203.40 127.32 L 210.37 124.58 L 216.58 122.83 M 326.60 213.03 L 326.28 221.68 L 325.28 230.35 L 323.65 238.91 L 321.37 247.35 L 318.49 255.54 L 315.00 263.49 L 310.95 271.09 L 306.35 278.32 L 301.23 285.12 L 295.65 291.40 L 289.68 297.12 L 283.32 302.28 L 276.60 306.79 L 269.63 310.68 L 262.42 313.86 L 255.03 316.32 L 247.54 318.05 L 240.00 319.03 L 232.46 319.26 L 224.97 318.74 L 217.58 317.46 L 216.58 317.17 M 263.42 122.83 L 269.63 124.58 L 276.60 127.32 L 283.32 130.77 L 289.68 134.88 L 295.65 139.65 L 301.23 145.05 L 306.35 151.03 L 310.95 157.51 L 315.00 164.46 L 318.49 171.83 L 321.37 179.60 L 323.65 187.65 L 325.28 195.95 L 326.28 204.42 L 326.60 213.03 M 240.00 206.09 L 240.00 214.77 L 240.00 223.49 L 240.00 232.21 L 240.00 240.79 L 240.00 249.23 L 240.00 257.46 L 240.00 265.40 L 240.00 273.00 L 240.00 280.17 L 240.00 286.91 L 240.00 293.14 L 240.00 298.79 L 240.00 303.86 L 240.00 308.28 L 240.00 312.05 L 240.00 315.12 L 240.00 317.42 L 240.00 319.03 L 240.00 319.86 L 240.00 319.91 M 240.00 120.09 L 240.00 120.05 L 240.00 120.74 L 240.00 122.17 L 240.00 124.37 L 240.00 127.28 L 240.00 130.88 L 240.00 135.21 L 240.00 140.14 L 240.00 145.68 L 240.00 151.79 L 240.00 158.42 L 240.00 165.54 L 240.00 173.05 L 240.00 180.91 L 240.00 189.09 L 240.00 197.51 L 240.00 206.09" fill="none" stroke="#987c63" stroke-width=".8" opacity=".32" pointer-events="none"/>
+<text x="240" y="209" text-anchor="middle" font-family="Georgia, serif" font-size="18" font-weight="600" fill="#644828" stroke="#f7e4bd" stroke-width="2.5" stroke-linejoin="round" paint-order="stroke" pointer-events="none">Featured Project:</text>
+<text x="240" y="240" text-anchor="middle" font-family="Georgia, serif" font-size="36" font-weight="700" fill="#6E4627" stroke="#f7e4bd" stroke-width="3" stroke-linejoin="round" paint-order="stroke" pointer-events="none">ATLAS</text>
 </a>
 <g class="constellation-front-rings" fill="none" stroke="#B9AA99" stroke-width="1.05" opacity=".88"></g>
 <g class="constellation-front-nodes">
-<a class="constellation-node constellation-link" transform="translate(249.195 112.508)" data-phase-offset="-19.42088" data-radius="108" data-period="80" data-direction="1" data-inclination="8" data-x="284.16" data-y="121.441" href="atlas-case-study.html" aria-label="ATLAS case study">
-<circle r="10" fill="url(#constellation-orange)" stroke="#C66D35" stroke-width=".8"/>
-  <text y="-17" font-size="9.45" font-family="monospace" fill="#705747" text-anchor="middle" paint-order="stroke" stroke="#F5EFE5" stroke-width="3" stroke-linejoin="round">ATLAS</text>
-</a>
-<a class="constellation-node constellation-link" transform="translate(374.340 173.578)" data-phase-offset="57.23513" data-radius="144" data-period="115" data-direction="-1" data-inclination="-11" data-x="275.293" data-y="80.392" href="rag-case-study.html" aria-label="RAG Chatbot case study">
+<a class="constellation-node constellation-link" transform="translate(201.695 77.043)" data-phase-offset="0" data-radius="148" data-period="115" data-direction="-1" data-inclination="-11" data-x="201.695" data-y="77.043" href="rag-case-study.html" aria-label="RAG Chatbot case study">
 <circle r="10" fill="url(#constellation-gold)" stroke="#A77D28" stroke-width=".8"/>
-  <text y="-17" font-size="9.45" font-family="monospace" fill="#705747" text-anchor="middle" paint-order="stroke" stroke="#F5EFE5" stroke-width="3" stroke-linejoin="round">RAG CHATBOT</text>
+  <text y="-17" font-size="12" font-family="monospace" fill="#705747" text-anchor="middle" paint-order="stroke" stroke="#F5EFE5" stroke-width="3" stroke-linejoin="round">RAG CHATBOT</text>
 </a>
-<a class="constellation-node constellation-link" transform="translate(5.444 199.234)" data-phase-offset="171.49326" data-radius="380" data-period="155" data-direction="1" data-inclination="0" data-x="496.52" data-y="285.848" data-ellipse="true" href="research.html#ai-retrieval-heading" aria-label="Applied AI and information retrieval research">
-<circle r="10" fill="url(#constellation-brown)" stroke="#805039" stroke-width=".8"/>
-  <text y="-17" font-size="9.45" font-family="monospace" fill="#705747" text-anchor="middle" paint-order="stroke" stroke="#F5EFE5" stroke-width="3" stroke-linejoin="round">APPLIED AI</text>
-</a>
-<a class="constellation-node constellation-link" transform="translate(414.343 338.168)" data-phase-offset="80.50279" data-radius="216" data-period="210" data-direction="1" data-inclination="13" data-x="389.697" data-y="64.286" href="bench-bolt.html" aria-label="Bench &amp; Bolt case study">
+<a class="constellation-node constellation-link" transform="translate(410.062 362.699)" data-phase-offset="0" data-radius="222" data-period="210" data-direction="1" data-inclination="13" data-x="410.062" data-y="362.699" href="bench-bolt.html" aria-label="Bench &amp; Bolt case study">
 <circle r="10" fill="url(#constellation-orange)" stroke="#C66D35" stroke-width=".8"/>
-  <text y="-17" font-size="9.45" font-family="monospace" fill="#705747" text-anchor="middle" paint-order="stroke" stroke="#F5EFE5" stroke-width="3" stroke-linejoin="round">BENCH &amp; BOLT</text>
+  <text y="-17" font-size="12" font-family="monospace" fill="#705747" text-anchor="middle" paint-order="stroke" stroke="#F5EFE5" stroke-width="3" stroke-linejoin="round">BENCH &amp; BOLT</text>
 </a>
-<a class="constellation-node constellation-link" transform="translate(83.429 22.586)" data-phase-offset="-6.06389" data-radius="252" data-period="280" data-direction="-1" data-inclination="-9" data-x="104.866" data-y="7.296" href="career-pathway-case-study.html" aria-label="Career Pathway Explorer case study">
+<a class="constellation-node constellation-link" transform="translate(-2.469 50.221)" data-phase-offset="0" data-radius="296" data-period="280" data-direction="-1" data-inclination="-9" data-x="-2.469" data-y="50.221" href="career-pathway-case-study.html" aria-label="Career Pathway Explorer case study">
 <circle r="10" fill="url(#constellation-brown)" stroke="#805039" stroke-width=".8"/>
-  <text y="-17" font-size="9.45" font-family="monospace" fill="#705747" text-anchor="middle" paint-order="stroke" stroke="#F5EFE5" stroke-width="3" stroke-linejoin="round">CAREER PATHWAYS</text>
+  <text y="-17" font-size="12" font-family="monospace" fill="#705747" text-anchor="middle" paint-order="stroke" stroke="#F5EFE5" stroke-width="3" stroke-linejoin="round">CAREER PATHWAYS</text>
 </a>
-<a class="constellation-node constellation-link" transform="translate(311.110 498.640)" data-phase-offset="-26.62586" data-radius="288" data-period="360" data-direction="1" data-inclination="7" data-x="179.443" data-y="501.562" href="research.html#application-engineering-heading" aria-label="Application engineering research">
-<circle r="10" fill="url(#constellation-gold)" stroke="#A77D28" stroke-width=".8"/>
-  <text y="-17" font-size="9.45" font-family="monospace" fill="#705747" text-anchor="middle" paint-order="stroke" stroke="#F5EFE5" stroke-width="3" stroke-linejoin="round">ENGINEERING</text>
+<a class="constellation-node constellation-link" transform="translate(65.275 290.867)" data-phase-offset="100" data-radius="370" data-period="155" data-direction="1" data-inclination="0" data-x="487.578" data-y="494.964" data-ellipse="true" href="research.html#ai-retrieval-heading" aria-label="Applied AI and information retrieval research">
+<circle r="10" fill="url(#constellation-brown)" stroke="#805039" stroke-width=".8"/>
+  <text y="-17" font-size="12" font-family="monospace" fill="#705747" text-anchor="middle" paint-order="stroke" stroke="#F5EFE5" stroke-width="3" stroke-linejoin="round">APPLIED AI</text>
 </a>
 </g>
 <g class="constellation-labels" pointer-events="none"></g>
 </svg>
 <script>
-(() => {
+document.addEventListener('DOMContentLoaded', () => {
   const svg = document.querySelector('svg.portfolio-constellation');
   if (!svg) return;
 
@@ -608,7 +596,7 @@ main { overflow-x: clip; }
   const backNodes = svg.querySelector('.constellation-back-nodes');
   const frontNodes = svg.querySelector('.constellation-front-nodes');
   const labelLayer = svg.querySelector('.constellation-labels');
-  const nodeRadius = 10, centerRadius = 35;
+  const nodeRadius = 10, centerRadius = 100;
   let rotation = [1, 0, 0, 0]; // Unit quaternion, w/x/y/z.
   let elapsed = 0, previous = null, frame = 0, visible = true, drag = null;
   let hovered = null, suppressClick = false;
@@ -639,7 +627,7 @@ main { overflow-x: clip; }
     const x = +d.x-cx, y = +d.y-cy;
     let u,v,phase=0;
     if (d.ellipse) {
-      // A tilted circular orbit projects to the original 380 × 180 ellipse.
+      // A tilted circular orbit projects to a distinct elliptical silhouette.
       const a=48*rad, minor=180/radius, depth=Math.sqrt(1-minor*minor);
       u=[Math.cos(a),Math.sin(a),0];
       v=[-Math.sin(a)*minor,Math.cos(a)*minor,depth];
@@ -654,11 +642,11 @@ main { overflow-x: clip; }
     phase+=(Number(d.phaseOffset)||0)*rad;
     const point = angle => u.map((value,k) => radius*(value*Math.cos(angle)+v[k]*Math.sin(angle)));
     const label=node.querySelector('text');
-    const labelWidth=Math.max(label.getComputedTextLength(),label.textContent.length*5.7);
+    const labelWidth=Math.max(label.getComputedTextLength(),label.textContent.length*7.2);
     labelLayer.append(label);
     return {node,label,period:+d.period,direction:+d.direction,phase,point,elapsed:0,
       samples:Array.from({length:121},(_,j)=>point(j*tau/120)),
-      back:pathFor(backRings,[1,3,5].includes(i)),front:pathFor(frontRings,[1,3,5].includes(i)),
+      back:pathFor(backRings,i===1),front:pathFor(frontRings,i===1),
       labelWidth};
   });
   // Draw each ring's near and far arcs separately for depth-correct layering.
@@ -789,7 +777,7 @@ main { overflow-x: clip; }
     const accepted=[];
     for(const {o,x,y} of order) {
       const w=o.labelWidth/2+3, baseline=y-nodeRadius-7;
-      const box={l:x-w,r:x+w,t:baseline-11,b:baseline+4};
+      const box={l:x-w,r:x+w,t:baseline-14,b:baseline+4};
       const limits=labelArea?.limits;
       const outside=limits&&(box.l<limits.l||box.r>limits.r||box.t<limits.t||box.b>limits.b);
       const blocked=outside||(labelArea&&(overlap(box,labelArea.copy)||overlap(box,labelArea.feature)))||
@@ -886,9 +874,9 @@ main { overflow-x: clip; }
   }).observe(svg);
   render();
   requestRender();
-})();
+});
 </script>
-        <p class="constellation-hint">Drag to rotate · Select a node to explore</p>
+        <p class="constellation-hint">Drag to rotate · Select a project</p>
       </div>
       <section class="hero-featured-project" id="featured-project" aria-labelledby="featured-heading">
         <svg class="atlas-arrow-constellations" viewBox="-14 0 118 76" aria-hidden="true" focusable="false">
@@ -905,41 +893,13 @@ main { overflow-x: clip; }
             <circle cx="30" cy="7" r="1.8"/><circle cx="49" cy="23" r="2"/><circle cx="76" cy="53" r="2.7"/><circle cx="54" cy="49" r="1.8"/><circle cx="73" cy="30" r="1.8"/>
           </g>
         </svg>
-        <svg class="atlas-arrow-constellations atlas-arrow-top" viewBox="0 0 160 52" aria-hidden="true" focusable="false">
-          <g transform="translate(25 10) rotate(-9 0 17)">
-            <path d="M0 0 L0 15 L0 32 M-10 21 L0 32 L10 21" fill="none" stroke="#947563" stroke-opacity=".26" stroke-width=".8" stroke-linecap="round" stroke-linejoin="round"/>
-            <g fill="#805039" fill-opacity=".3"><circle cx="0" cy="0" r="1.4"/><circle cx="0" cy="15" r="1.6"/><circle cx="0" cy="32" r="2"/><circle cx="-10" cy="21" r="1.4"/><circle cx="10" cy="21" r="1.4"/></g>
-          </g>
-          <g transform="translate(80 11) rotate(2 0 17)">
-            <path d="M0 -10 L0 0 L0 15 L0 32 M-10 21 L0 32 L10 21" fill="none" stroke="#947563" stroke-opacity=".26" stroke-width=".8" stroke-linecap="round" stroke-linejoin="round"/>
-            <g fill="#805039" fill-opacity=".3"><circle cx="0" cy="-10" r="1.4"/><circle cx="0" cy="0" r="1.4"/><circle cx="0" cy="15" r="1.6"/><circle cx="0" cy="32" r="2"/><circle cx="-10" cy="21" r="1.4"/><circle cx="10" cy="21" r="1.4"/></g>
-          </g>
-          <g transform="translate(135 8) rotate(11 0 17)">
+        <svg class="atlas-arrow-constellations atlas-arrow-top" viewBox="0 0 68 45" aria-hidden="true" focusable="false">
+          <g transform="translate(34 4) rotate(2 0 17)">
             <path d="M0 0 L0 15 L0 32 M-10 21 L0 32 L10 21" fill="none" stroke="#947563" stroke-opacity=".26" stroke-width=".8" stroke-linecap="round" stroke-linejoin="round"/>
             <g fill="#805039" fill-opacity=".3"><circle cx="0" cy="0" r="1.4"/><circle cx="0" cy="15" r="1.6"/><circle cx="0" cy="32" r="2"/><circle cx="-10" cy="21" r="1.4"/><circle cx="10" cy="21" r="1.4"/></g>
           </g>
         </svg>
-        <svg class="atlas-arrow-constellations atlas-arrow-left-side" viewBox="0 0 56 100" aria-hidden="true" focusable="false">
-          <g fill="none" stroke="#947563" stroke-opacity=".26" stroke-width=".8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M5 14 L26 19 L48 24 M36 11 L48 24 L32 30"/>
-            <path d="M6 78 L26 72 L48 65 M33 58 L48 65 L40 81"/>
-          </g>
-          <g fill="#805039" fill-opacity=".3">
-            <circle cx="5" cy="14" r="1.4"/><circle cx="26" cy="19" r="1.6"/><circle cx="48" cy="24" r="2.2"/><circle cx="36" cy="11" r="1.4"/><circle cx="32" cy="30" r="1.4"/>
-            <circle cx="6" cy="78" r="1.5"/><circle cx="26" cy="72" r="1.8"/><circle cx="48" cy="65" r="2.3"/><circle cx="33" cy="58" r="1.4"/><circle cx="40" cy="81" r="1.4"/>
-          </g>
-        </svg>
-        <svg class="atlas-arrow-constellations atlas-arrow-right-side" viewBox="0 0 56 100" aria-hidden="true" focusable="false">
-          <g fill="none" stroke="#947563" stroke-opacity=".26" stroke-width=".8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M51 7 L29 16 L8 20 M20 7 L8 20 L24 27"/>
-            <path d="M50 83 L28 74 L8 69 M22 60 L8 69 L17 85"/>
-          </g>
-          <g fill="#805039" fill-opacity=".3">
-            <circle cx="51" cy="7" r="1.5"/><circle cx="29" cy="16" r="1.7"/><circle cx="8" cy="20" r="2.2"/><circle cx="20" cy="7" r="1.4"/><circle cx="24" cy="27" r="1.4"/>
-            <circle cx="50" cy="83" r="1.4"/><circle cx="28" cy="74" r="1.8"/><circle cx="8" cy="69" r="2.3"/><circle cx="22" cy="60" r="1.4"/><circle cx="17" cy="85" r="1.4"/>
-          </g>
-        </svg>
-        <img class="hero-atlas-preview" src="images/atlas-homepage-preview.jpg" alt="ATLAS homepage showing opportunity filters, job listings, and career profile" width="650" height="371">
+        <a class="hero-preview-link" href="https://atlas.fwang-is373.lol/" aria-label="Open the live ATLAS application"><img class="hero-atlas-preview" src="images/atlas-homepage-preview.jpg" alt="ATLAS homepage showing opportunity filters, job listings, and career profile" width="650" height="371"></a>
         <h2 id="featured-heading">Featured Project: ATLAS</h2>
         <div class="hero-featured-copy project-copy">
           <div class="hero-featured-flow">
@@ -1104,7 +1064,7 @@ main { overflow-x: clip; }
    if(!ready) return;
    const text=copy.getBoundingClientRect(),v=visual.getBoundingClientRect(),project=feature.getBoundingClientRect();
    const inset={left:v.left+Math.min(35,v.width*.05),right:v.right-Math.min(35,v.width*.05),top:v.top+Math.min(65,v.height*.09),bottom:v.bottom-Math.min(65,v.height*.09)};
-   const arrows=[...feature.querySelectorAll('.atlas-arrow-left-side')].map(el=>el.getBoundingClientRect()).filter(r=>r.width&&r.height);
+   const arrows=[...feature.querySelectorAll('.atlas-arrow-constellations')].map(el=>el.getBoundingClientRect()).filter(r=>r.width&&r.height);
    const shown=[...arrows];
    for(const star of patterns){
      const b=star.getBoundingClientRect();
@@ -1280,10 +1240,10 @@ main { overflow-x: clip; }
    for(const item of items)item.el.style.display='none';
    if(!media.matches)return;
    const b=hero.getBoundingClientRect(),w=hero.clientWidth,h=hero.clientHeight;
-   const occupied=[...hero.querySelectorAll('h1,h2,p,a,button,.constellation-center,.constellation-node,.hero-atlas-preview,.hero-little-earth,.hero-little-rocket,.hero-smiley-constellation,.atlas-arrow-left-side,.hero-sky-pattern:not(.hero-sky-dot)')].map(e=>e.getBoundingClientRect()).filter(r=>r.width&&r.height).map(r=>({l:r.left-b.left-12,r:r.right-b.left+12,t:r.top-b.top-12,b:r.bottom-b.top+12}));
+   const occupied=[...hero.querySelectorAll('h1,h2,p,a,button,.constellation-center,.constellation-node,.hero-atlas-preview,.hero-little-earth,.hero-little-rocket,.hero-smiley-constellation,.atlas-arrow-constellations,.hero-sky-pattern:not(.hero-sky-dot)')].map(e=>e.getBoundingClientRect()).filter(r=>r.width&&r.height).map(r=>({l:r.left-b.left-12,r:r.right-b.left+12,t:r.top-b.top-12,b:r.bottom-b.top+12}));
    const rocket=hero.querySelector('.hero-little-rocket').getBoundingClientRect();
-   const more=hero.querySelector('.hero-actions .text-link-primary').getBoundingClientRect();
-   // Target the right-hand portion of the space beneath the Explore button,
+   const more=hero.querySelector('.hero-actions').getBoundingClientRect();
+   // Target the right-hand portion of the space beneath the profile links,
    // diagonally down-left from the rocket, instead of the middle-left sky.
    // offsetTop is unaffected by the rocket's bobbing animation.
    const rocketTop=hero.querySelector('.hero-little-rocket').offsetTop;
