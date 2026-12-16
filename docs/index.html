@@ -82,6 +82,51 @@ main { overflow-x: clip; }
   .home-research-categories .research-link { border-left:0; padding:17px 0; border-bottom:1px solid var(--line); }
 }
 </style>
+<style>
+/* Three-column homepage: symmetric side columns keep the constellation centered. */
+.home-hero.home-hero-intro { width:min(100% - 48px,1540px); gap:clamp(18px,2vw,32px); }
+.home-hero-intro .hero-intro-copy, .home-hero-intro .hero-featured-project { min-width:0; }
+.hero-featured-project { border-left:2px solid #ad8950; padding-left:clamp(16px,1.7vw,26px); }
+.hero-featured-project #featured-heading { font-size:clamp(2.25rem,3vw,3rem); line-height:1.08; margin:4px 0 16px; }
+.hero-featured-project .project-copy p { font-size:.9375rem; line-height:1.6; }
+.hero-featured-project .project-copy .lead { color:var(--ink); font-weight:600; }
+.hero-featured-project .project-copy .project-meta { font-size:.75rem; color:var(--muted); }
+.hero-featured-project .project-links { margin-top:16px; }
+.home-hero-intro .home-hero-visual { justify-self:center; min-width:0; width:100%; }
+.home-hero-visual .portfolio-constellation { max-width:700px; transform:none; }
+.selected-work-band .selected-work { border-bottom:0; padding-block:40px 50px; }
+.selected-work-heading { max-width:none; display:grid; grid-template-columns:minmax(max-content,1fr) minmax(0,1.5fr) minmax(max-content,1fr); align-items:center; gap:16px; }
+.selected-work-heading .selected-work-stars { display:block; width:min(100%,420px); height:auto; margin-inline:auto; opacity:.85; }
+.selected-work-heading > a { justify-self:end; }
+@media (min-width:1100px) {
+  .home-hero.home-hero-intro { grid-template-columns:minmax(0,1fr) minmax(0,1.8fr) minmax(0,1fr); min-height:calc(100svh - var(--intro-header-height,76px)); padding-block:48px; }
+  .home-hero-intro #intro-heading { font-size:clamp(2.7rem,3.55vw,3.75rem); line-height:1.06; }
+  .home-hero-intro .hero-intro-copy .eyebrow, .hero-featured-project .eyebrow { font-size:.7rem; letter-spacing:.075em; }
+  .home-hero-intro .hero-subtitle { font-size:clamp(1.125rem,1.52vw,1.5rem); }
+  .home-hero-intro .hero-intro-copy .lead { font-size:.9375rem; line-height:1.65; }
+  .home-hero-intro .hero-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; max-width:280px; }
+  .home-hero-intro .hero-actions .text-link { justify-content:center; font-size:.875rem; padding-inline:8px; }
+  .home-hero-intro .hero-actions .text-link-primary { grid-column:1/-1; }
+}
+@media (min-width:701px) and (max-width:1099px) {
+  .home-hero.home-hero-intro { min-height:0; grid-template-columns:repeat(2,minmax(0,1fr)); padding-block:40px; gap:28px; }
+  .home-hero-intro #intro-heading { font-size:clamp(2.75rem,5vw,3.6rem); }
+  .home-hero-intro .hero-subtitle { font-size:clamp(1.3rem,2.2vw,1.625rem); }
+  .home-hero-intro .hero-featured-project { grid-column:1/-1; }
+}
+@media (max-width:700px) {
+  .home-hero.home-hero-intro { width:min(100% - 36px,1280px); grid-template-columns:minmax(0,1fr); padding-block:32px; min-height:0; gap:28px; }
+  .hero-featured-project { border-left:0; border-top:1px solid #ad8950; padding:24px 0 0; }
+  .selected-work-heading { grid-template-columns:minmax(0,1fr) auto; }
+  .selected-work-heading .selected-work-stars { grid-column:1/-1; grid-row:2; width:min(75%,280px); }
+  .selected-work-heading > a { text-align:center; }
+}
+@media (max-width:400px) {
+  .selected-work-heading { grid-template-columns:1fr; }
+  .selected-work-heading > a { justify-self:start; }
+  .selected-work-heading .selected-work-stars { grid-row:3; }
+}
+</style>
   <link rel="stylesheet" href="portfolio-assistant.css?v=2026-12-09">
   <script src="portfolio-assistant.js?v=2026-12-09" defer></script>
 </head>
@@ -350,7 +395,7 @@ main { overflow-x: clip; }
         <p class="hero-subtitle">Building practical software and intelligent systems.</p>
         <p class="lead">I explore how AI, web applications, and infrastructure can work together to solve real-world problems. My projects focus on useful applications, automation, and reliable systems as I pursue a career in applied AI and software engineering.</p>
         <div class="hero-actions">
-          <a class="text-link text-link-primary" href="#featured-project">Explore my work <span aria-hidden="true">↓</span></a>
+          <a class="text-link text-link-primary" href="#selected-heading">Explore my work <span aria-hidden="true">↓</span></a>
           <a class="text-link profile-link" href="https://github.com/FangzeW1" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
           <a class="text-link profile-link" href="https://www.linkedin.com/in/fangze-wang-6306033b9/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
         </div>
@@ -595,6 +640,7 @@ main { overflow-x: clip; }
     const main=hero.closest('main');
     const view=svg.getBoundingClientRect(), outer=hero.getBoundingClientRect();
     const page=main.getBoundingClientRect(), text=copy.getBoundingClientRect();
+    const feature=hero.querySelector(".hero-featured-project").getBoundingClientRect();
     if(!view.width||!view.height) return null;
     const sx=view.width/790, sy=view.height/720;
     const box=(left,top,right,bottom)=>({
@@ -605,7 +651,8 @@ main { overflow-x: clip; }
       // The SVG's nominal viewBox is not a clipping boundary. Labels can
       // extend into the hero's faint celestial backdrop without fading.
       limits:box(Math.max(page.left,0)+6,outer.top+3,Math.min(page.right,document.documentElement.clientWidth)-6,outer.bottom-3),
-      copy:box(text.left-6,text.top-6,text.right+6,text.bottom+6)
+      copy:box(text.left-6,text.top-6,text.right+6,text.bottom+6),
+      feature:box(feature.left-6,feature.top-6,feature.right+6,feature.bottom+6)
     };
   }
   function reorder(parent, nodes) {
@@ -646,7 +693,7 @@ main { overflow-x: clip; }
       const box={l:x-w,r:x+w,t:baseline-11,b:baseline+4};
       const limits=labelArea?.limits;
       const outside=limits&&(box.l<limits.l||box.r>limits.r||box.t<limits.t||box.b>limits.b);
-      const blocked=outside||(labelArea&&overlap(box,labelArea.copy))||
+      const blocked=outside||(labelArea&&(overlap(box,labelArea.copy)||overlap(box,labelArea.feature)))||
         obstacles.some(b=>overlap(box,b))||accepted.some(b=>overlap(box,b));
       o.label.style.opacity=blocked?'0':'1';
       o.label.classList.toggle('is-active',o.node===active);
@@ -743,29 +790,10 @@ main { overflow-x: clip; }
 })();
 </script>
       </div>
-    </section>
-
-    <section class="feature-band" id="featured-project" aria-labelledby="featured-heading">
-      <div class="wrap feature-section">
-        <div class="section-head" style="display:flex;align-items:center;justify-content:space-between;gap:16px">
-          <div>
-            <p class="eyebrow"><span aria-hidden="true" style="color:#a67d3d">✦</span> Featured project · live application</p>
-            <h2 id="featured-heading">ATLAS</h2>
-            <span aria-hidden="true" style="display:block;width:48px;height:2px;background:#ad8950;margin-top:8px"></span>
-          </div>
-          <div style="width:48%;display:flex;justify-content:center;flex-shrink:0"><svg aria-hidden="true" focusable="false" viewBox="0 0 300 44" style="width:clamp(80px,32vw,420px);max-width:100%;height:auto;opacity:.85">
-            <path d="M0 22 H300" stroke="#ad8950" stroke-width=".7" opacity=".5"/>
-            <path d="M0 -12 Q2 -2 12 0 Q2 2 0 12 Q-2 2 -12 0 Q-2 -2 0 -12Z" transform="translate(15 22) scale(0.35)" fill="#ad8950"/>
-            <path d="M0 -12 Q2 -2 12 0 Q2 2 0 12 Q-2 2 -12 0 Q-2 -2 0 -12Z" transform="translate(60 22) scale(0.65)" fill="#a05236"/>
-            <path d="M0 -12 Q2 -2 12 0 Q2 2 0 12 Q-2 2 -12 0 Q-2 -2 0 -12Z" transform="translate(105 22) scale(0.85)" fill="#ad8950"/>
-            <path d="M0 -12 Q2 -2 12 0 Q2 2 0 12 Q-2 2 -12 0 Q-2 -2 0 -12Z" transform="translate(150 22) scale(1.25)" fill="#a05236"/>
-            <path d="M0 -12 Q2 -2 12 0 Q2 2 0 12 Q-2 2 -12 0 Q-2 -2 0 -12Z" transform="translate(195 22) scale(0.85)" fill="#ad8950"/>
-            <path d="M0 -12 Q2 -2 12 0 Q2 2 0 12 Q-2 2 -12 0 Q-2 -2 0 -12Z" transform="translate(240 22) scale(0.65)" fill="#a05236"/>
-            <path d="M0 -12 Q2 -2 12 0 Q2 2 0 12 Q-2 2 -12 0 Q-2 -2 0 -12Z" transform="translate(285 22) scale(0.35)" fill="#ad8950"/>
-          </svg></div>
-        </div>
-        <div class="feature-layout">
-          <div class="feature-copy project-copy">
+      <section class="hero-featured-project" id="featured-project" aria-labelledby="featured-heading">
+        <p class="eyebrow"><span aria-hidden="true" style="color:#a67d3d">✦</span> Featured project</p>
+        <h2 id="featured-heading">ATLAS</h2>
+        <div class="hero-featured-copy project-copy">
             <p class="lead">Discover and filter job opportunities from selected employers’ job boards.</p>
             <p>Review evidence from independent checks of application pages. Optional AI analysis uses the job posting and the career profile you submit to explore how a role fits your goals.</p>
             <p>Confirm that the role is still open and that you meet its requirements with the employer.</p>
@@ -775,42 +803,26 @@ main { overflow-x: clip; }
               <a class="button-link project-case-study" href="atlas-case-study.html" aria-label="Case study for ATLAS">Case study</a>
             </div>
           </div>
-          <section class="project-showcase atlas-workflow" aria-labelledby="atlas-workflow-heading">
-            <h3 id="atlas-workflow-heading">How ATLAS works</h3>
-            <ol class="atlas-workflow-steps" role="list">
-              <li class="diagram-node">
-                <span class="atlas-step-number" aria-hidden="true">01</span>
-                <strong>Discover</strong>
-                <span>Find opportunities directly from employer job boards.</span>
-              </li>
-              <li class="diagram-node">
-                <span class="atlas-step-number" aria-hidden="true">02</span>
-                <strong>Verify</strong>
-                <span>Check application pages for availability evidence.</span>
-              </li>
-              <li class="diagram-node">
-                <span class="atlas-step-number" aria-hidden="true">03</span>
-                <strong>Analyze</strong>
-                <span>Explore how a role aligns with your skills and interests.</span>
-              </li>
-              <li class="diagram-node">
-                <span class="atlas-step-number" aria-hidden="true">04</span>
-                <strong>Save</strong>
-                <span>Keep promising opportunities in your private account.</span>
-              </li>
-            </ol>
-            <p class="diagram-caption">Browse without an account. Sign in to save opportunities privately.</p>
-          </section>
-        </div>
-      </div>
+      </section>
     </section>
 
-    <section class="wrap home-section selected-work" aria-labelledby="selected-heading">
-      <div class="home-section-heading" style="max-width:none;display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+    <section class="feature-band selected-work-band" aria-labelledby="selected-heading">
+      <div class="wrap home-section selected-work">
+      <div class="home-section-heading selected-work-heading">
         <div>
           <p class="eyebrow">Selected projects</p>
           <h2 id="selected-heading">Additional work</h2>
         </div>
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 300 44" class="selected-work-stars">
+            <path d="M0 22 H300" stroke="#ad8950" stroke-width=".7" opacity=".5"/>
+            <path d="M0 -12 Q2 -2 12 0 Q2 2 0 12 Q-2 2 -12 0 Q-2 -2 0 -12Z" transform="translate(15 22) scale(0.35)" fill="#ad8950"/>
+            <path d="M0 -12 Q2 -2 12 0 Q2 2 0 12 Q-2 2 -12 0 Q-2 -2 0 -12Z" transform="translate(60 22) scale(0.65)" fill="#a05236"/>
+            <path d="M0 -12 Q2 -2 12 0 Q2 2 0 12 Q-2 2 -12 0 Q-2 -2 0 -12Z" transform="translate(105 22) scale(0.85)" fill="#ad8950"/>
+            <path d="M0 -12 Q2 -2 12 0 Q2 2 0 12 Q-2 2 -12 0 Q-2 -2 0 -12Z" transform="translate(150 22) scale(1.25)" fill="#a05236"/>
+            <path d="M0 -12 Q2 -2 12 0 Q2 2 0 12 Q-2 2 -12 0 Q-2 -2 0 -12Z" transform="translate(195 22) scale(0.85)" fill="#ad8950"/>
+            <path d="M0 -12 Q2 -2 12 0 Q2 2 0 12 Q-2 2 -12 0 Q-2 -2 0 -12Z" transform="translate(240 22) scale(0.65)" fill="#a05236"/>
+            <path d="M0 -12 Q2 -2 12 0 Q2 2 0 12 Q-2 2 -12 0 Q-2 -2 0 -12Z" transform="translate(285 22) scale(0.35)" fill="#ad8950"/>
+          </svg>
         <a class="button-link project-case-study" href="projects.html">View more projects <strong aria-hidden="true">→</strong></a>
       </div>
       <div class="selected-projects">
@@ -857,7 +869,7 @@ main { overflow-x: clip; }
           </div>
         </article>
       </div>
-
+      </div>
     </section>
 
     <section class="wrap home-section" aria-labelledby="research-heading" style="padding-top:20px;">
@@ -922,16 +934,17 @@ main { overflow-x: clip; }
  const dots=[...hero.querySelectorAll('.hero-sky-dot')];
  const copy=hero.querySelector('.hero-intro-copy');
  const visual=hero.querySelector('.home-hero-visual');
+ const feature=hero.querySelector('.hero-featured-project');
  let ready=false;
  const hits=(b,a,p)=>b.left<a.right+p&&b.right>a.left-p&&b.top<a.bottom+p&&b.bottom>a.top-p;
  function clearContent(){
    if(!ready) return;
-   const text=copy.getBoundingClientRect(),v=visual.getBoundingClientRect();
+   const text=copy.getBoundingClientRect(),v=visual.getBoundingClientRect(),project=feature.getBoundingClientRect();
    const inset={left:v.left+Math.min(35,v.width*.05),right:v.right-Math.min(35,v.width*.05),top:v.top+Math.min(65,v.height*.09),bottom:v.bottom-Math.min(65,v.height*.09)};
    const shown=[];
    for(const star of patterns){
      const b=star.getBoundingClientRect();
-     const hide=hits(b,text,12)||hits(b,inset,12)||shown.some(a=>hits(b,a,7));
+     const hide=hits(b,text,12)||hits(b,project,12)||hits(b,inset,12)||shown.some(a=>hits(b,a,7));
      star.style.visibility=hide?'hidden':'visible';
      if(!hide) shown.push(b);
    }
@@ -941,7 +954,7 @@ main { overflow-x: clip; }
    for(const dot of dots){
      dot.style.visibility='hidden';
      const b=dot.getBoundingClientRect();
-     if(!b.width||!b.height||hits(b,text,12)||shown.some(a=>hits(b,a,6))) continue;
+     if(!b.width||!b.height||hits(b,text,12)||hits(b,project,12)||shown.some(a=>hits(b,a,6))) continue;
      halves[Number(dot.dataset.half)].push({dot,x:b.left+b.width/2,y:b.top+b.height/2});
    }
    const target=Math.min(20,halves[0].length,halves[1].length);
