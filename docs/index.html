@@ -150,6 +150,10 @@ main { overflow-x: clip; }
     top:-64px; left:calc(50% - clamp(78px,7.5vw,112px) - 79px);
     pointer-events:none;
   }
+  .atlas-arrow-constellations.atlas-arrow-right {
+    left:auto; right:calc(50% - clamp(78px,7.5vw,112px) - 79px);
+    transform:scaleX(-1);
+  }
 }
 .hero-atlas-preview {
   display:block;
@@ -842,12 +846,16 @@ main { overflow-x: clip; }
       <section class="hero-featured-project" id="featured-project" aria-labelledby="featured-heading">
         <svg class="atlas-arrow-constellations" viewBox="-14 0 118 76" aria-hidden="true" focusable="false">
           <g fill="none" stroke="#947563" stroke-opacity=".26" stroke-width=".8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M30 7 L49 23 L76 53 M54 49 L76 53 L73 30" />
             <path d="M5 24 L19 38 L39 57 M23 54 L39 57 L36 41" transform="translate(-12 8)"/>
           </g>
           <g fill="#805039" fill-opacity=".3">
-            <circle cx="30" cy="7" r="1.8"/><circle cx="49" cy="23" r="2"/><circle cx="76" cy="53" r="2.7"/><circle cx="54" cy="49" r="1.8"/><circle cx="73" cy="30" r="1.8"/>
             <g transform="translate(-12 8)"><circle cx="5" cy="24" r="1.4"/><circle cx="19" cy="38" r="1.6"/><circle cx="39" cy="57" r="2"/><circle cx="23" cy="54" r="1.4"/><circle cx="36" cy="41" r="1.4"/></g>
+          </g>
+        </svg>
+        <svg class="atlas-arrow-constellations atlas-arrow-right" viewBox="-14 0 118 76" aria-hidden="true" focusable="false">
+          <path d="M30 7 L49 23 L76 53 M54 49 L76 53 L73 30" fill="none" stroke="#947563" stroke-opacity=".26" stroke-width=".8" stroke-linecap="round" stroke-linejoin="round"/>
+          <g fill="#805039" fill-opacity=".3">
+            <circle cx="30" cy="7" r="1.8"/><circle cx="49" cy="23" r="2"/><circle cx="76" cy="53" r="2.7"/><circle cx="54" cy="49" r="1.8"/><circle cx="73" cy="30" r="1.8"/>
           </g>
         </svg>
         <img class="hero-atlas-preview" src="images/atlas-homepage-preview.jpg" alt="ATLAS homepage showing opportunity filters, job listings, and career profile" width="650" height="371">
