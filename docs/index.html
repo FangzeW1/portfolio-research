@@ -611,20 +611,10 @@ main { overflow-x: clip; }
     w*a-x*b-y*c-z*d, w*b+x*a+y*d-z*c,
     w*c-x*d+y*a+z*b, w*d+x*c-y*b+z*a
   ];
-  // Cache the quaternion's equivalent rotation matrix. Projection needs no
-  // intermediate quaternion objects, and the matrix changes only on input.
-  const matrix = new Float64Array(9);
-  function updateMatrix() {
-    const [w,x,y,z]=rotation;
-    matrix[0]=1-2*(y*y+z*z); matrix[1]=2*(x*y-w*z); matrix[2]=2*(x*z+w*y);
-    matrix[3]=2*(x*y+w*z); matrix[4]=1-2*(x*x+z*z); matrix[5]=2*(y*z-w*x);
-    matrix[6]=2*(x*z-w*y); matrix[7]=2*(y*z+w*x); matrix[8]=1-2*(x*x+y*y);
-  }
-  updateMatrix();
   function rotatePoint([x,y,z]) {
-    return [matrix[0]*x+matrix[1]*y+matrix[2]*z,
-      matrix[3]*x+matrix[4]*y+matrix[5]*z,
-      matrix[6]*x+matrix[7]*y+matrix[8]*z];
+    const [w,a,b,c] = rotation;
+    const [,u,v,t] = multiply(multiply(rotation,[0,x,y,z]),[w,-a,-b,-c]);
+    return [u,v,t];
   }
   function turn(dx,dy) {
     const yaw = dx * .008, pitch = -dy * .008;
@@ -632,7 +622,6 @@ main { overflow-x: clip; }
       multiply([Math.cos(pitch/2),Math.sin(pitch/2),0,0],rotation));
     const norm = Math.hypot(...rotation);
     rotation = rotation.map(v => v/norm);
-    updateMatrix();
   }
   function pathFor(parent,dashed) {
     const path = document.createElementNS(ns,'path');
@@ -658,17 +647,14 @@ main { overflow-x: clip; }
     }
     // Opening positions are independent of each orbital plane's orientation.
     phase+=(Number(d.phaseOffset)||0)*rad;
-    const point = angle => {
-      const c=Math.cos(angle), s=Math.sin(angle);
-      return [radius*(u[0]*c+v[0]*s),radius*(u[1]*c+v[1]*s),radius*(u[2]*c+v[2]*s)];
-    };
+    const point = angle => u.map((value,k) => radius*(value*Math.cos(angle)+v[k]*Math.sin(angle)));
     const label=node.querySelector('text');
     const labelWidth=Math.max(label.getComputedTextLength(),label.textContent.length*5.7);
     labelLayer.append(label);
     return {node,label,period:+d.period,direction:+d.direction,phase,point,elapsed:0,
       samples:Array.from({length:121},(_,j)=>point(j*tau/120)),
       back:pathFor(backRings,[1,3,5].includes(i)),front:pathFor(frontRings,[1,3,5].includes(i)),
-      labelWidth,index:i,x:0,y:0,z:0,lastX:null,lastY:null,blocked:null,active:null};
+      labelWidth};
   });
   // Draw each ring's near and far arcs separately for depth-correct layering.
   function arcs(orbit) {
@@ -712,64 +698,43 @@ main { overflow-x: clip; }
       return [centerRadius*Math.cos(phi)*Math.cos(theta),centerRadius*Math.sin(phi),centerRadius*Math.cos(phi)*Math.sin(theta)];
     }));
   }
-  const ct=Math.cos(8*rad), st=Math.sin(8*rad);
-  const globeMatrix=new Float64Array(9);
-  let lastSpin=null, lastGridPath='', ringsDirty=true, labelArea=null, layoutDirty=true;
-  function drawCenterGrid(force){
-    // The same 438 samples and exact spin are retained. Compose the spin,
-    // tilt and user rotation once, then stream projected points into the
-    // visible path instead of allocating arrays and quaternions per point.
-    const spin=Math.max(0,elapsed-1.5)*tau/95+Math.PI/6;
-    if(!force&&spin===lastSpin) return;
-    lastSpin=spin;
-    const cs=Math.cos(spin), ss=Math.sin(spin);
-    for(let row=0;row<9;row+=3){
-      const x=matrix[row], y=matrix[row+1], z=matrix[row+2];
-      const b=-y*st+z*ct;
-      globeMatrix[row]=x*cs-b*ss;
-      globeMatrix[row+1]=y*ct+z*st;
-      globeMatrix[row+2]=x*ss+b*cs;
-    }
-    const m=globeMatrix;
-    const xy=(x,y)=>`${(cx+x).toFixed(2)} ${(cy+y).toFixed(2)}`;
+  function drawCenterGrid(){
+    // Start with a centered meridian and mirrored side meridians. Hold the
+    // opening pose briefly before the gentle automatic spin begins.
+    const spin=Math.max(0,elapsed-1.5)*tau/95+Math.PI/6, cs=Math.cos(spin), ss=Math.sin(spin);
+    const tilt=8*rad, ct=Math.cos(tilt), st=Math.sin(tilt);
+    const project=([x,y,z])=>{
+      const a=x*cs+z*ss, b=-x*ss+z*cs;
+      return rotatePoint([a,y*ct-b*st,y*st+b*ct]);
+    };
+    const xy=p=>`${(cx+p[0]).toFixed(2)} ${(cy+p[1]).toFixed(2)}`;
     let d='';
     for(const curve of globeCurves){
-      let ax=0,ay=0,az=0,drawing=false;
-      for(let i=0;i<curve.length;i++){
-        const p=curve[i], x=p[0],y=p[1],z=p[2];
-        const bx=m[0]*x+m[1]*y+m[2]*z;
-        const by=m[3]*x+m[4]*y+m[5]*z;
-        const bz=m[6]*x+m[7]*y+m[8]*z;
-        if(i){
-          const nearA=az>=0, nearB=bz>=0;
-          if(!nearA&&!nearB) drawing=false;
-          else {
-            let px=ax,py=ay,qx=bx,qy=by;
-            if(nearA!==nearB){
-              const t=az/(az-bz);
-              const mx=ax+(bx-ax)*t,my=ay+(by-ay)*t;
-              if(nearA){qx=mx;qy=my;}else{px=mx;py=my;}
-            }
-            d+=(drawing?'L ':'M '+xy(px,py)+' L ')+xy(qx,qy)+' ';
-            drawing=nearB;
-          }
+      const points=curve.map(project);
+      let drawing=false;
+      for(let i=1;i<points.length;i++){
+        const a=points[i-1], b=points[i], nearA=a[2]>=0, nearB=b[2]>=0;
+        if(!nearA&&!nearB){drawing=false;continue;}
+        let p=a,q=b;
+        if(nearA!==nearB){
+          const t=a[2]/(a[2]-b[2]);
+          const m=[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,0];
+          if(nearA) q=m; else p=m;
         }
-        ax=bx;ay=by;az=bz;
+        d+=(drawing?'L ':'M '+xy(p)+' L ')+xy(q)+' ';
+        drawing=nearB;
       }
     }
-    if(d!==lastGridPath){
-      centerGrid.setAttribute('d',d);
-      lastGridPath=d;
-    }
+    centerGrid.setAttribute('d',d);
   }
-  const hero=svg.closest('.home-hero-intro');
-  const copy=hero.querySelector('.hero-intro-copy');
-  const main=hero.closest('main');
-  const featureElement=hero.querySelector('.hero-featured-project');
+  let ringsDirty=true, labelArea=null;
   function measureLabelArea() {
+    const hero=svg.closest('.home-hero-intro');
+    const copy=hero.querySelector('.hero-intro-copy');
+    const main=hero.closest('main');
     const view=svg.getBoundingClientRect(), outer=hero.getBoundingClientRect();
     const page=main.getBoundingClientRect(), text=copy.getBoundingClientRect();
-    const feature=featureElement.getBoundingClientRect();
+    const feature=hero.querySelector(".hero-featured-project").getBoundingClientRect();
     if(!view.width||!view.height) return null;
     const sx=view.width/790, sy=view.height/720;
     const box=(left,top,right,bottom)=>({
@@ -790,92 +755,64 @@ main { overflow-x: clip; }
       if(parent.children[i]!==node) parent.insertBefore(node,parent.children[i]||null);
     });
   }
-  const positions=orbits.slice(), backOrder=[], frontOrder=[];
-  const focusedLink=()=>{
-    const active=document.activeElement;
-    return active&&svg.contains(active)&&active.matches('.constellation-link:focus-visible')?active:null;
-  };
-  function refreshLayout(){
-    if(layoutDirty){
-      labelArea=measureLabelArea();
-      layoutDirty=false;
-    }
-    return !!labelArea;
-  }
-  function render(active=hovered||focusedLink()) {
-    if(!refreshLayout()) return;
-    const changedRotation=ringsDirty;
+  function render() {
     if(ringsDirty) {
       orbits.forEach(arcs);
       ringsDirty=false;
     }
-    drawCenterGrid(changedRotation);
-    for(const o of orbits){
+    drawCenterGrid();
+    const positions=orbits.map(o=>{
       const p=rotatePoint(o.point(o.phase+o.direction*o.elapsed*tau/o.period));
-      o.x=cx+p[0];o.y=cy+p[1];o.z=p[2];
+      return {o,x:cx+p[0],y:cy+p[1],z:p[2]};
+    }).sort((a,b)=>a.z-b.z);
+    for(const {o,x,y} of positions) {
+      o.node.setAttribute('transform',`translate(${x.toFixed(3)} ${y.toFixed(3)})`);
+      o.label.setAttribute('x',x.toFixed(3));
+      o.label.setAttribute('y',(y-nodeRadius-7).toFixed(3));
     }
-    positions.sort((a,b)=>a.z-b.z||a.index-b.index);
-    backOrder.length=0;frontOrder.length=0;
-    for(const o of positions) {
-      const x=o.x.toFixed(3), y=o.y.toFixed(3);
-      if(x!==o.lastX||y!==o.lastY){
-        o.node.setAttribute('transform',`translate(${x} ${y})`);
-        if(x!==o.lastX) o.label.setAttribute('x',x);
-        if(y!==o.lastY) o.label.setAttribute('y',(o.y-nodeRadius-7).toFixed(3));
-        o.lastX=x;o.lastY=y;
-      }
-      (o.z<0?backOrder:frontOrder).push(o.node);
-    }
-    reorder(backNodes,backOrder);
-    reorder(frontNodes,frontOrder);
+    reorder(backNodes,positions.filter(p=>p.z<0).map(p=>p.o.node));
+    reorder(frontNodes,positions.filter(p=>p.z>=0).map(p=>p.o.node));
     // Labels always remain directly above their own sphere. Fade collisions
     // smoothly instead of relocating text or allowing overlaps to persist.
     const overlap=(a,b)=>a.l<b.r&&a.r>b.l&&a.t<b.b&&a.b>b.t;
     const obstacles=positions.map(p=>({l:p.x-nodeRadius-2,r:p.x+nodeRadius+2,t:p.y-nodeRadius-2,b:p.y+nodeRadius+2}));
     obstacles.push({l:cx-centerRadius-3,r:cx+centerRadius+3,t:cy-centerRadius-3,b:cy+centerRadius+3});
+    const active=hovered||svg.querySelector('.constellation-link:focus-visible');
     const order=[...positions].reverse();
-    if(active) order.sort((a,b)=>Number(b.node===active)-Number(a.node===active));
+    if(active) order.sort((a,b)=>Number(b.o.node===active)-Number(a.o.node===active));
+    if(!labelArea) labelArea=measureLabelArea();
     const accepted=[];
-    for(const o of order) {
-      const {x,y}=o;
+    for(const {o,x,y} of order) {
       const w=o.labelWidth/2+3, baseline=y-nodeRadius-7;
       const box={l:x-w,r:x+w,t:baseline-11,b:baseline+4};
       const limits=labelArea?.limits;
       const outside=limits&&(box.l<limits.l||box.r>limits.r||box.t<limits.t||box.b>limits.b);
       const blocked=outside||(labelArea&&(overlap(box,labelArea.copy)||overlap(box,labelArea.feature)))||
         obstacles.some(b=>overlap(box,b))||accepted.some(b=>overlap(box,b));
-      const isBlocked=!!blocked, isActive=o.node===active;
-      if(o.blocked!==isBlocked){
-        o.label.style.opacity=isBlocked?'0.35':'1';
-        o.blocked=isBlocked;
-      }
-      if(o.active!==isActive){
-        o.label.classList.toggle('is-active',isActive);
-        o.active=isActive;
-      }
+      o.label.style.opacity=blocked?'0.35':'1';
+      o.label.classList.toggle('is-active',o.node===active);
       if(!blocked) accepted.push(box);
     }
   }
   function tick(now) {
     frame=0;
-    if(!visible||document.hidden||!refreshLayout()) {previous=null;return;}
-    const active=hovered||focusedLink();
+    if(!visible||document.hidden||!svg.getClientRects().length) {previous=null;return;}
     if(previous!==null&&!reduced.matches) {
       const dt=Math.min((now-previous)/1000,.1);
       elapsed+=dt;
       // Keep the system moving; only pause the orbit being hovered or keyboard-focused.
       // Dragging rotates the whole constellation while all orbits keep advancing.
-      const paused=drag?.moved?null:active;
+      const paused=drag?.moved?null:(hovered||svg.querySelector('.constellation-link:focus-visible'));
       for(const o of orbits) if(o.node!==paused) o.elapsed+=dt;
     }
     previous=now;
-    render(active);
+    render();
     if(!reduced.matches) frame=requestAnimationFrame(tick);
   }
   function requestRender() {
-    if(!frame&&visible&&!document.hidden) frame=requestAnimationFrame(tick);
+    if(!frame&&visible&&!document.hidden&&svg.getClientRects().length) frame=requestAnimationFrame(tick);
   }
-  function reset() {rotation=[1,0,0,0];updateMatrix();ringsDirty=true;requestRender();}
+  function reset() {rotation=[1,0,0,0];ringsDirty=true;requestRender();}
   svg.classList.add('is-3d');
   svg.setAttribute('tabindex','0');
   svg.setAttribute('aria-label','Project and research constellation. Drag or use arrow keys to rotate; Home or double-click empty space resets the view. Tab to visit links.');
@@ -935,13 +872,10 @@ main { overflow-x: clip; }
   });
   document.addEventListener('visibilitychange',()=>{previous=null;requestRender();});
   reduced.addEventListener('change',()=>{previous=null;requestRender();});
-  const layoutChanged=()=>{layoutDirty=true;requestRender();};
+  const layoutChanged=()=>{labelArea=null;requestRender();};
   window.addEventListener('resize',layoutChanged);
   if(document.fonts) document.fonts.ready.then(layoutChanged,layoutChanged);
-  if(window.ResizeObserver){
-    const layoutObserver=new ResizeObserver(layoutChanged);
-    for(const element of [hero,svg,copy,featureElement]) layoutObserver.observe(element);
-  }
+  if(window.ResizeObserver) new ResizeObserver(layoutChanged).observe(svg.closest('.home-hero-intro'));
   if(window.IntersectionObserver) new IntersectionObserver(([entry])=>{
     visible=entry.isIntersecting;previous=null;requestRender();
   }).observe(svg);
