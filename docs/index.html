@@ -183,6 +183,14 @@ main { overflow-x: clip; }
 </style>
   <link rel="stylesheet" href="portfolio-assistant.css?v=2026-12-09">
   <script src="portfolio-assistant.js?v=2026-12-09" defer></script>
+<style>
+.hero-little-rocket { display:none; }
+@media (min-width:1100px) {
+  .hero-little-rocket { display:block; position:absolute; left:29%; bottom:12%; opacity:.48; pointer-events:none; z-index:2; animation:little-rocket-bob 5s ease-in-out infinite; }
+}
+@keyframes little-rocket-bob { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-7px); } }
+@media (prefers-reduced-motion:reduce) { .hero-little-rocket { animation:none; } }
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -891,6 +899,15 @@ main { overflow-x: clip; }
             </div>
           </div>
       </section>
+      <div aria-hidden="true" class="hero-little-rocket">
+        <svg viewBox="0 0 48 64" width="40" height="54" focusable="false">
+          <g transform="rotate(24 24 32)" fill="none" stroke="#947563" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M24 5 Q11 17 17 39 H31 Q37 17 24 5Z M16 27 L9 43 L18 39 M32 27 L39 43 L30 39 M19 39 L19 44 H29 V39"/>
+            <circle cx="24" cy="23" r="4"/>
+            <path d="M21 48 L24 57 L27 48 M24 47 V51"/>
+          </g>
+        </svg>
+      </div>
       <div class="hero-space-swimmer" aria-hidden="true" style="position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:10">
         <svg class="hero-astronaut" viewBox="0 0 48 48" width="42" height="42" focusable="false" style="position:absolute;left:0;top:0;visibility:hidden;opacity:.48;will-change:transform">
           <g fill="none" stroke="#947563" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
