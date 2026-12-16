@@ -128,6 +128,40 @@ main { overflow-x: clip; }
   .selected-work-heading .selected-work-stars { grid-row:3; }
 }
 </style>
+<style>
+/* Let the copy hug the empty space around the constellation, without clipping text. */
+.hero-featured-title { display:flex; align-items:center; gap:14px; margin: 4px 0 16px; }
+.hero-featured-title #featured-heading { margin:0; }
+.hero-atlas-preview {
+  display:block;
+  width:clamp(100px,10vw,164px);
+  height:auto;
+  border:1px solid var(--line);
+  border-radius:4px;
+  box-shadow:0 3px 12px #60453615;
+}
+@media (min-width:1100px) {
+  .home-hero-intro .hero-featured-project { text-align:right; padding-left:0; }
+  .hero-featured-title, .hero-featured-project .project-links { justify-content:flex-end; }
+  .hero-intro-flow, .hero-featured-flow { display:flow-root; }
+  .hero-intro-flow::before, .hero-featured-flow::before {
+    content:"";
+    display:block;
+    width:clamp(24px,calc(8vw - 64px),62px);
+    pointer-events:none;
+  }
+  .hero-intro-flow::before {
+    float:right;
+    height:clamp(185px,calc(390px - 11vw),275px);
+    shape-outside:ellipse(100% 50% at 100% 50%);
+  }
+  .hero-featured-flow::before {
+    float:left;
+    height:clamp(220px,calc(420px - 10vw),300px);
+    shape-outside:ellipse(100% 50% at 0% 50%);
+  }
+}
+</style>
   <link rel="stylesheet" href="portfolio-assistant.css?v=2026-12-09">
   <script src="portfolio-assistant.js?v=2026-12-09" defer></script>
 </head>
@@ -393,8 +427,10 @@ main { overflow-x: clip; }
       <div class="hero-intro-copy">
         <p class="eyebrow">Software · applied AI · infrastructure</p>
         <h1 id="intro-heading">Fangze Wang</h1>
+        <div class="hero-intro-flow">
         <p class="hero-subtitle">Building practical software and intelligent systems.</p>
         <p class="lead">I explore how AI, web applications, and infrastructure can work together to solve real-world problems. My projects focus on useful applications, automation, and reliable systems as I pursue a career in applied AI and software engineering.</p>
+        </div>
         <div class="hero-actions">
           <a class="text-link profile-link" href="https://github.com/FangzeW1" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
           <a class="text-link profile-link" href="https://www.linkedin.com/in/fangze-wang-6306033b9/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
@@ -793,11 +829,16 @@ main { overflow-x: clip; }
       </div>
       <section class="hero-featured-project" id="featured-project" aria-labelledby="featured-heading">
         <p class="eyebrow"><span aria-hidden="true" style="color:#a67d3d">✦</span> Featured project</p>
-        <h2 id="featured-heading">ATLAS</h2>
+        <div class="hero-featured-title">
+          <h2 id="featured-heading">ATLAS</h2>
+          <img class="hero-atlas-preview" src="images/atlas-homepage-preview.jpg" alt="ATLAS homepage showing opportunity filters, job listings, and career profile" width="650" height="371">
+        </div>
         <div class="hero-featured-copy project-copy">
+          <div class="hero-featured-flow">
             <p class="lead">Discover and filter job opportunities from selected employers’ job boards.</p>
             <p>Review evidence from independent checks of application pages. Optional AI analysis uses the job posting and the career profile you submit to explore how a role fits your goals.</p>
             <p>Confirm that the role is still open and that you meet its requirements with the employer.</p>
+          </div>
             <p class="project-meta">Lever · Groq · Better Auth · SQLite</p>
             <div class="project-links">
               <a class="button-link project-try" href="https://atlas.fwang-is373.lol/">Try it!</a>
