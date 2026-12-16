@@ -313,12 +313,20 @@ main { overflow-x: clip; }
         </div>
       </div>
       <div class="home-hero-visual">
-        <svg class="portfolio-constellation" role="img" aria-label="Constellation of technical interests" width="790" height="720" xmlns="http://www.w3.org/2000/svg" viewBox="-155 -140 790 720">
+        <svg class="portfolio-constellation" role="group" aria-label="Project and research constellation" width="790" height="720" xmlns="http://www.w3.org/2000/svg" viewBox="-155 -140 790 720">
 <style>
 .portfolio-constellation.is-3d { cursor:grab; touch-action:none; user-select:none; overflow:visible; }
 .portfolio-constellation.is-3d.is-dragging { cursor:grabbing; }
 .portfolio-constellation.is-3d:focus { outline:none; }
 .portfolio-constellation.is-3d:focus-visible { outline:2px solid #A05236; outline-offset:4px; border-radius:8px; }
+.portfolio-constellation .constellation-link { cursor:pointer; }
+.portfolio-constellation .constellation-link:focus-visible { outline:none; }
+.portfolio-constellation .constellation-link:hover > circle,
+.portfolio-constellation .constellation-link:focus-visible > circle { stroke-width:2; }
+.portfolio-constellation.is-dragging .constellation-link { cursor:grabbing; }
+.portfolio-constellation .constellation-labels text { transition:opacity .24s ease-in-out; }
+.portfolio-constellation .constellation-labels text.is-active { font-weight:bold; }
+@media (prefers-reduced-motion:reduce) { .portfolio-constellation .constellation-labels text { transition:none; } }
 .portfolio-constellation .dot { animation: constellation-twinkle 5s ease-in-out infinite alternate; }
 @keyframes constellation-twinkle { from { opacity:.12; } to { opacity:.85; } }
 @media (prefers-reduced-motion:reduce) { .portfolio-constellation .dot { animation:none; } }
@@ -371,37 +379,36 @@ main { overflow-x: clip; }
 </g>
 <g class="constellation-back-rings" fill="none" stroke="#B5A18D" stroke-width=".75" opacity=".65"></g>
 <g class="constellation-back-nodes"></g>
-<g class="constellation-center">
+<a class="constellation-center constellation-link" href="projects.html" aria-label="All projects">
 <circle cx="240" cy="220" r="35" fill="url(#constellation-ivory)" stroke="#A05236"/>
-<g class="constellation-center-grid" transform="translate(240 220)" aria-hidden="true"></g>
-<text x="240" y="227" text-anchor="middle" font-family="Georgia, serif" font-size="23" fill="#594336" paint-order="stroke" stroke="#E9DCCB" stroke-width="3" stroke-linejoin="round">FW</text>
-</g>
+<text x="240" y="225" text-anchor="middle" font-family="Georgia, serif" font-size="15" fill="#594336" pointer-events="none">Projects</text>
+</a>
 <g class="constellation-front-rings" fill="none" stroke="#B5A18D" stroke-width=".75" opacity=".65"></g>
 <g class="constellation-front-nodes">
-<g class="constellation-node" transform="translate(284.16 121.441)" data-radius="108" data-period="80" data-direction="1" data-inclination="8" data-x="284.16" data-y="121.441">
-  <circle r="10" fill="url(#constellation-orange)" stroke="#C66D35" stroke-width=".8"/>
-  <text y="-17" font-size="9.45" font-family="monospace" fill="#705747" text-anchor="middle" paint-order="stroke" stroke="#F5EFE5" stroke-width="3" stroke-linejoin="round">WEB DEVELOPMENT</text>
-</g>
-<g class="constellation-node" transform="translate(275.293 80.392)" data-radius="144" data-period="115" data-direction="-1" data-inclination="-11" data-x="275.293" data-y="80.392">
-  <circle r="10" fill="url(#constellation-gold)" stroke="#A77D28" stroke-width=".8"/>
-  <text y="-17" font-size="9.45" font-family="monospace" fill="#705747" text-anchor="middle" paint-order="stroke" stroke="#F5EFE5" stroke-width="3" stroke-linejoin="round">AI APPLICATIONS</text>
-</g>
-<g class="constellation-node" transform="translate(496.52 285.848)" data-radius="380" data-period="155" data-direction="1" data-inclination="0" data-x="496.52" data-y="285.848" data-ellipse="true">
-  <circle r="10" fill="url(#constellation-brown)" stroke="#805039" stroke-width=".8"/>
-  <text y="-17" font-size="9.45" font-family="monospace" fill="#705747" text-anchor="middle" paint-order="stroke" stroke="#F5EFE5" stroke-width="3" stroke-linejoin="round">RETRIEVAL SYSTEMS</text>
-</g>
-<g class="constellation-node" transform="translate(389.697 64.286)" data-radius="216" data-period="210" data-direction="1" data-inclination="13" data-x="389.697" data-y="64.286">
-  <circle r="10" fill="url(#constellation-orange)" stroke="#C66D35" stroke-width=".8"/>
-  <text y="-17" font-size="9.45" font-family="monospace" fill="#705747" text-anchor="middle" paint-order="stroke" stroke="#F5EFE5" stroke-width="3" stroke-linejoin="round">INFRASTRUCTURE</text>
-</g>
-<g class="constellation-node" transform="translate(104.866 7.296)" data-radius="252" data-period="280" data-direction="-1" data-inclination="-9" data-x="104.866" data-y="7.296">
-  <circle r="10" fill="url(#constellation-brown)" stroke="#805039" stroke-width=".8"/>
-  <text y="-17" font-size="9.45" font-family="monospace" fill="#705747" text-anchor="middle" paint-order="stroke" stroke="#F5EFE5" stroke-width="3" stroke-linejoin="round">CAREER EXPLORATION</text>
-</g>
-<g class="constellation-node" transform="translate(179.443 501.562)" data-radius="288" data-period="360" data-direction="1" data-inclination="7" data-x="179.443" data-y="501.562">
-  <circle r="10" fill="url(#constellation-gold)" stroke="#A77D28" stroke-width=".8"/>
-  <text y="-17" font-size="9.45" font-family="monospace" fill="#705747" text-anchor="middle" paint-order="stroke" stroke="#F5EFE5" stroke-width="3" stroke-linejoin="round">TESTING &amp; RELIABILITY</text>
-</g>
+<a class="constellation-node constellation-link" transform="translate(284.16 121.441)" data-radius="108" data-period="80" data-direction="1" data-inclination="8" data-x="284.16" data-y="121.441" href="atlas-case-study.html" aria-label="ATLAS case study">
+<circle r="10" fill="url(#constellation-orange)" stroke="#C66D35" stroke-width=".8"/>
+  <text y="-17" font-size="9.45" font-family="monospace" fill="#705747" text-anchor="middle" paint-order="stroke" stroke="#F5EFE5" stroke-width="3" stroke-linejoin="round">ATLAS</text>
+</a>
+<a class="constellation-node constellation-link" transform="translate(275.293 80.392)" data-radius="144" data-period="115" data-direction="-1" data-inclination="-11" data-x="275.293" data-y="80.392" href="rag-case-study.html" aria-label="RAG Chatbot case study">
+<circle r="10" fill="url(#constellation-gold)" stroke="#A77D28" stroke-width=".8"/>
+  <text y="-17" font-size="9.45" font-family="monospace" fill="#705747" text-anchor="middle" paint-order="stroke" stroke="#F5EFE5" stroke-width="3" stroke-linejoin="round">RAG CHATBOT</text>
+</a>
+<a class="constellation-node constellation-link" transform="translate(496.52 285.848)" data-radius="380" data-period="155" data-direction="1" data-inclination="0" data-x="496.52" data-y="285.848" data-ellipse="true" href="research.html#ai-retrieval-heading" aria-label="Applied AI and information retrieval research">
+<circle r="10" fill="url(#constellation-brown)" stroke="#805039" stroke-width=".8"/>
+  <text y="-17" font-size="9.45" font-family="monospace" fill="#705747" text-anchor="middle" paint-order="stroke" stroke="#F5EFE5" stroke-width="3" stroke-linejoin="round">APPLIED AI</text>
+</a>
+<a class="constellation-node constellation-link" transform="translate(389.697 64.286)" data-radius="216" data-period="210" data-direction="1" data-inclination="13" data-x="389.697" data-y="64.286" href="bench-bolt.html" aria-label="Bench &amp; Bolt case study">
+<circle r="10" fill="url(#constellation-orange)" stroke="#C66D35" stroke-width=".8"/>
+  <text y="-17" font-size="9.45" font-family="monospace" fill="#705747" text-anchor="middle" paint-order="stroke" stroke="#F5EFE5" stroke-width="3" stroke-linejoin="round">BENCH &amp; BOLT</text>
+</a>
+<a class="constellation-node constellation-link" transform="translate(104.866 7.296)" data-radius="252" data-period="280" data-direction="-1" data-inclination="-9" data-x="104.866" data-y="7.296" href="career-pathway-case-study.html" aria-label="Career Pathway Explorer case study">
+<circle r="10" fill="url(#constellation-brown)" stroke="#805039" stroke-width=".8"/>
+  <text y="-17" font-size="9.45" font-family="monospace" fill="#705747" text-anchor="middle" paint-order="stroke" stroke="#F5EFE5" stroke-width="3" stroke-linejoin="round">CAREER PATHWAYS</text>
+</a>
+<a class="constellation-node constellation-link" transform="translate(179.443 501.562)" data-radius="288" data-period="360" data-direction="1" data-inclination="7" data-x="179.443" data-y="501.562" href="research.html#application-engineering-heading" aria-label="Application engineering research">
+<circle r="10" fill="url(#constellation-gold)" stroke="#A77D28" stroke-width=".8"/>
+  <text y="-17" font-size="9.45" font-family="monospace" fill="#705747" text-anchor="middle" paint-order="stroke" stroke="#F5EFE5" stroke-width="3" stroke-linejoin="round">ENGINEERING</text>
+</a>
 </g>
 <g class="constellation-labels" pointer-events="none"></g>
 </svg>
@@ -428,6 +435,7 @@ main { overflow-x: clip; }
   const nodeRadius = 10, centerRadius = 35;
   let rotation = [1, 0, 0, 0]; // Unit quaternion, w/x/y/z.
   let elapsed = 0, previous = null, frame = 0, visible = true, drag = null;
+  let hovered = null, suppressClick = false;
   const multiply = ([w,x,y,z], [a,b,c,d]) => [
     w*a-x*b-y*c-z*d, w*b+x*a+y*d-z*c,
     w*c-x*d+y*a+z*b, w*d+x*c-y*b+z*a
@@ -450,62 +458,6 @@ main { overflow-x: clip; }
     parent.append(path);
     return path;
   }
-  // A globe's grid is sampled from real spherical coordinates, not rotated flat.
-  // Draw only the visible hemisphere; markings roll naturally over the limb.
-  const globeCurves = [];
-  const samples = fn => Array.from({length:49},(_,j)=>fn(j*tau/48));
-  for (let i=0;i<4;i++) {
-    const lon=i*Math.PI/4;
-    globeCurves.push(samples(t=>[Math.sin(t)*Math.cos(lon),Math.cos(t),Math.sin(t)*Math.sin(lon)]));
-  }
-  for (const lat of [-Math.PI/6,0,Math.PI/6]) {
-    globeCurves.push(samples(t=>[Math.cos(lat)*Math.cos(t),Math.sin(lat),Math.cos(lat)*Math.sin(t)]));
-  }
-  function makeGlobe(parent,radius,index,central=false) {
-    const grid=document.createElementNS(ns,'path');
-    grid.setAttribute('fill','none');
-    grid.setAttribute('stroke',central?'#8F674B':'#F5E5CE');
-    grid.setAttribute('stroke-width',central?'.65':'.64');
-    grid.setAttribute('opacity',central?'.52':'.72');
-    grid.setAttribute('stroke-linecap','round');
-    grid.setAttribute('pointer-events','none');
-    parent.append(grid);
-    return {grid,radius,phase:index*.71,period:central?26:12+index*2, tilt:(central?17:16+index*7)*rad};
-  }
-  function drawGlobe(globe) {
-    const angle=globe.phase+elapsed*tau/globe.period;
-    const c=Math.cos(angle),s=Math.sin(angle),ct=Math.cos(globe.tilt),st=Math.sin(globe.tilt);
-    const project=([x,y,z])=>{
-      const a=c*x+s*z,b=y,d=-s*x+c*z;
-      return rotatePoint([ct*a-st*b,st*a+ct*b,d]);
-    };
-    const xy=p=>(p[0]*globe.radius).toFixed(2)+' '+(p[1]*globe.radius).toFixed(2);
-    let path='';
-    for(const curve of globeCurves) {
-      let a=project(curve[0]);
-      let pen=false;
-      for(let j=1;j<curve.length;j++) {
-        const b=project(curve[j]);
-        if(a[2]>=0||b[2]>=0) {
-          let p=a,q=b;
-          if((a[2]>=0)!==(b[2]>=0)) {
-            const t=a[2]/(a[2]-b[2]);
-            let x=a[0]+(b[0]-a[0])*t,y=a[1]+(b[1]-a[1])*t;
-            const norm=Math.hypot(x,y);
-            if(norm) {x/=norm;y/=norm;}
-            const limb=[x,y,0];
-            if(a[2]<0) p=limb; else q=limb;
-          }
-          if(!pen) path+='M'+xy(p);
-          path+='L'+xy(q);
-          pen=b[2]>=0;
-        } else pen=false;
-        a=b;
-      }
-    }
-    globe.grid.setAttribute('d',path);
-  }
-  const centerGlobe=makeGlobe(svg.querySelector('.constellation-center-grid'),centerRadius,0,true);
   const orbits = [...svg.querySelectorAll('.constellation-node')].map((node,i) => {
     const d = node.dataset, radius = +d.radius;
     const x = +d.x-cx, y = +d.y-cy;
@@ -526,8 +478,7 @@ main { overflow-x: clip; }
     const label=node.querySelector('text');
     const labelWidth=Math.max(label.getComputedTextLength(),label.textContent.length*5.7);
     labelLayer.append(label);
-    const globe=makeGlobe(node,nodeRadius,i+1);
-    return {node,label,globe,slot:0,period:+d.period,direction:+d.direction,phase,point,
+    return {node,label,period:+d.period,direction:+d.direction,phase,point,
       samples:Array.from({length:121},(_,j)=>point(j*tau/120)),
       back:pathFor(backRings,[1,3,5].includes(i)),front:pathFor(frontRings,[1,3,5].includes(i)),
       labelWidth};
@@ -557,6 +508,12 @@ main { overflow-x: clip; }
     orbit.front.setAttribute('d',near);
   }
   let ringsDirty=true;
+  function reorder(parent, nodes) {
+    // Avoid detach/reattach on every frame, which can interrupt hover and focus.
+    nodes.forEach((node,i)=>{
+      if(parent.children[i]!==node) parent.insertBefore(node,parent.children[i]||null);
+    });
+  }
   function render() {
     if(ringsDirty) {
       orbits.forEach(arcs);
@@ -566,53 +523,36 @@ main { overflow-x: clip; }
       const p=rotatePoint(o.point(o.phase+o.direction*elapsed*tau/o.period));
       return {o,x:cx+p[0],y:cy+p[1],z:p[2]};
     }).sort((a,b)=>a.z-b.z);
-    drawGlobe(centerGlobe);
-    for(const {o,x,y,z} of positions) {
+    for(const {o,x,y} of positions) {
       o.node.setAttribute('transform',`translate(${x.toFixed(3)} ${y.toFixed(3)})`);
-      (z<0?backNodes:frontNodes).append(o.node);
-      drawGlobe(o.globe);
+      o.label.setAttribute('x',x.toFixed(3));
+      o.label.setAttribute('y',(y-nodeRadius-7).toFixed(3));
     }
-    // Position labels in screen space, testing all sphere and label bounds.
-    // Keep a chosen slot while it remains clear to prevent flicker during motion.
+    reorder(backNodes,positions.filter(p=>p.z<0).map(p=>p.o.node));
+    reorder(frontNodes,positions.filter(p=>p.z>=0).map(p=>p.o.node));
+    // Labels always remain directly above their own sphere. Fade collisions
+    // smoothly instead of relocating text or allowing overlaps to persist.
     const overlap=(a,b)=>a.l<b.r&&a.r>b.l&&a.t<b.b&&a.b>b.t;
     const obstacles=positions.map(p=>({l:p.x-nodeRadius-2,r:p.x+nodeRadius+2,t:p.y-nodeRadius-2,b:p.y+nodeRadius+2}));
     obstacles.push({l:cx-centerRadius-3,r:cx+centerRadius+3,t:cy-centerRadius-3,b:cy+centerRadius+3});
+    const active=hovered||svg.querySelector('.constellation-link:focus-visible');
+    const order=[...positions].reverse();
+    if(active) order.sort((a,b)=>Number(b.o.node===active)-Number(a.o.node===active));
     const accepted=[];
-    for(let i=positions.length-1;i>=0;i--) {
-      const {o,x,y}=positions[i], w=o.labelWidth/2+2;
-      const gap=nodeRadius+7, side=nodeRadius+6+w;
-      const candidates=[
-        [x,y-gap], [x,y+gap+9],
-        [x+side,y+3], [x-side,y+3],
-        [x+side,y-gap], [x-side,y-gap],
-        [x+side,y+gap+9], [x-side,y+gap+9],
-        [x,y-gap-17], [x,y+gap+26],
-        [x+side+18,y+3], [x-side-18,y+3]
-      ];
-      const order=[o.slot,...candidates.map((_,j)=>j).filter(j=>j!==o.slot)];
-      let placed=false;
-      for(const j of order) {
-        let [lx,ly]=candidates[j];
-        lx=Math.max(-155+w,Math.min(635-w,lx));
-        const box={l:lx-w,r:lx+w,t:ly-11,b:ly+4};
-        if(box.t< -140||box.b>580||obstacles.some(b=>overlap(box,b))||accepted.some(b=>overlap(box,b))) continue;
-        o.label.setAttribute('x',lx.toFixed(2));
-        o.label.setAttribute('y',ly.toFixed(2));
-        o.label.style.visibility='visible';
-        o.slot=j;
-        accepted.push(box);
-        placed=true;
-        break;
-      }
-      // Extreme edge-on views can occlude several nodes. Hide a label only
-      // when no nearby collision-free position is available.
-      if(!placed) o.label.style.visibility='hidden';
+    for(const {o,x,y} of order) {
+      const w=o.labelWidth/2+3, baseline=y-nodeRadius-7;
+      const box={l:x-w,r:x+w,t:baseline-11,b:baseline+4};
+      const blocked=box.l< -155||box.r>635||box.t< -140||box.b>580||
+        obstacles.some(b=>overlap(box,b))||accepted.some(b=>overlap(box,b));
+      o.label.style.opacity=blocked?'0':'1';
+      o.label.classList.toggle('is-active',o.node===active);
+      if(!blocked) accepted.push(box);
     }
   }
   function tick(now) {
     frame=0;
     if(!visible||document.hidden||!svg.getClientRects().length) {previous=null;return;}
-    if(previous!==null&&!reduced.matches) elapsed+=Math.min((now-previous)/1000,.1);
+    if(previous!==null&&!reduced.matches&&!hovered&&!drag&&!svg.querySelector('.constellation-link:focus-visible')) elapsed+=Math.min((now-previous)/1000,.1);
     previous=now;
     render();
     if(!reduced.matches) frame=requestAnimationFrame(tick);
@@ -623,27 +563,57 @@ main { overflow-x: clip; }
   function reset() {rotation=[1,0,0,0];ringsDirty=true;requestRender();}
   svg.classList.add('is-3d');
   svg.setAttribute('tabindex','0');
-  svg.setAttribute('aria-label','3D constellation of technical interests. Drag or use arrow keys to rotate; Home or double-click resets the view.');
+  svg.setAttribute('aria-label','Project and research constellation. Drag or use arrow keys to rotate; Home or double-click empty space resets the view. Tab to visit links.');
   svg.querySelector('.constellation-static-rings').setAttribute('display','none');
+  const linkAt=target=>target instanceof Element?target.closest('.constellation-link'):null;
+  svg.addEventListener('pointerover',e=>{
+    if(drag||e.pointerType==='touch') return;
+    hovered=linkAt(e.target);
+    requestRender();
+  });
+  svg.addEventListener('pointerout',e=>{
+    if(drag||e.pointerType==='touch') return;
+    hovered=svg.contains(e.relatedTarget)?linkAt(e.relatedTarget):null;
+    requestRender();
+  });
+  svg.addEventListener('focusin',requestRender);
+  svg.addEventListener('focusout',requestRender);
+  svg.addEventListener('dragstart',e=>e.preventDefault());
   svg.addEventListener('pointerdown',e=>{
     if(!e.isPrimary||e.button!==0) return;
-    e.preventDefault(); // Pointer dragging should not trigger a keyboard focus ring.
-    drag={id:e.pointerId,x:e.clientX,y:e.clientY};
-    svg.setPointerCapture(e.pointerId);
-    svg.classList.add('is-dragging');
+    // Leave genuine link clicks to the browser; capture only after a drag.
+    if(!linkAt(e.target)) e.preventDefault();
+    suppressClick=false;
+    drag={id:e.pointerId,x:e.clientX,y:e.clientY,startX:e.clientX,startY:e.clientY,moved:false};
   });
-  svg.addEventListener('pointermove',e=>{
+  window.addEventListener('pointermove',e=>{
     if(!drag||drag.id!==e.pointerId) return;
+    if(!drag.moved) {
+      if(Math.hypot(e.clientX-drag.startX,e.clientY-drag.startY)<5) return;
+      drag.moved=true;
+      hovered=null;
+      svg.setPointerCapture(e.pointerId);
+      svg.classList.add('is-dragging');
+    }
     turn(e.clientX-drag.x,e.clientY-drag.y);
     drag.x=e.clientX;drag.y=e.clientY;ringsDirty=true;requestRender();
   });
   function endDrag(e) {
     if(!drag||drag.id!==e.pointerId) return;
+    suppressClick=drag.moved;
     drag=null;svg.classList.remove('is-dragging');
+    const hit=document.elementFromPoint(e.clientX,e.clientY);
+    hovered=e.pointerType==='touch'||!svg.contains(hit)?null:linkAt(hit);
+    requestRender();
   }
-  ['pointerup','pointercancel','lostpointercapture'].forEach(name=>svg.addEventListener(name,endDrag));
-  svg.addEventListener('dblclick',reset);
+  ['pointerup','pointercancel'].forEach(name=>window.addEventListener(name,endDrag));
+  svg.addEventListener('lostpointercapture',endDrag);
+  svg.addEventListener('click',e=>{
+    if(suppressClick&&e.detail!==0) {e.preventDefault();e.stopPropagation();suppressClick=false;}
+  },true);
+  svg.addEventListener('dblclick',e=>{if(!linkAt(e.target)) reset();});
   svg.addEventListener('keydown',e=>{
+    if(e.target!==svg) return;
     const arrows={ArrowLeft:[-22,0],ArrowRight:[22,0],ArrowUp:[0,-22],ArrowDown:[0,22]};
     if(e.key==='Home') {e.preventDefault();reset();}
     else if(arrows[e.key]) {e.preventDefault();turn(...arrows[e.key]);ringsDirty=true;requestRender();}
