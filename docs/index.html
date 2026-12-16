@@ -144,7 +144,7 @@ main { overflow-x: clip; }
   .home-hero-intro .hero-featured-project { text-align:right; padding-left:0; }
   .hero-featured-title, .hero-featured-project .project-links { justify-content:flex-end; }
   .hero-intro-flow, .hero-featured-flow { display:flow-root; }
-  .hero-intro-flow::before, .hero-featured-flow::before {
+  .hero-intro-flow::before {
     content:"";
     display:block;
     width:clamp(24px,calc(8vw - 64px),62px);
@@ -155,11 +155,14 @@ main { overflow-x: clip; }
     height:clamp(185px,calc(390px - 11vw),275px);
     shape-outside:ellipse(100% 50% at 100% 50%);
   }
-  .hero-featured-flow::before {
-    float:left;
-    height:clamp(220px,calc(420px - 10vw),300px);
-    shape-outside:ellipse(100% 50% at 0% 50%);
+  /* Balance whole paragraphs instead of crowding individual lines against a float. */
+  .hero-featured-flow > p {
+    margin-left:auto;
+    text-wrap:balance;
   }
+  .hero-featured-flow > p:nth-child(2) { max-width:92%; }
+  .hero-featured-flow > p:last-child { max-width:100%; }
+  .hero-featured-flow > p:last-child { margin-bottom:6px; }
 }
 </style>
   <link rel="stylesheet" href="portfolio-assistant.css?v=2026-12-09">
@@ -830,8 +833,8 @@ main { overflow-x: clip; }
       <section class="hero-featured-project" id="featured-project" aria-labelledby="featured-heading">
         <p class="eyebrow"><span aria-hidden="true" style="color:#a67d3d">✦</span> Featured project</p>
         <div class="hero-featured-title">
-          <h2 id="featured-heading">ATLAS</h2>
           <img class="hero-atlas-preview" src="images/atlas-homepage-preview.jpg" alt="ATLAS homepage showing opportunity filters, job listings, and career profile" width="650" height="371">
+          <h2 id="featured-heading">ATLAS</h2>
         </div>
         <div class="hero-featured-copy project-copy">
           <div class="hero-featured-flow">
