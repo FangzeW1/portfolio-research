@@ -11,6 +11,17 @@
   .hero-actions .profile-link:hover { background:#334155; color:#fff; }
   .hero-actions .profile-link:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
 .home-hero-visual .portfolio-constellation { max-width: 700px; transform: scale(1.05); transform-origin: center; }
+.home-hero-intro .hero-name-row { display:flex; align-items:center; gap:clamp(8px,1.1vw,20px); margin:4px 0 12px; }
+.home-hero-intro .hero-name-row #intro-heading { font-size:clamp(2.65rem,5.2vw,5.15rem); margin:0; min-width:0; }
+.home-hero-intro .hero-mascot { display:block; flex:0 0 auto; width:clamp(70px,7vw,120px); height:auto; aspect-ratio:1; object-fit:contain; }
+@media (max-width:900px) {
+  .home-hero-intro .hero-name-row #intro-heading { font-size:clamp(2.3rem,6.8vw,4.5rem); }
+  .home-hero-intro .hero-mascot { width:clamp(60px,10vw,100px); }
+}
+@media (max-width:600px) {
+  .home-hero-intro .hero-name-row #intro-heading { font-size:clamp(1.9rem,7.8vw,3.3rem); }
+  .home-hero-intro .hero-mascot { width:clamp(50px,14vw,82px); }
+}
 @media (min-width: 901px) {
   .home-hero.home-hero-intro { min-height: calc(100svh - var(--intro-header-height, 76px)); box-sizing: border-box; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 3vw, 48px); }
   .home-hero-intro .home-hero-visual { width: 100%; }
@@ -127,127 +138,114 @@ main { overflow-x: clip; }
 <svg class="hero-sky-pattern" style="left:65%;top:90%;width:96px;transform:translateX(-50%) rotate(8deg)" viewBox="0 0 100 55" aria-hidden="true" focusable="false"><polyline points="8,40 22,23 42,12 65,16 85,35 94,46" fill="none" stroke="#947563" stroke-opacity="0.26" stroke-width=".8"/><circle cx="8" cy="40" r="2" fill="#805039" fill-opacity="0.3"/><circle cx="22" cy="23" r="1.4" fill="#805039" fill-opacity="0.3"/><circle cx="42" cy="12" r="1.4" fill="#805039" fill-opacity="0.3"/><circle cx="65" cy="16" r="2" fill="#805039" fill-opacity="0.3"/><circle cx="85" cy="35" r="1.4" fill="#805039" fill-opacity="0.3"/><circle cx="94" cy="46" r="1.4" fill="#805039" fill-opacity="0.3"/></svg>
 <svg class="hero-sky-pattern" style="left:82%;top:94%;width:63px;transform:translateX(-50%) rotate(-19deg)" viewBox="0 0 100 55" aria-hidden="true" focusable="false"><polyline points="12,8 30,18 48,28 66,38 85,48" fill="none" stroke="#947563" stroke-opacity="0.26" stroke-width=".8"/><circle cx="12" cy="8" r="2" fill="#805039" fill-opacity="0.3"/><circle cx="30" cy="18" r="1.4" fill="#805039" fill-opacity="0.3"/><circle cx="48" cy="28" r="1.4" fill="#805039" fill-opacity="0.3"/><circle cx="66" cy="38" r="2" fill="#805039" fill-opacity="0.3"/><circle cx="85" cy="48" r="1.4" fill="#805039" fill-opacity="0.3"/></svg>
 <svg class="hero-sky-pattern" style="left:99%;top:89%;width:92px;transform:translateX(-50%) rotate(4deg)" viewBox="0 0 100 55" aria-hidden="true" focusable="false"><polyline points="15,8 40,10 65,8 40,10 40,42" fill="none" stroke="#947563" stroke-opacity="0.17" stroke-width=".8"/><circle cx="15" cy="8" r="2" fill="#805039" fill-opacity="0.2"/><circle cx="40" cy="10" r="1.4" fill="#805039" fill-opacity="0.2"/><circle cx="65" cy="8" r="1.4" fill="#805039" fill-opacity="0.2"/><circle cx="40" cy="42" r="2" fill="#805039" fill-opacity="0.2"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:56.32%;top:3.77%;width:2.04px;animation-delay:-1.35s;animation-duration:6.76s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:76.85%;top:51.75%;width:3.10px;animation-delay:-5.51s;animation-duration:8.60s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:69.00%;top:4.19%;width:3.09px;animation-delay:-1.46s;animation-duration:4.74s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:58.80%;top:89.05%;width:3.67px;animation-delay:-3.34s;animation-duration:5.76s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:104.78%;top:32.02%;width:3.34px;animation-delay:-2.69s;animation-duration:7.74s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:29.23%;top:81.58%;width:3.36px;animation-delay:-6.18s;animation-duration:7.99s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:53.26%;top:82.92%;width:2.28px;animation-delay:-0.35s;animation-duration:6.14s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:103.64%;top:42.95%;width:3.00px;animation-delay:-2.37s;animation-duration:5.48s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:84.93%;top:15.35%;width:3.39px;animation-delay:-3.43s;animation-duration:7.61s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:42.02%;top:22.59%;width:3.59px;animation-delay:-5.89s;animation-duration:5.43s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:62.56%;top:64.98%;width:2.93px;animation-delay:-4.15s;animation-duration:5.29s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:38.45%;top:71.10%;width:3.32px;animation-delay:-6.22s;animation-duration:4.45s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:26.24%;top:22.45%;width:3.57px;animation-delay:-3.65s;animation-duration:8.71s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:69.57%;top:9.94%;width:3.53px;animation-delay:-4.55s;animation-duration:8.37s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:77.88%;top:30.15%;width:3.28px;animation-delay:-4.21s;animation-duration:8.69s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:35.94%;top:31.93%;width:3.97px;animation-delay:-3.44s;animation-duration:4.89s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:88.02%;top:58.74%;width:2.16px;animation-delay:-5.47s;animation-duration:4.97s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:13.89%;top:81.32%;width:3.23px;animation-delay:-0.70s;animation-duration:6.87s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:98.99%;top:20.13%;width:3.23px;animation-delay:-0.76s;animation-duration:6.46s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:101.92%;top:38.35%;width:3.05px;animation-delay:-4.14s;animation-duration:4.78s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:86.67%;top:96.42%;width:2.04px;animation-delay:-2.42s;animation-duration:8.97s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:64.93%;top:95.05%;width:3.87px;animation-delay:-0.79s;animation-duration:5.09s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:-1.11%;top:73.80%;width:3.00px;animation-delay:-6.82s;animation-duration:6.77s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:59.35%;top:4.52%;width:3.08px;animation-delay:-6.84s;animation-duration:8.54s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:82.05%;top:34.34%;width:2.60px;animation-delay:-6.66s;animation-duration:7.93s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:11.91%;top:47.44%;width:3.56px;animation-delay:-1.07s;animation-duration:7.38s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:10.67%;top:34.18%;width:3.08px;animation-delay:-5.34s;animation-duration:6.13s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:96.77%;top:42.51%;width:3.91px;animation-delay:-5.96s;animation-duration:5.20s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:93.78%;top:69.43%;width:3.95px;animation-delay:-6.92s;animation-duration:5.50s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:63.79%;top:64.58%;width:2.15px;animation-delay:-2.58s;animation-duration:6.65s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:103.01%;top:4.66%;width:2.99px;animation-delay:-1.41s;animation-duration:5.43s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:101.56%;top:84.30%;width:2.70px;animation-delay:-1.57s;animation-duration:7.52s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:10.92%;top:65.03%;width:2.62px;animation-delay:-0.51s;animation-duration:7.02s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:45.94%;top:40.39%;width:3.06px;animation-delay:-2.06s;animation-duration:8.74s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:62.90%;top:51.87%;width:2.96px;animation-delay:-1.73s;animation-duration:7.72s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:17.07%;top:8.56%;width:3.81px;animation-delay:-7.05s;animation-duration:6.35s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:102.97%;top:77.75%;width:3.83px;animation-delay:-4.42s;animation-duration:7.47s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:24.08%;top:68.11%;width:3.12px;animation-delay:-7.23s;animation-duration:7.91s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:80.86%;top:80.83%;width:3.33px;animation-delay:-3.59s;animation-duration:4.91s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:71.23%;top:39.85%;width:3.23px;animation-delay:-4.19s;animation-duration:6.03s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:60.54%;top:4.29%;width:2.63px;animation-delay:-0.57s;animation-duration:7.59s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:77.29%;top:53.02%;width:3.60px;animation-delay:-7.21s;animation-duration:4.79s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:66.16%;top:63.81%;width:2.70px;animation-delay:-5.30s;animation-duration:7.06s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:94.51%;top:59.63%;width:3.52px;animation-delay:-5.52s;animation-duration:7.71s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:-5.44%;top:77.65%;width:3.89px;animation-delay:-4.48s;animation-duration:4.67s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:48.55%;top:85.62%;width:2.24px;animation-delay:-6.55s;animation-duration:4.33s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:52.32%;top:60.37%;width:2.57px;animation-delay:-4.33s;animation-duration:8.89s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:23.93%;top:44.63%;width:2.91px;animation-delay:-1.27s;animation-duration:8.86s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:11.60%;top:30.45%;width:2.45px;animation-delay:-0.47s;animation-duration:5.94s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:15.35%;top:11.02%;width:2.55px;animation-delay:-1.67s;animation-duration:7.65s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:91.50%;top:66.18%;width:2.58px;animation-delay:-7.23s;animation-duration:4.55s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:70.07%;top:32.03%;width:3.32px;animation-delay:-2.88s;animation-duration:8.34s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:27.02%;top:46.57%;width:2.50px;animation-delay:-0.28s;animation-duration:8.83s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:85.77%;top:13.85%;width:3.15px;animation-delay:-4.15s;animation-duration:7.74s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:2.93%;top:39.99%;width:2.96px;animation-delay:-5.47s;animation-duration:8.04s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:78.59%;top:50.99%;width:2.28px;animation-delay:-4.35s;animation-duration:7.85s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:24.44%;top:22.86%;width:2.36px;animation-delay:-4.65s;animation-duration:8.26s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:91.89%;top:30.33%;width:2.50px;animation-delay:-1.71s;animation-duration:5.55s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:53.05%;top:2.38%;width:3.53px;animation-delay:-1.29s;animation-duration:7.60s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:40.36%;top:4.09%;width:2.22px;animation-delay:-5.31s;animation-duration:6.61s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:86.47%;top:22.29%;width:2.83px;animation-delay:-0.54s;animation-duration:7.77s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:8.65%;top:46.82%;width:2.67px;animation-delay:-5.26s;animation-duration:8.73s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:25.51%;top:27.72%;width:2.65px;animation-delay:-1.75s;animation-duration:8.95s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:84.67%;top:82.02%;width:3.24px;animation-delay:-1.37s;animation-duration:7.47s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:6.01%;top:24.05%;width:2.27px;animation-delay:-1.47s;animation-duration:7.39s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:6.42%;top:10.61%;width:1.74px;animation-delay:-1.00s;animation-duration:5.27s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:14.55%;top:9.66%;width:2.94px;animation-delay:-6.93s;animation-duration:7.54s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:28.38%;top:2.56%;width:1.98px;animation-delay:-1.00s;animation-duration:5.65s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:44.00%;top:5.05%;width:1.89px;animation-delay:-3.65s;animation-duration:7.07s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:53.63%;top:4.06%;width:3.04px;animation-delay:-3.10s;animation-duration:5.18s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:65.58%;top:9.01%;width:2.55px;animation-delay:-6.77s;animation-duration:7.27s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:78.07%;top:8.65%;width:2.41px;animation-delay:-0.14s;animation-duration:8.21s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:92.64%;top:4.78%;width:2.26px;animation-delay:-3.34s;animation-duration:6.47s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:4.31%;top:20.42%;width:1.79px;animation-delay:-5.64s;animation-duration:6.72s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:16.18%;top:22.42%;width:2.54px;animation-delay:-0.73s;animation-duration:5.14s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:28.80%;top:22.71%;width:2.02px;animation-delay:-2.15s;animation-duration:5.02s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:43.06%;top:18.98%;width:2.40px;animation-delay:-2.31s;animation-duration:6.80s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:59.17%;top:17.24%;width:2.38px;animation-delay:-4.96s;animation-duration:5.14s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:72.66%;top:16.73%;width:2.61px;animation-delay:-4.30s;animation-duration:4.89s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:77.55%;top:23.01%;width:2.38px;animation-delay:-1.16s;animation-duration:6.77s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:93.68%;top:19.11%;width:1.86px;animation-delay:-4.93s;animation-duration:7.08s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:7.44%;top:39.93%;width:2.86px;animation-delay:-8.37s;animation-duration:8.41s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:17.62%;top:36.58%;width:1.90px;animation-delay:-7.83s;animation-duration:8.51s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:27.08%;top:35.57%;width:2.10px;animation-delay:-2.13s;animation-duration:5.15s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:43.10%;top:32.96%;width:2.05px;animation-delay:-3.56s;animation-duration:5.38s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:59.85%;top:35.92%;width:2.44px;animation-delay:-2.30s;animation-duration:4.46s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:72.39%;top:40.03%;width:3.43px;animation-delay:-4.28s;animation-duration:6.28s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:80.27%;top:31.64%;width:2.85px;animation-delay:-3.04s;animation-duration:4.97s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:90.00%;top:39.42%;width:3.20px;animation-delay:-5.36s;animation-duration:7.70s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:5.65%;top:47.38%;width:1.97px;animation-delay:-1.41s;animation-duration:4.17s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:20.33%;top:47.22%;width:3.07px;animation-delay:-4.17s;animation-duration:8.50s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:30.76%;top:54.08%;width:2.56px;animation-delay:-0.66s;animation-duration:5.23s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:40.34%;top:49.39%;width:2.62px;animation-delay:-4.48s;animation-duration:7.37s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:60.29%;top:48.47%;width:2.09px;animation-delay:-0.57s;animation-duration:5.53s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:69.50%;top:47.13%;width:1.76px;animation-delay:-4.23s;animation-duration:4.39s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:77.33%;top:53.64%;width:3.45px;animation-delay:-5.36s;animation-duration:5.44s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:95.34%;top:47.56%;width:2.45px;animation-delay:-5.11s;animation-duration:8.54s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:6.49%;top:66.56%;width:2.69px;animation-delay:-5.27s;animation-duration:6.20s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:16.79%;top:63.58%;width:2.25px;animation-delay:-3.57s;animation-duration:4.82s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:31.73%;top:66.03%;width:3.30px;animation-delay:-2.67s;animation-duration:4.76s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:47.07%;top:66.09%;width:3.02px;animation-delay:-6.40s;animation-duration:8.52s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:59.18%;top:62.61%;width:2.20px;animation-delay:-6.86s;animation-duration:7.43s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:68.84%;top:63.37%;width:3.00px;animation-delay:-0.64s;animation-duration:6.66s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:83.51%;top:60.50%;width:2.39px;animation-delay:-0.21s;animation-duration:7.86s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:93.39%;top:59.91%;width:1.71px;animation-delay:-3.23s;animation-duration:4.92s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:10.34%;top:78.74%;width:2.92px;animation-delay:-7.00s;animation-duration:8.96s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:22.08%;top:73.75%;width:2.02px;animation-delay:-1.67s;animation-duration:7.99s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:31.94%;top:76.05%;width:2.52px;animation-delay:-6.70s;animation-duration:7.45s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:43.69%;top:83.04%;width:3.09px;animation-delay:-0.02s;animation-duration:4.97s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:54.36%;top:74.78%;width:2.05px;animation-delay:-2.87s;animation-duration:5.54s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:67.94%;top:80.42%;width:2.22px;animation-delay:-0.38s;animation-duration:4.57s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:84.69%;top:77.94%;width:2.49px;animation-delay:-0.09s;animation-duration:4.95s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:97.51%;top:81.02%;width:1.78px;animation-delay:-1.82s;animation-duration:5.39s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:7.29%;top:93.16%;width:2.60px;animation-delay:-1.43s;animation-duration:7.02s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:14.73%;top:97.47%;width:3.48px;animation-delay:-1.62s;animation-duration:4.06s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:27.18%;top:97.35%;width:1.87px;animation-delay:-5.04s;animation-duration:6.72s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:39.74%;top:95.18%;width:2.39px;animation-delay:-2.51s;animation-duration:7.74s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:52.78%;top:91.09%;width:3.02px;animation-delay:-1.85s;animation-duration:5.23s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:69.25%;top:92.31%;width:2.61px;animation-delay:-4.87s;animation-duration:6.08s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:79.15%;top:91.65%;width:1.89px;animation-delay:-1.55s;animation-duration:4.91s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
-<svg class="hero-sky-pattern hero-sky-dot" style="left:89.72%;top:91.85%;width:2.62px;animation-delay:-0.99s;animation-duration:5.12s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="0" style="left:3.44%;top:2.05%;width:1.96px;animation-delay:-2.10s;animation-duration:6.09s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="0" style="left:15.16%;top:2.16%;width:2.69px;animation-delay:-0.55s;animation-duration:8.48s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="0" style="left:22.12%;top:7.82%;width:2.53px;animation-delay:-2.92s;animation-duration:5.84s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="0" style="left:30.56%;top:3.67%;width:2.86px;animation-delay:-3.59s;animation-duration:5.07s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="0" style="left:38.52%;top:8.16%;width:2.19px;animation-delay:-0.49s;animation-duration:4.80s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="0" style="left:44.39%;top:8.86%;width:2.94px;animation-delay:-1.64s;animation-duration:5.08s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="0" style="left:4.71%;top:19.78%;width:2.59px;animation-delay:-5.97s;animation-duration:7.16s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="0" style="left:14.73%;top:13.96%;width:1.93px;animation-delay:-7.86s;animation-duration:8.06s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="0" style="left:23.13%;top:16.31%;width:2.12px;animation-delay:-0.58s;animation-duration:8.17s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="0" style="left:30.65%;top:14.13%;width:2.80px;animation-delay:-1.09s;animation-duration:7.86s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="0" style="left:39.04%;top:14.34%;width:3.05px;animation-delay:-6.24s;animation-duration:7.70s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="0" style="left:44.47%;top:18.80%;width:2.07px;animation-delay:-1.56s;animation-duration:7.39s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="0" style="left:6.43%;top:26.21%;width:2.90px;animation-delay:-2.92s;animation-duration:8.85s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="0" style="left:14.28%;top:24.60%;width:2.26px;animation-delay:-1.48s;animation-duration:4.92s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="0" style="left:22.02%;top:31.34%;width:2.52px;animation-delay:-0.56s;animation-duration:6.08s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="0" style="left:27.95%;top:29.38%;width:1.69px;animation-delay:-3.03s;animation-duration:6.87s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="0" style="left:37.52%;top:26.39%;width:2.26px;animation-delay:-0.29s;animation-duration:7.91s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="0" style="left:46.34%;top:25.16%;width:1.85px;animation-delay:-4.87s;animation-duration:5.56s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="0" style="left:4.47%;top:36.08%;width:2.41px;animation-delay:-4.55s;animation-duration:8.14s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="0" style="left:13.09%;top:40.94%;width:2.69px;animation-delay:-4.22s;animation-duration:4.71s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="0" style="left:22.05%;top:40.67%;width:1.61px;animation-delay:-2.51s;animation-duration:6.39s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="0" style="left:28.23%;top:36.26%;width:2.18px;animation-delay:-7.36s;animation-duration:8.36s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="0" style="left:35.91%;top:39.67%;width:2.20px;animation-delay:-1.08s;animation-duration:7.99s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="0" style="left:43.09%;top:38.35%;width:2.40px;animation-delay:-1.63s;animation-duration:5.53s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="0" style="left:3.82%;top:47.22%;width:1.80px;animation-delay:-5.19s;animation-duration:8.21s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="0" style="left:11.62%;top:46.97%;width:2.94px;animation-delay:-4.96s;animation-duration:8.12s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="0" style="left:18.94%;top:46.55%;width:1.96px;animation-delay:-3.89s;animation-duration:7.18s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="0" style="left:26.91%;top:49.08%;width:2.79px;animation-delay:-5.90s;animation-duration:7.68s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="0" style="left:39.52%;top:53.60%;width:1.77px;animation-delay:-6.08s;animation-duration:8.87s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="0" style="left:43.85%;top:48.45%;width:2.24px;animation-delay:-0.95s;animation-duration:6.24s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="0" style="left:3.93%;top:59.18%;width:2.02px;animation-delay:-3.95s;animation-duration:5.10s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="0" style="left:14.30%;top:63.30%;width:2.19px;animation-delay:-3.55s;animation-duration:5.61s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="0" style="left:21.05%;top:64.36%;width:2.20px;animation-delay:-2.88s;animation-duration:7.19s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="0" style="left:28.73%;top:64.07%;width:3.00px;animation-delay:-6.96s;animation-duration:7.28s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="0" style="left:39.47%;top:60.08%;width:1.89px;animation-delay:-1.50s;animation-duration:5.07s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="0" style="left:47.69%;top:63.76%;width:2.07px;animation-delay:-3.82s;animation-duration:8.34s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="0" style="left:5.01%;top:71.94%;width:1.71px;animation-delay:-3.68s;animation-duration:8.08s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="0" style="left:13.04%;top:74.60%;width:1.71px;animation-delay:-4.11s;animation-duration:7.99s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="0" style="left:22.86%;top:69.27%;width:2.24px;animation-delay:-1.39s;animation-duration:6.76s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="0" style="left:27.08%;top:72.15%;width:2.07px;animation-delay:-0.79s;animation-duration:6.10s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="0" style="left:39.87%;top:73.35%;width:2.61px;animation-delay:-2.65s;animation-duration:7.06s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="0" style="left:43.35%;top:68.58%;width:1.81px;animation-delay:-3.95s;animation-duration:8.00s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="0" style="left:2.39%;top:82.12%;width:2.50px;animation-delay:-4.66s;animation-duration:4.93s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="0" style="left:14.39%;top:82.90%;width:1.80px;animation-delay:-6.18s;animation-duration:7.03s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="0" style="left:20.22%;top:81.09%;width:1.80px;animation-delay:-1.70s;animation-duration:6.17s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="0" style="left:28.32%;top:82.34%;width:1.77px;animation-delay:-5.75s;animation-duration:6.44s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="0" style="left:39.54%;top:85.64%;width:1.62px;animation-delay:-1.72s;animation-duration:7.15s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="0" style="left:43.74%;top:79.56%;width:2.46px;animation-delay:-3.66s;animation-duration:7.93s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="0" style="left:4.96%;top:91.29%;width:1.74px;animation-delay:-1.27s;animation-duration:5.74s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="0" style="left:10.30%;top:95.58%;width:2.26px;animation-delay:-0.29s;animation-duration:7.19s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="0" style="left:19.40%;top:97.84%;width:2.38px;animation-delay:-1.68s;animation-duration:4.68s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="0" style="left:26.54%;top:91.85%;width:2.78px;animation-delay:-5.21s;animation-duration:5.52s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="0" style="left:38.38%;top:92.53%;width:1.85px;animation-delay:-2.21s;animation-duration:6.20s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="0" style="left:44.15%;top:94.20%;width:1.88px;animation-delay:-4.30s;animation-duration:7.94s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="1" style="left:52.44%;top:1.89%;width:3.03px;animation-delay:-7.19s;animation-duration:8.06s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="1" style="left:61.28%;top:9.04%;width:1.83px;animation-delay:-5.44s;animation-duration:6.72s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="1" style="left:68.40%;top:4.71%;width:1.72px;animation-delay:-1.17s;animation-duration:6.29s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="1" style="left:79.32%;top:2.23%;width:2.17px;animation-delay:-3.21s;animation-duration:6.87s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="1" style="left:87.41%;top:8.29%;width:1.99px;animation-delay:-2.92s;animation-duration:4.66s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="1" style="left:94.83%;top:3.99%;width:2.62px;animation-delay:-1.96s;animation-duration:5.96s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="1" style="left:53.65%;top:18.35%;width:1.87px;animation-delay:-4.85s;animation-duration:7.50s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="1" style="left:62.91%;top:15.10%;width:2.11px;animation-delay:-3.41s;animation-duration:8.72s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="1" style="left:70.47%;top:14.73%;width:2.82px;animation-delay:-1.13s;animation-duration:4.70s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="1" style="left:80.12%;top:15.81%;width:2.05px;animation-delay:-3.59s;animation-duration:8.88s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="1" style="left:85.39%;top:14.12%;width:2.18px;animation-delay:-4.08s;animation-duration:4.69s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="1" style="left:94.96%;top:15.44%;width:2.06px;animation-delay:-0.75s;animation-duration:8.89s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="1" style="left:55.00%;top:27.48%;width:2.74px;animation-delay:-7.44s;animation-duration:8.88s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="1" style="left:64.67%;top:30.06%;width:2.58px;animation-delay:-2.18s;animation-duration:6.73s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="1" style="left:72.57%;top:27.40%;width:1.89px;animation-delay:-4.28s;animation-duration:5.60s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="1" style="left:79.46%;top:30.20%;width:2.61px;animation-delay:-5.54s;animation-duration:5.77s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="1" style="left:84.90%;top:28.67%;width:1.67px;animation-delay:-2.89s;animation-duration:4.66s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="1" style="left:95.61%;top:29.15%;width:2.89px;animation-delay:-0.79s;animation-duration:5.03s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="1" style="left:53.57%;top:35.70%;width:2.08px;animation-delay:-6.97s;animation-duration:8.61s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="1" style="left:60.55%;top:38.33%;width:2.85px;animation-delay:-5.17s;animation-duration:8.81s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="1" style="left:68.67%;top:42.15%;width:2.83px;animation-delay:-1.18s;animation-duration:6.83s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="1" style="left:78.47%;top:38.68%;width:2.12px;animation-delay:-6.15s;animation-duration:8.51s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="1" style="left:84.91%;top:35.80%;width:2.13px;animation-delay:-4.13s;animation-duration:5.69s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="1" style="left:95.25%;top:37.08%;width:1.76px;animation-delay:-5.70s;animation-duration:6.75s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="1" style="left:53.66%;top:52.02%;width:2.11px;animation-delay:-0.74s;animation-duration:5.45s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="1" style="left:61.94%;top:49.83%;width:1.76px;animation-delay:-2.19s;animation-duration:6.52s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="1" style="left:73.27%;top:46.74%;width:1.96px;animation-delay:-7.01s;animation-duration:8.11s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="1" style="left:77.77%;top:49.70%;width:2.23px;animation-delay:-3.74s;animation-duration:6.55s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="1" style="left:87.29%;top:49.36%;width:2.99px;animation-delay:-1.92s;animation-duration:6.04s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="1" style="left:93.88%;top:53.04%;width:2.98px;animation-delay:-6.74s;animation-duration:8.50s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="1" style="left:55.02%;top:64.07%;width:2.28px;animation-delay:-2.81s;animation-duration:5.58s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="1" style="left:63.62%;top:63.48%;width:1.64px;animation-delay:-6.28s;animation-duration:8.37s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="1" style="left:71.19%;top:62.94%;width:2.94px;animation-delay:-2.40s;animation-duration:5.26s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="1" style="left:78.86%;top:59.32%;width:2.86px;animation-delay:-2.55s;animation-duration:8.40s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="1" style="left:90.15%;top:58.12%;width:2.34px;animation-delay:-3.48s;animation-duration:8.23s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="1" style="left:94.82%;top:60.62%;width:2.76px;animation-delay:-4.45s;animation-duration:7.46s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="1" style="left:54.28%;top:70.11%;width:1.78px;animation-delay:-1.05s;animation-duration:5.66s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="1" style="left:63.79%;top:70.79%;width:2.54px;animation-delay:-1.45s;animation-duration:4.86s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="1" style="left:68.66%;top:75.75%;width:2.62px;animation-delay:-2.00s;animation-duration:5.23s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="1" style="left:77.08%;top:73.95%;width:2.00px;animation-delay:-0.45s;animation-duration:4.74s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="1" style="left:89.66%;top:68.58%;width:1.92px;animation-delay:-7.07s;animation-duration:7.37s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="1" style="left:95.26%;top:74.90%;width:2.63px;animation-delay:-2.25s;animation-duration:6.62s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="1" style="left:53.46%;top:83.37%;width:2.52px;animation-delay:-3.82s;animation-duration:8.98s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="1" style="left:63.16%;top:80.85%;width:2.56px;animation-delay:-4.09s;animation-duration:4.91s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="1" style="left:70.96%;top:80.28%;width:2.25px;animation-delay:-7.16s;animation-duration:7.58s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="1" style="left:77.74%;top:80.62%;width:2.39px;animation-delay:-4.03s;animation-duration:6.86s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="1" style="left:88.76%;top:80.73%;width:2.69px;animation-delay:-1.01s;animation-duration:7.90s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="1" style="left:96.29%;top:84.72%;width:2.99px;animation-delay:-1.50s;animation-duration:8.01s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="1" style="left:53.29%;top:94.79%;width:2.76px;animation-delay:-0.82s;animation-duration:5.11s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="1" style="left:63.12%;top:95.58%;width:1.99px;animation-delay:-3.88s;animation-duration:7.83s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="1" style="left:73.10%;top:96.90%;width:2.77px;animation-delay:-1.44s;animation-duration:7.68s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="1" style="left:80.88%;top:95.16%;width:2.14px;animation-delay:-1.48s;animation-duration:6.11s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="1" style="left:88.69%;top:94.98%;width:2.32px;animation-delay:-2.97s;animation-duration:8.11s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
+<svg class="hero-sky-pattern hero-sky-dot" data-half="1" style="left:97.56%;top:94.34%;width:1.84px;animation-delay:-5.08s;animation-duration:6.86s" viewBox="0 0 4 4" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="1.7" fill="#a05236"/></svg>
 
 
 
@@ -357,9 +355,12 @@ main { overflow-x: clip; }
 
 
 
-      <div>
+      <div class="hero-intro-copy">
         <p class="eyebrow">Software · applied AI · infrastructure</p>
-        <h1 id="intro-heading">Fangze Wang</h1>
+        <div class="hero-name-row">
+          <h1 id="intro-heading">Fangze Wang</h1>
+          <img class="hero-mascot" src="assets/celestial-mascot.webp" alt="" width="240" height="240" decoding="async">
+        </div>
         <p class="hero-subtitle">Building practical software and intelligent systems.</p>
         <p class="lead">I explore how AI, web applications, and infrastructure can work together to solve real-world problems. My projects focus on useful applications, automation, and reliable systems as I pursue a career in applied AI and software engineering.</p>
         <div class="hero-actions">
@@ -409,22 +410,7 @@ main { overflow-x: clip; }
     <stop offset="100%" stop-color="#68432F"/>
   </radialGradient>
 </defs>
-<g fill="#A05236">
-<circle class="dot" cx="20" cy="130" r="1.5" opacity=".6" style="animation-delay:-1s;animation-duration:5s"/>
-<circle class="dot" cx="460" cy="80" r="1.5" opacity=".6" style="animation-delay:-2s;animation-duration:6s"/>
-<circle class="dot" cx="390" cy="390" r="1.5" opacity=".6" style="animation-delay:-3s;animation-duration:7s"/>
-<circle class="dot" cx="80" cy="420" r="1.5" opacity=".6" style="animation-delay:-4s;animation-duration:8s"/>
-<circle class="dot" cx="230" cy="-45" r="1.5" opacity=".6" style="animation-delay:-5s;animation-duration:5s"/>
-<circle class="dot" cx="490" cy="280" r="1.5" opacity=".6" style="animation-delay:-6s;animation-duration:6s"/>
-<circle class="dot" cx="55" cy="80" r="1.8" opacity=".6" style="animation-delay:-0s;animation-duration:4s"/>
-<circle class="dot" cx="170" cy="45" r="1.8" opacity=".6" style="animation-delay:-0.83s;animation-duration:5s"/>
-<circle class="dot" cx="330" cy="63" r="1.8" opacity=".6" style="animation-delay:-1.66s;animation-duration:6s"/>
-<circle class="dot" cx="420" cy="142" r="1.8" opacity=".6" style="animation-delay:-2.4899999999999998s;animation-duration:7s"/>
-<circle class="dot" cx="420" cy="330" r="1.8" opacity=".6" style="animation-delay:-3.32s;animation-duration:4s"/>
-<circle class="dot" cx="320" cy="401" r="1.8" opacity=".6" style="animation-delay:-4.1499999999999995s;animation-duration:5s"/>
-<circle class="dot" cx="105" cy="370" r="1.8" opacity=".6" style="animation-delay:-4.9799999999999995s;animation-duration:6s"/>
-<circle class="dot" cx="58" cy="260" r="1.8" opacity=".6" style="animation-delay:-5.81s;animation-duration:7s"/>
-</g>
+
 <g class="constellation-static-rings" fill="none" stroke="#B5A18D" stroke-width=".75" opacity=".65">
 <circle cx="240" cy="220" r="108" />
 <circle cx="240" cy="220" r="144" stroke-dasharray="2 5"/>
@@ -566,7 +552,7 @@ main { overflow-x: clip; }
   let ringsDirty=true, labelArea=null;
   function measureLabelArea() {
     const hero=svg.closest('.home-hero-intro');
-    const copy=hero.querySelector('#intro-heading').parentElement;
+    const copy=hero.querySelector('.hero-intro-copy');
     const main=hero.closest('main');
     const view=svg.getBoundingClientRect(), outer=hero.getBoundingClientRect();
     const page=main.getBoundingClientRect(), text=copy.getBoundingClientRect();
@@ -883,36 +869,54 @@ main { overflow-x: clip; }
   </footer>
 <script>
 (() => {
- const hero = document.querySelector('.home-hero-intro');
- if (!hero) return;
- const stars = [...hero.querySelectorAll('.hero-sky-pattern')];
- const protectedAreas = [...hero.children].filter(e => e.tagName !== 'SCRIPT' && !e.classList.contains('hero-sky-pattern'));
- let ready = false;
- function clearContent() {
-   if (!ready) return;
-   const bounds = protectedAreas.map(e => {
-     const b = e.getBoundingClientRect();
-     const visual=e.classList.contains('home-hero-visual');
-     if (visual) return {visual,left:b.left+Math.min(35,b.width*.05),right:b.right-Math.min(35,b.width*.05),top:b.top+Math.min(65,b.height*.09),bottom:b.bottom-Math.min(65,b.height*.09)};
-     return {visual,left:b.left,right:b.right,top:b.top,bottom:b.bottom};
-   });
-   const shown = [];
-   for (const star of stars) {
-     const b = star.getBoundingClientRect();
-     const hits = (a,p) => b.left < a.right+p && b.right > a.left-p && b.top < a.bottom+p && b.bottom > a.top-p;
-     const dot=star.classList.contains('hero-sky-dot');
-     // Background dots may twinkle behind the main constellation, but keep
-     // the copy and buttons clear. Larger decorative patterns stay outside it.
-     const hide = bounds.some(a=>(!dot||!a.visual)&&hits(a,12)) || shown.some(a=>hits(a,7));
-     star.style.visibility = hide ? 'hidden' : 'visible';
-     if (!hide) shown.push(b);
+ const hero=document.querySelector('.home-hero-intro');
+ if(!hero) return;
+ const patterns=[...hero.querySelectorAll('.hero-sky-pattern:not(.hero-sky-dot)')];
+ const dots=[...hero.querySelectorAll('.hero-sky-dot')];
+ const copy=hero.querySelector('.hero-intro-copy');
+ const visual=hero.querySelector('.home-hero-visual');
+ let ready=false;
+ const hits=(b,a,p)=>b.left<a.right+p&&b.right>a.left-p&&b.top<a.bottom+p&&b.bottom>a.top-p;
+ function clearContent(){
+   if(!ready) return;
+   const text=copy.getBoundingClientRect(),v=visual.getBoundingClientRect();
+   const inset={left:v.left+Math.min(35,v.width*.05),right:v.right-Math.min(35,v.width*.05),top:v.top+Math.min(65,v.height*.09),bottom:v.bottom-Math.min(65,v.height*.09)};
+   const shown=[];
+   for(const star of patterns){
+     const b=star.getBoundingClientRect();
+     const hide=hits(b,text,12)||hits(b,inset,12)||shown.some(a=>hits(b,a,7));
+     star.style.visibility=hide?'hidden':'visible';
+     if(!hide) shown.push(b);
+   }
+   // A balanced, well-spaced subset of a jittered grid, with equal counts
+   // on each side rather than a dense star cluster inside the main orbit.
+   const halves=[[],[]];
+   for(const dot of dots){
+     dot.style.visibility='hidden';
+     const b=dot.getBoundingClientRect();
+     if(!b.width||!b.height||hits(b,text,12)||shown.some(a=>hits(b,a,6))) continue;
+     halves[Number(dot.dataset.half)].push({dot,x:b.left+b.width/2,y:b.top+b.height/2});
+   }
+   const target=Math.min(20,halves[0].length,halves[1].length);
+   const selected=[];
+   for(const candidates of halves){
+     for(let i=0;i<target;i++){
+       let best=0,score=-1;
+       for(let j=0;j<candidates.length;j++){
+         const p=candidates[j];
+         const distance=selected.length?Math.min(...selected.map(q=>(p.x-q.x)**2+(p.y-q.y)**2)):0;
+         if(distance>score){score=distance;best=j;}
+       }
+       const p=candidates.splice(best,1)[0];
+       p.dot.style.visibility='visible';
+       selected.push(p);
+     }
    }
  }
- const reveal = () => { ready = true; clearContent(); };
- if (document.fonts) document.fonts.ready.then(reveal, reveal);
- else reveal();
+ const reveal=()=>{ready=true;clearContent();};
+ if(document.fonts) document.fonts.ready.then(reveal,reveal); else reveal();
  window.addEventListener('resize',clearContent);
- if (window.ResizeObserver) new ResizeObserver(clearContent).observe(hero);
+ if(window.ResizeObserver) new ResizeObserver(clearContent).observe(hero);
 })();
 </script>
 </body>
