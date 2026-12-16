@@ -88,7 +88,7 @@ main { overflow-x: clip; }
 .home-hero-intro .hero-intro-copy, .home-hero-intro .hero-featured-project { min-width:0; }
 .hero-featured-project { padding-left:clamp(16px,1.7vw,26px); }
 .hero-featured-project #featured-heading { font-size:clamp(1.75rem,2.6vw,2.65rem); font-weight:700; letter-spacing:-.035em; line-height:1.1; margin:0 0 10px; }
-.hero-featured-project .project-copy p { font-size:.9375rem; line-height:1.6; }
+.hero-featured-project .project-copy p { font-size:.9375rem; line-height:1.65; color:var(--muted); }
 .hero-featured-project .project-copy .lead { color:var(--ink); font-weight:600; }
 .hero-featured-project .project-copy .project-meta { font-size:.75rem; color:var(--muted); }
 .hero-featured-project .project-links { margin-top:16px; }
@@ -130,19 +130,20 @@ main { overflow-x: clip; }
 </style>
 <style>
 /* Let the copy hug the empty space around the constellation, without clipping text. */
-.hero-featured-title { display:flex; align-items:flex-start; gap:14px; margin:0 0 14px; }
-.hero-featured-title #featured-atlas-title { font-size:clamp(1.45rem,1.9vw,1.9rem); font-weight:700; line-height:1.12; margin:2px 0 0; }
+.hero-featured-project #featured-atlas-title { font-size:clamp(1.15rem,1.45vw,1.4rem); font-weight:600; color:var(--ink); line-height:1.15; margin:0 0 12px; }
 .hero-atlas-preview {
   display:block;
-  width:clamp(100px,10vw,164px);
+  width:clamp(156px,15vw,224px);
   height:auto;
+  margin:0 0 12px;
   border:1px solid var(--line);
   border-radius:4px;
   box-shadow:0 3px 12px #60453615;
 }
 @media (min-width:1100px) {
   .home-hero-intro .hero-featured-project { text-align:right; padding-left:0; position:relative; top:-8px; }
-  .hero-featured-title, .hero-featured-project .project-links { justify-content:flex-end; }
+  .hero-featured-project .project-links { justify-content:flex-end; }
+  .hero-featured-project .hero-atlas-preview { margin-left:auto; }
   .hero-intro-flow, .hero-featured-flow { display:flow-root; }
   .hero-intro-flow::before {
     content:"";
@@ -160,8 +161,7 @@ main { overflow-x: clip; }
     margin-left:auto;
     text-wrap:balance;
   }
-  .hero-featured-flow > p:nth-child(2) { max-width:92%; }
-  .hero-featured-flow > p:last-child { max-width:100%; }
+  .hero-featured-flow > p:nth-child(2) { max-width:95%; }
   .hero-featured-flow > p:last-child { margin-bottom:6px; }
 }
 </style>
@@ -831,16 +831,13 @@ main { overflow-x: clip; }
 </script>
       </div>
       <section class="hero-featured-project" id="featured-project" aria-labelledby="featured-heading">
+        <img class="hero-atlas-preview" src="images/atlas-homepage-preview.jpg" alt="ATLAS homepage showing opportunity filters, job listings, and career profile" width="650" height="371">
         <h2 id="featured-heading">Featured Project</h2>
-        <div class="hero-featured-title">
-          <img class="hero-atlas-preview" src="images/atlas-homepage-preview.jpg" alt="ATLAS homepage showing opportunity filters, job listings, and career profile" width="650" height="371">
-          <h3 id="featured-atlas-title">ATLAS</h3>
-        </div>
+        <h3 id="featured-atlas-title">ATLAS</h3>
         <div class="hero-featured-copy project-copy">
           <div class="hero-featured-flow">
-            <p class="lead">Discover and filter job opportunities from selected employers’ job boards.</p>
-            <p>Review evidence from independent checks of application pages. Optional AI analysis uses the job posting and the career profile you submit to explore how a role fits your goals.</p>
-            <p>Confirm that the role is still open and that you meet its requirements with the employer.</p>
+            <p class="lead">Discover career opportunities across industries.</p>
+            <p>Search selected employers’ job boards, check application pages, and use AI to explore how roles match your skills. Import your résumé for a more personalized search.</p>
           </div>
             <p class="project-meta">Lever · Groq · Better Auth · SQLite</p>
             <div class="project-links">
