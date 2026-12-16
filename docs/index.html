@@ -119,7 +119,8 @@ main { overflow-x: clip; }
 .selected-work-heading { max-width:none; display:grid; grid-template-columns:minmax(max-content,1fr) minmax(0,1.5fr) minmax(max-content,1fr); align-items:center; gap:16px; }
 .selected-work-heading .selected-work-stars { display:block; width:min(100%,420px); height:auto; margin-inline:auto; opacity:.85; }
 .selected-work-heading > a { justify-self:end; }
-.home-hero-intro .hero-actions { display:grid; grid-template-columns:repeat(2,max-content); justify-content:center; gap:clamp(18px,2vw,30px); max-width:100%; }
+.home-hero-intro .hero-actions { display:grid; grid-template-columns:repeat(2,max-content); justify-content:center; align-items:start; gap:clamp(18px,2vw,30px); max-width:100%; }
+.home-hero-intro .hero-actions .profile-link + .profile-link { margin-top:clamp(25px,2.6vw,38px); }
 .home-hero-intro .hero-actions .text-link { justify-content:center; font-size:clamp(.78rem,1.04vw,1rem); padding:0; }
 @media (max-width:1099px) {
   .home-hero-intro .hero-actions .text-link { font-size:.875rem; }
@@ -500,18 +501,18 @@ main { overflow-x: clip; }
         </div>
         <div class="hero-actions">
           <a class="text-link profile-link" href="https://github.com/FangzeW1" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)">
-            <svg class="profile-planet" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+            <svg class="profile-planet" viewBox="0 0 100 100" data-spin="29" data-tilt="9" data-period="103" aria-hidden="true" focusable="false">
               <defs><radialGradient id="profile-github-shade" cx="30%" cy="25%" r="88%"><stop offset="0%" stop-color="#3f5574"/><stop offset="52%" stop-color="#273951"/><stop offset="100%" stop-color="#111b2e"/></radialGradient></defs>
               <circle cx="50" cy="50" r="48" fill="url(#profile-github-shade)" stroke="#172033" stroke-width=".9"/>
-              <path d="M 89.07 22.13 L 88.60 21.63 L 87.80 21.11 L 86.71 20.60 L 85.34 20.11 L 83.70 19.64 L 81.81 19.19 L 79.67 18.77 L 77.31 18.38 L 74.74 18.03 L 71.99 17.71 L 69.06 17.43 L 65.99 17.19 L 62.80 16.99 L 59.51 16.84 L 56.15 16.73 L 52.74 16.67 L 49.31 16.66 L 45.89 16.69 L 42.50 16.77 L 39.16 16.89 L 35.91 17.06 L 32.76 17.28 L 29.75 17.53 L 26.89 17.83 L 24.20 18.17 L 21.72 18.53 L 19.44 18.94 L 17.40 19.37 L 15.61 19.83 L 14.08 20.31 L 12.82 20.80 L 11.85 21.32 L 11.16 21.85 L 10.96 22.13 M 97.97 50.00 L 97.99 49.87 L 97.74 49.22 L 97.12 48.57 L 96.14 47.93 L 94.81 47.31 L 93.14 46.71 L 91.14 46.13 L 88.83 45.59 L 86.23 45.07 L 83.34 44.60 L 80.21 44.16 L 76.84 43.77 L 73.27 43.43 L 69.52 43.14 L 65.63 42.90 L 61.61 42.71 L 57.51 42.58 L 53.35 42.51 L 49.16 42.49 L 44.98 42.53 L 40.84 42.63 L 36.77 42.78 L 32.80 42.99 L 28.96 43.25 L 25.28 43.56 L 21.79 43.93 L 18.51 44.33 L 15.47 44.78 L 12.70 45.27 L 10.21 45.80 L 8.02 46.36 L 6.15 46.95 L 4.62 47.56 L 3.43 48.18 L 2.59 48.83 L 2.12 49.48 L 2.03 50.00 M 89.04 77.87 L 89.22 77.62 L 89.31 77.09 L 89.10 76.55 L 88.60 76.02 L 87.80 75.50 L 86.71 74.99 L 85.34 74.50 L 83.70 74.02 L 81.81 73.58 L 79.67 73.16 L 77.31 72.77 L 74.74 72.41 L 71.99 72.09 L 69.06 71.81 L 65.99 71.57 L 62.80 71.38 L 59.51 71.22 L 56.15 71.12 L 52.74 71.06 L 49.31 71.04 L 45.89 71.08 L 42.50 71.15 L 39.16 71.28 L 35.91 71.45 L 32.76 71.66 L 29.75 71.92 L 26.89 72.22 L 24.20 72.55 L 21.72 72.92 L 19.44 73.32 L 17.40 73.75 L 15.61 74.21 L 14.08 74.69 L 12.82 75.19 L 11.85 75.70 L 11.16 76.23 L 10.78 76.76 L 10.69 77.30 L 10.90 77.84 L 10.93 77.87 M 63.03 96.15 L 60.87 96.74 L 57.29 97.32 L 53.66 97.55 L 50.00 97.41 L 46.34 96.91 L 42.71 96.06 L 39.13 94.85 L 35.64 93.30 L 32.26 91.43 L 29.01 89.24 L 25.92 86.75 L 23.01 83.98 L 20.31 80.95 L 17.84 77.69 L 15.61 74.21 L 13.64 70.55 L 11.95 66.74 L 10.55 62.79 L 9.45 58.75 L 8.66 54.65 L 8.18 50.51 L 8.02 46.36 L 8.18 42.24 L 8.66 38.18 L 9.45 34.21 L 10.55 30.36 L 11.95 26.66 L 13.64 23.14 L 15.61 19.83 L 17.84 16.74 L 20.31 13.90 L 23.01 11.34 L 25.92 9.08 L 29.01 7.12 L 32.26 5.49 L 35.64 4.20 L 36.97 3.85 M 91.14 46.13 L 90.99 50.28 L 90.52 54.42 L 89.74 58.53 L 88.66 62.58 L 87.29 66.53 L 85.63 70.36 L 83.70 74.02 L 81.52 77.51 L 79.09 80.79 L 76.45 83.83 L 73.60 86.62 L 70.57 89.12 L 67.39 91.33 L 64.07 93.23 L 60.65 94.79 L 57.14 96.02 L 53.59 96.89 L 50.00 97.41 L 46.41 97.57 L 42.86 97.36 L 39.35 96.79 L 37.92 96.41 M 62.08 3.59 L 64.07 4.13 L 67.39 5.40 L 70.57 7.01 L 73.60 8.95 L 76.45 11.20 L 79.09 13.74 L 81.52 16.56 L 83.70 19.64 L 85.63 22.95 L 87.29 26.46 L 88.66 30.15 L 89.74 33.99 L 90.52 37.96 L 90.99 42.02 L 91.14 46.13 M 49.16 42.49 L 49.17 46.65 L 49.18 50.84 L 49.19 55.02 L 49.21 59.16 L 49.24 63.23 L 49.27 67.20 L 49.31 71.04 L 49.36 74.72 L 49.41 78.21 L 49.46 81.49 L 49.52 84.53 L 49.58 87.30 L 49.65 89.79 L 49.71 91.98 L 49.78 93.85 L 49.85 95.39 L 49.93 96.57 L 50.00 97.41 L 50.07 97.88 L 50.13 97.97 M 49.87 2.03 L 49.85 2.01 L 49.78 2.26 L 49.71 2.88 L 49.65 3.86 L 49.58 5.19 L 49.52 6.86 L 49.46 8.86 L 49.41 11.17 L 49.36 13.77 L 49.31 16.66 L 49.27 19.79 L 49.24 23.16 L 49.21 26.73 L 49.19 30.48 L 49.18 34.37 L 49.17 38.39 L 49.16 42.49" fill="none" stroke="#b9c5d6" stroke-width=".72" opacity=".36" pointer-events="none"/>
+              <path class="profile-planet-grid" d="M 89.07 22.13 L 88.60 21.63 L 87.80 21.11 L 86.71 20.60 L 85.34 20.11 L 83.70 19.64 L 81.81 19.19 L 79.67 18.77 L 77.31 18.38 L 74.74 18.03 L 71.99 17.71 L 69.06 17.43 L 65.99 17.19 L 62.80 16.99 L 59.51 16.84 L 56.15 16.73 L 52.74 16.67 L 49.31 16.66 L 45.89 16.69 L 42.50 16.77 L 39.16 16.89 L 35.91 17.06 L 32.76 17.28 L 29.75 17.53 L 26.89 17.83 L 24.20 18.17 L 21.72 18.53 L 19.44 18.94 L 17.40 19.37 L 15.61 19.83 L 14.08 20.31 L 12.82 20.80 L 11.85 21.32 L 11.16 21.85 L 10.96 22.13 M 97.97 50.00 L 97.99 49.87 L 97.74 49.22 L 97.12 48.57 L 96.14 47.93 L 94.81 47.31 L 93.14 46.71 L 91.14 46.13 L 88.83 45.59 L 86.23 45.07 L 83.34 44.60 L 80.21 44.16 L 76.84 43.77 L 73.27 43.43 L 69.52 43.14 L 65.63 42.90 L 61.61 42.71 L 57.51 42.58 L 53.35 42.51 L 49.16 42.49 L 44.98 42.53 L 40.84 42.63 L 36.77 42.78 L 32.80 42.99 L 28.96 43.25 L 25.28 43.56 L 21.79 43.93 L 18.51 44.33 L 15.47 44.78 L 12.70 45.27 L 10.21 45.80 L 8.02 46.36 L 6.15 46.95 L 4.62 47.56 L 3.43 48.18 L 2.59 48.83 L 2.12 49.48 L 2.03 50.00 M 89.04 77.87 L 89.22 77.62 L 89.31 77.09 L 89.10 76.55 L 88.60 76.02 L 87.80 75.50 L 86.71 74.99 L 85.34 74.50 L 83.70 74.02 L 81.81 73.58 L 79.67 73.16 L 77.31 72.77 L 74.74 72.41 L 71.99 72.09 L 69.06 71.81 L 65.99 71.57 L 62.80 71.38 L 59.51 71.22 L 56.15 71.12 L 52.74 71.06 L 49.31 71.04 L 45.89 71.08 L 42.50 71.15 L 39.16 71.28 L 35.91 71.45 L 32.76 71.66 L 29.75 71.92 L 26.89 72.22 L 24.20 72.55 L 21.72 72.92 L 19.44 73.32 L 17.40 73.75 L 15.61 74.21 L 14.08 74.69 L 12.82 75.19 L 11.85 75.70 L 11.16 76.23 L 10.78 76.76 L 10.69 77.30 L 10.90 77.84 L 10.93 77.87 M 63.03 96.15 L 60.87 96.74 L 57.29 97.32 L 53.66 97.55 L 50.00 97.41 L 46.34 96.91 L 42.71 96.06 L 39.13 94.85 L 35.64 93.30 L 32.26 91.43 L 29.01 89.24 L 25.92 86.75 L 23.01 83.98 L 20.31 80.95 L 17.84 77.69 L 15.61 74.21 L 13.64 70.55 L 11.95 66.74 L 10.55 62.79 L 9.45 58.75 L 8.66 54.65 L 8.18 50.51 L 8.02 46.36 L 8.18 42.24 L 8.66 38.18 L 9.45 34.21 L 10.55 30.36 L 11.95 26.66 L 13.64 23.14 L 15.61 19.83 L 17.84 16.74 L 20.31 13.90 L 23.01 11.34 L 25.92 9.08 L 29.01 7.12 L 32.26 5.49 L 35.64 4.20 L 36.97 3.85 M 91.14 46.13 L 90.99 50.28 L 90.52 54.42 L 89.74 58.53 L 88.66 62.58 L 87.29 66.53 L 85.63 70.36 L 83.70 74.02 L 81.52 77.51 L 79.09 80.79 L 76.45 83.83 L 73.60 86.62 L 70.57 89.12 L 67.39 91.33 L 64.07 93.23 L 60.65 94.79 L 57.14 96.02 L 53.59 96.89 L 50.00 97.41 L 46.41 97.57 L 42.86 97.36 L 39.35 96.79 L 37.92 96.41 M 62.08 3.59 L 64.07 4.13 L 67.39 5.40 L 70.57 7.01 L 73.60 8.95 L 76.45 11.20 L 79.09 13.74 L 81.52 16.56 L 83.70 19.64 L 85.63 22.95 L 87.29 26.46 L 88.66 30.15 L 89.74 33.99 L 90.52 37.96 L 90.99 42.02 L 91.14 46.13 M 49.16 42.49 L 49.17 46.65 L 49.18 50.84 L 49.19 55.02 L 49.21 59.16 L 49.24 63.23 L 49.27 67.20 L 49.31 71.04 L 49.36 74.72 L 49.41 78.21 L 49.46 81.49 L 49.52 84.53 L 49.58 87.30 L 49.65 89.79 L 49.71 91.98 L 49.78 93.85 L 49.85 95.39 L 49.93 96.57 L 50.00 97.41 L 50.07 97.88 L 50.13 97.97 M 49.87 2.03 L 49.85 2.01 L 49.78 2.26 L 49.71 2.88 L 49.65 3.86 L 49.58 5.19 L 49.52 6.86 L 49.46 8.86 L 49.41 11.17 L 49.36 13.77 L 49.31 16.66 L 49.27 19.79 L 49.24 23.16 L 49.21 26.73 L 49.19 30.48 L 49.18 34.37 L 49.17 38.39 L 49.16 42.49" fill="none" stroke="#b9c5d6" stroke-width=".72" opacity=".36" pointer-events="none"/>
             </svg>
             <span class="profile-planet-label">GitHub <span aria-hidden="true">↗</span></span>
           </a>
           <a class="text-link profile-link" href="https://www.linkedin.com/in/fangze-wang-6306033b9/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)">
-            <svg class="profile-planet" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+            <svg class="profile-planet" viewBox="0 0 100 100" data-spin="-22" data-tilt="-11" data-period="112" aria-hidden="true" focusable="false">
               <defs><radialGradient id="profile-linkedin-shade" cx="30%" cy="25%" r="88%"><stop offset="0%" stop-color="#465a77"/><stop offset="52%" stop-color="#2b3b54"/><stop offset="100%" stop-color="#121d30"/></radialGradient></defs>
               <circle cx="50" cy="50" r="48" fill="url(#profile-linkedin-shade)" stroke="#172033" stroke-width=".9"/>
-              <path d="M 86.46 25.78 L 85.03 26.38 L 83.34 26.95 L 81.40 27.49 L 79.22 27.99 L 76.82 28.46 L 74.21 28.89 L 71.41 29.27 L 68.46 29.60 L 65.36 29.88 L 62.15 30.11 L 58.84 30.28 L 55.47 30.40 L 52.06 30.47 L 48.63 30.47 L 45.21 30.42 L 41.83 30.31 L 38.50 30.15 L 35.27 29.93 L 32.15 29.66 L 29.16 29.34 L 26.34 28.97 L 23.69 28.55 L 21.24 28.09 L 19.02 27.59 L 17.02 27.06 L 15.28 26.50 L 13.81 25.91 L 12.61 25.29 L 11.69 24.66 L 11.06 24.02 L 10.73 23.37 L 10.70 22.71 L 10.97 22.06 L 11.07 21.95 M 88.95 21.95 L 89.27 22.58 L 89.30 23.24 L 89.03 23.89 L 88.46 24.53 L 87.60 25.17 L 86.46 25.78 M 94.50 53.43 L 92.77 54.16 L 90.71 54.85 L 88.33 55.51 L 85.67 56.13 L 82.74 56.70 L 79.55 57.22 L 76.14 57.68 L 72.53 58.09 L 68.76 58.43 L 64.83 58.71 L 60.80 58.92 L 56.68 59.07 L 52.51 59.15 L 48.32 59.15 L 44.15 59.09 L 40.02 58.96 L 35.97 58.76 L 32.02 58.49 L 28.21 58.16 L 24.56 57.77 L 21.11 57.31 L 17.88 56.81 L 14.90 56.25 L 12.18 55.64 L 9.74 54.99 L 7.62 54.30 L 5.82 53.58 L 4.35 52.83 L 3.23 52.06 L 2.47 51.27 L 2.07 50.48 L 2.04 50.00 M 97.96 50.00 L 97.97 50.32 L 97.64 51.12 L 96.95 51.90 L 95.90 52.68 L 94.50 53.43 M 86.46 79.84 L 85.03 80.43 L 83.34 81.00 L 81.40 81.54 L 79.22 82.05 L 76.82 82.51 L 74.21 82.94 L 71.41 83.32 L 68.46 83.65 L 65.36 83.93 L 62.15 84.16 L 58.84 84.34 L 55.47 84.46 L 52.06 84.52 L 48.63 84.52 L 45.21 84.47 L 41.83 84.36 L 38.50 84.20 L 35.27 83.98 L 32.15 83.71 L 29.16 83.39 L 26.34 83.02 L 23.69 82.60 L 21.24 82.14 L 19.02 81.64 L 17.02 81.11 L 15.28 80.55 L 13.81 79.96 L 12.61 79.34 L 11.69 78.71 L 11.06 78.07 L 11.05 78.05 M 88.93 78.05 L 88.46 78.59 L 87.60 79.22 L 86.46 79.84 M 94.50 53.43 L 94.34 57.52 L 93.83 61.56 L 92.99 65.51 L 91.82 69.34 L 90.34 73.02 L 88.54 76.53 L 86.46 79.84 L 84.09 82.92 L 81.47 85.74 L 78.61 88.30 L 75.53 90.56 L 72.25 92.52 L 70.48 93.36 M 29.52 6.64 L 31.19 5.85 L 34.78 4.55 L 38.48 3.60 L 42.27 3.00 L 46.12 2.76 L 50.00 2.88 L 53.88 3.36 L 57.73 4.19 L 61.52 5.38 L 65.22 6.90 L 68.81 8.75 L 72.25 10.91 L 75.53 13.37 L 78.61 16.11 L 81.47 19.11 L 84.09 22.34 L 86.46 25.78 L 88.54 29.41 L 90.34 33.20 L 91.82 37.11 L 92.99 41.12 L 93.83 45.20 L 94.34 49.31 L 94.50 53.43 M 56.68 59.07 L 56.65 63.14 L 56.58 67.11 L 56.45 70.96 L 56.28 74.64 L 56.05 78.13 L 55.79 81.41 L 55.47 84.46 L 55.12 87.23 L 54.72 89.73 L 54.29 91.92 L 53.83 93.80 L 53.34 95.34 L 52.82 96.54 L 52.28 97.38 L 51.73 97.86 L 51.29 97.95 M 48.71 2.05 L 48.84 2.02 L 49.42 2.27 L 50.00 2.88 L 50.58 3.85 L 51.16 5.17 L 51.73 6.83 L 52.28 8.83 L 52.82 11.13 L 53.34 13.73 L 53.83 16.61 L 54.29 19.74 L 54.72 23.10 L 55.12 26.66 L 55.47 30.40 L 55.79 34.30 L 56.05 38.31 L 56.28 42.41 L 56.45 46.57 L 56.58 50.75 L 56.65 54.93 L 56.68 59.07 M 12.18 55.64 L 12.32 59.72 L 12.75 63.74 L 13.46 67.64 L 14.46 71.41 L 15.72 75.02 L 17.24 78.44 L 19.02 81.64 L 21.02 84.61 L 23.25 87.30 L 25.69 89.72 L 28.30 91.83 L 31.09 93.62 L 34.01 95.09 L 37.06 96.21 L 38.62 96.59 M 61.38 3.41 L 59.79 3.03 L 56.57 2.62 L 53.30 2.57 L 50.00 2.88 L 46.70 3.55 L 43.43 4.58 L 40.21 5.95 L 37.06 7.65 L 34.01 9.68 L 31.09 12.01 L 28.30 14.64 L 25.69 17.53 L 23.25 20.67 L 21.02 24.03 L 19.02 27.59 L 17.24 31.32 L 15.72 35.20 L 14.46 39.18 L 13.46 43.25 L 12.75 47.37 L 12.32 51.51 L 12.18 55.64" fill="none" stroke="#b9c5d6" stroke-width=".72" opacity=".36" pointer-events="none"/>
+              <path class="profile-planet-grid" d="M 86.46 25.78 L 85.03 26.38 L 83.34 26.95 L 81.40 27.49 L 79.22 27.99 L 76.82 28.46 L 74.21 28.89 L 71.41 29.27 L 68.46 29.60 L 65.36 29.88 L 62.15 30.11 L 58.84 30.28 L 55.47 30.40 L 52.06 30.47 L 48.63 30.47 L 45.21 30.42 L 41.83 30.31 L 38.50 30.15 L 35.27 29.93 L 32.15 29.66 L 29.16 29.34 L 26.34 28.97 L 23.69 28.55 L 21.24 28.09 L 19.02 27.59 L 17.02 27.06 L 15.28 26.50 L 13.81 25.91 L 12.61 25.29 L 11.69 24.66 L 11.06 24.02 L 10.73 23.37 L 10.70 22.71 L 10.97 22.06 L 11.07 21.95 M 88.95 21.95 L 89.27 22.58 L 89.30 23.24 L 89.03 23.89 L 88.46 24.53 L 87.60 25.17 L 86.46 25.78 M 94.50 53.43 L 92.77 54.16 L 90.71 54.85 L 88.33 55.51 L 85.67 56.13 L 82.74 56.70 L 79.55 57.22 L 76.14 57.68 L 72.53 58.09 L 68.76 58.43 L 64.83 58.71 L 60.80 58.92 L 56.68 59.07 L 52.51 59.15 L 48.32 59.15 L 44.15 59.09 L 40.02 58.96 L 35.97 58.76 L 32.02 58.49 L 28.21 58.16 L 24.56 57.77 L 21.11 57.31 L 17.88 56.81 L 14.90 56.25 L 12.18 55.64 L 9.74 54.99 L 7.62 54.30 L 5.82 53.58 L 4.35 52.83 L 3.23 52.06 L 2.47 51.27 L 2.07 50.48 L 2.04 50.00 M 97.96 50.00 L 97.97 50.32 L 97.64 51.12 L 96.95 51.90 L 95.90 52.68 L 94.50 53.43 M 86.46 79.84 L 85.03 80.43 L 83.34 81.00 L 81.40 81.54 L 79.22 82.05 L 76.82 82.51 L 74.21 82.94 L 71.41 83.32 L 68.46 83.65 L 65.36 83.93 L 62.15 84.16 L 58.84 84.34 L 55.47 84.46 L 52.06 84.52 L 48.63 84.52 L 45.21 84.47 L 41.83 84.36 L 38.50 84.20 L 35.27 83.98 L 32.15 83.71 L 29.16 83.39 L 26.34 83.02 L 23.69 82.60 L 21.24 82.14 L 19.02 81.64 L 17.02 81.11 L 15.28 80.55 L 13.81 79.96 L 12.61 79.34 L 11.69 78.71 L 11.06 78.07 L 11.05 78.05 M 88.93 78.05 L 88.46 78.59 L 87.60 79.22 L 86.46 79.84 M 94.50 53.43 L 94.34 57.52 L 93.83 61.56 L 92.99 65.51 L 91.82 69.34 L 90.34 73.02 L 88.54 76.53 L 86.46 79.84 L 84.09 82.92 L 81.47 85.74 L 78.61 88.30 L 75.53 90.56 L 72.25 92.52 L 70.48 93.36 M 29.52 6.64 L 31.19 5.85 L 34.78 4.55 L 38.48 3.60 L 42.27 3.00 L 46.12 2.76 L 50.00 2.88 L 53.88 3.36 L 57.73 4.19 L 61.52 5.38 L 65.22 6.90 L 68.81 8.75 L 72.25 10.91 L 75.53 13.37 L 78.61 16.11 L 81.47 19.11 L 84.09 22.34 L 86.46 25.78 L 88.54 29.41 L 90.34 33.20 L 91.82 37.11 L 92.99 41.12 L 93.83 45.20 L 94.34 49.31 L 94.50 53.43 M 56.68 59.07 L 56.65 63.14 L 56.58 67.11 L 56.45 70.96 L 56.28 74.64 L 56.05 78.13 L 55.79 81.41 L 55.47 84.46 L 55.12 87.23 L 54.72 89.73 L 54.29 91.92 L 53.83 93.80 L 53.34 95.34 L 52.82 96.54 L 52.28 97.38 L 51.73 97.86 L 51.29 97.95 M 48.71 2.05 L 48.84 2.02 L 49.42 2.27 L 50.00 2.88 L 50.58 3.85 L 51.16 5.17 L 51.73 6.83 L 52.28 8.83 L 52.82 11.13 L 53.34 13.73 L 53.83 16.61 L 54.29 19.74 L 54.72 23.10 L 55.12 26.66 L 55.47 30.40 L 55.79 34.30 L 56.05 38.31 L 56.28 42.41 L 56.45 46.57 L 56.58 50.75 L 56.65 54.93 L 56.68 59.07 M 12.18 55.64 L 12.32 59.72 L 12.75 63.74 L 13.46 67.64 L 14.46 71.41 L 15.72 75.02 L 17.24 78.44 L 19.02 81.64 L 21.02 84.61 L 23.25 87.30 L 25.69 89.72 L 28.30 91.83 L 31.09 93.62 L 34.01 95.09 L 37.06 96.21 L 38.62 96.59 M 61.38 3.41 L 59.79 3.03 L 56.57 2.62 L 53.30 2.57 L 50.00 2.88 L 46.70 3.55 L 43.43 4.58 L 40.21 5.95 L 37.06 7.65 L 34.01 9.68 L 31.09 12.01 L 28.30 14.64 L 25.69 17.53 L 23.25 20.67 L 21.02 24.03 L 19.02 27.59 L 17.24 31.32 L 15.72 35.20 L 14.46 39.18 L 13.46 43.25 L 12.75 47.37 L 12.32 51.51 L 12.18 55.64" fill="none" stroke="#b9c5d6" stroke-width=".72" opacity=".36" pointer-events="none"/>
             </svg>
             <span class="profile-planet-label">LinkedIn <span aria-hidden="true">↗</span></span>
           </a>
@@ -699,7 +700,7 @@ document.addEventListener('DOMContentLoaded', () => {
     orbit.back.setAttribute('d',far);
     orbit.front.setAttribute('d',near);
   }
-  // Draw the central orb’s rotating geographic grid; the profile planets use stationary projected grids.
+  // Draw the central orb's rotating geographic grid independently of the profile planets.
   const centerGrid=svg.querySelector('.constellation-center-grid');
   const globeCurves=[];
   const globeSamples=72;
@@ -1293,36 +1294,34 @@ document.addEventListener('DOMContentLoaded', () => {
  const motion=matchMedia('(prefers-reduced-motion:no-preference)');
  const layer=document.createElement('div');layer.setAttribute('aria-hidden','true');layer.style.cssText='position:absolute;inset:0;pointer-events:none;z-index:0';hero.append(layer);
  const items=[
- {w:62,h:48,svg:'<ellipse cx="40" cy="32" rx="34" ry="9" transform="rotate(-24 40 32)"/><circle cx="40" cy="32" r="17" fill="#947563" fill-opacity=".08"/><path d="M9 44 Q35 48 71 20"/>'},
- {w:54,h:44,svg:'<rect x="31" y="23" width="18" height="18" rx="2"/><rect x="5" y="25" width="22" height="14"/><rect x="53" y="25" width="22" height="14"/><path d="M27 32 H31 M49 32 H53 M12 25 V39 M20 25 V39 M60 25 V39 M68 25 V39 M5 32 H27 M53 32 H75 M40 23 V12 M34 12 Q40 18 46 12"/>'}
+ {className:'hero-celestial-ringed-planet',w:62,h:48,svg:'<ellipse cx="40" cy="32" rx="34" ry="9" transform="rotate(-24 40 32)"/><circle cx="40" cy="32" r="17" fill="#947563" fill-opacity=".08"/><path d="M9 44 Q35 48 71 20"/>'},
+ {className:'hero-celestial-satellite',w:54,h:44,svg:'<rect x="31" y="23" width="18" height="18" rx="2"/><rect x="5" y="25" width="22" height="14"/><rect x="53" y="25" width="22" height="14"/><path d="M27 32 H31 M49 32 H53 M12 25 V39 M20 25 V39 M60 25 V39 M68 25 V39 M5 32 H27 M53 32 H75 M40 23 V12 M34 12 Q40 18 46 12"/>'}
  ];
- for(const item of items){const el=document.createElement('div');el.style.cssText='position:absolute;display:none;opacity:.36;pointer-events:none';el.innerHTML='<svg width="'+item.w+'" height="'+item.h+'" viewBox="0 0 80 64"><g fill="none" stroke="#947563" stroke-width="1.2" stroke-linejoin="round">'+item.svg+'</g></svg>';layer.append(el);item.el=el;}
+ for(const item of items){const el=document.createElement('div');el.className=item.className;el.style.cssText='position:absolute;display:none;opacity:.36;pointer-events:none';el.innerHTML='<svg width="'+item.w+'" height="'+item.h+'" viewBox="0 0 80 64"><g fill="none" stroke="#947563" stroke-width="1.2" stroke-linejoin="round">'+item.svg+'</g></svg>';layer.append(el);item.el=el;}
  let rotation;
  function layout(){
    for(const item of items)item.el.style.display='none';
    if(!media.matches)return;
    const b=hero.getBoundingClientRect(),w=hero.clientWidth,h=hero.clientHeight;
    const occupied=[...hero.querySelectorAll('h1,h2,p,a,button,.constellation-center,.constellation-node,.hero-atlas-preview,.hero-little-earth,.hero-little-rocket,.hero-smiley-constellation,.atlas-arrow-constellations,.hero-featured-side-star,.hero-sky-pattern:not(.hero-sky-dot)')].map(e=>e.getBoundingClientRect()).filter(r=>r.width&&r.height).map(r=>({l:r.left-b.left-12,r:r.right-b.left+12,t:r.top-b.top-12,b:r.bottom-b.top+12}));
-   const rocket=hero.querySelector('.hero-little-rocket').getBoundingClientRect();
-   const more=hero.querySelector('.hero-actions').getBoundingClientRect();
-   // Target the right-hand portion of the space beneath the profile links,
-   // diagonally down-left from the rocket, instead of the middle-left sky.
-   // offsetTop is unaffected by the rocket's bobbing animation.
-   const rocketTop=hero.querySelector('.hero-little-rocket').offsetTop;
+   const profile=hero.querySelector('.hero-actions').getBoundingClientRect();
+   const visual=hero.querySelector('.home-hero-visual').getBoundingClientRect();
+   const intro=hero.querySelector('.hero-intro-copy').getBoundingClientRect();
+   const relative=r=>({l:r.left-b.left-18,r:r.right-b.left+18,t:r.top-b.top-18,b:r.bottom-b.top+18});
+   const satelliteAvoid=[relative(visual),relative(intro)];
+   // Prefer open sky above the left side of the main constellation, rather
+   // than the space directly below the profile planets.
    for(const [i,item] of items.entries()){
-     let best=null, alternate=null;
-     const targetX=i===0?w*.88:Math.min(rocket.left-b.left-92,more.right-b.left-34)-item.w/2;
-     const targetY=i===0?h*.82:Math.min(h-item.h-16,rocketTop+rocket.height-12-item.h/2);
+     let best=null;
+     const targetX=i===0?w*.88:w*.33-item.w/2;
+     const targetY=i===0?h*.82:h*.17-item.h/2;
      for(let y=75;y<h-item.h-12;y+=12)for(let x=12;x<w-item.w-12;x+=12){
-       if(occupied.some(r=>x-8<r.r&&x+item.w+8>r.l&&y-8<r.b&&y+item.h+8>r.t))continue;
-       const centerX=x+item.w/2, centerY=y+item.h/2;
-       if(i===1&&(y<more.bottom-b.top+16||centerX>rocket.left-b.left-55||centerY<rocketTop+rocket.height*.6))continue;
+       const overlaps=r=>x-8<r.r&&x+item.w+8>r.l&&y-8<r.b&&y+item.h+8>r.t;
+       if(occupied.some(overlaps))continue;
+       if(i===1&&(satelliteAvoid.some(overlaps)||(y>=profile.top-b.top-16&&x+item.w>profile.left-b.left-28&&x<profile.right-b.left+28)))continue;
        const score=((x-targetX)/w)**2+((y-targetY)/h)**2;
-       if(i===1&&(centerX<more.left-b.left-12||centerX>more.right-b.left+12)){
-         if(!alternate||score<alternate.score)alternate={x,y,score};
-       }else if(!best||score<best.score)best={x,y,score};
+       if(!best||score<best.score)best={x,y,score};
      }
-     best=best||alternate;
      if(best){item.el.style.left=best.x+'px';item.el.style.top=best.y+'px';item.el.style.display='block';occupied.push({l:best.x-20,r:best.x+item.w+20,t:best.y-20,b:best.y+item.h+20});}
    }
    if(rotation)rotation.cancel();
@@ -1331,6 +1330,81 @@ document.addEventListener('DOMContentLoaded', () => {
  let timer;
  function twinkle(){clearTimeout(timer);if(!media.matches||!motion.matches)return;timer=setTimeout(()=>{const dots=[...hero.querySelectorAll('.hero-sky-dot')];if(dots.length){const dot=dots[Math.floor(Math.random()*dots.length)];dot.animate([{filter:'brightness(1)'},{filter:'brightness(1.6)'},{filter:'brightness(1)'}],{duration:1100,easing:'ease-in-out'});}twinkle();},2500+Math.random()*5000);}
  window.addEventListener('resize',layout);window.addEventListener('load',layout);media.addEventListener('change',()=>{layout();twinkle();});motion.addEventListener('change',()=>{layout();twinkle();});layout();twinkle();
+})();
+</script>
+<script>
+(() => {
+  // The profile globes remain fixed in place. Only their projected front
+  // hemispheres rotate, using the same spherical geometry as the ATLAS orb.
+  const globes=[...document.querySelectorAll('.profile-planet')].map(svg=>({
+    svg,grid:svg.querySelector('.profile-planet-grid'),spin:+svg.dataset.spin,
+    tilt:+svg.dataset.tilt,period:+svg.dataset.period
+  })).filter(g=>g.grid);
+  if(!globes.length) return;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const tau=Math.PI*2, rad=Math.PI/180, radius=48, samples=60, curves=[];
+  for(const latitude of [-35,0,35]){
+    const phi=latitude*rad,c=Math.cos(phi),s=Math.sin(phi);
+    curves.push(Array.from({length:samples+1},(_,i)=>{
+      const theta=i*tau/samples;
+      return [radius*c*Math.cos(theta),radius*s,radius*c*Math.sin(theta)];
+    }));
+  }
+  for(const longitude of [0,60,120]){
+    const theta=longitude*rad;
+    curves.push(Array.from({length:samples+1},(_,i)=>{
+      const phi=i*tau/samples;
+      return [radius*Math.cos(phi)*Math.cos(theta),radius*Math.sin(phi),radius*Math.cos(phi)*Math.sin(theta)];
+    }));
+  }
+  function draw(g,elapsed){
+    const spin=g.spin*rad+elapsed*tau/g.period,cs=Math.cos(spin),ss=Math.sin(spin);
+    const tilt=g.tilt*rad,ct=Math.cos(tilt),st=Math.sin(tilt);
+    const project=([x,y,z])=>{
+      const a=x*cs+z*ss,b=-x*ss+z*cs;
+      return [a,y*ct-b*st,y*st+b*ct];
+    };
+    const xy=p=>`${(50+p[0]).toFixed(2)} ${(50+p[1]).toFixed(2)}`;
+    let d='';
+    for(const curve of curves){
+      const points=curve.map(project);
+      let drawing=false;
+      for(let i=1;i<points.length;i++){
+        const a=points[i-1],b=points[i],nearA=a[2]>=0,nearB=b[2]>=0;
+        if(!nearA&&!nearB){drawing=false;continue;}
+        let p=a,q=b;
+        if(nearA!==nearB){
+          const t=a[2]/(a[2]-b[2]);
+          const m=[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,0];
+          if(nearA) q=m; else p=m;
+        }
+        d+=(drawing?'L ':'M '+xy(p)+' L ')+xy(q)+' ';
+        drawing=nearB;
+      }
+    }
+    g.grid.setAttribute('d',d);
+  }
+  let frame=0,previous=null,elapsed=0,lastDraw=-Infinity,visible=true;
+  function tick(now){
+    frame=0;
+    if(reduced.matches||document.hidden||!visible){previous=null;return;}
+    if(previous!==null)elapsed+=Math.min((now-previous)/1000,.1);
+    previous=now;
+    // At this extremely slow speed 24 fps keeps movement smooth and light.
+    if(now-lastDraw>=1000/24){for(const g of globes) draw(g,elapsed);lastDraw=now;}
+    frame=requestAnimationFrame(tick);
+  }
+  function sync(){
+    if(frame)cancelAnimationFrame(frame);
+    frame=0;previous=null;lastDraw=-Infinity;
+    if(!reduced.matches&&!document.hidden&&visible)frame=requestAnimationFrame(tick);
+  }
+  if(window.IntersectionObserver) new IntersectionObserver(([entry])=>{
+    visible=entry.isIntersecting;sync();
+  }).observe(globes[0].svg.closest('.hero-actions'));
+  document.addEventListener('visibilitychange',sync);
+  reduced.addEventListener('change',sync);
+  sync();
 })();
 </script>
 </body>
