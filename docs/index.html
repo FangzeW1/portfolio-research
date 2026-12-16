@@ -1119,10 +1119,21 @@ main { overflow-x: clip; }
  if(!swimmer) return;
  const enabled=matchMedia('(min-width:1100px) and (prefers-reduced-motion:no-preference)');
  let x=0,y=0,angle=0,target=0,change=0,last=0,frame=0,started=false,drag=null;
+ const armAnimations=[...swimmer.querySelectorAll('animateTransform')].slice(0,4);
+ const normalArms=armAnimations.map(el=>({values:el.getAttribute('values'),keyTimes:el.getAttribute('keyTimes'),dur:el.getAttribute('dur')}));
+ function flail(active){
+   armAnimations.forEach((el,i)=>{
+     const sign=i<2?1:-1;
+     const values=i%2===0?[25,145,55,165,25]:[0,55,10,75,0];
+     const config=active?{values:values.map(v=>v*sign).join(';'),keyTimes:'0;.25;.5;.75;1',dur:i<2?'.38s':'.49s'}:normalArms[i];
+     Object.entries(config).forEach(([k,v])=>el.setAttribute(k,v));
+     el.beginElement();
+   });
+ }
  swimmer.style.pointerEvents="auto"; swimmer.style.cursor="grab"; swimmer.style.touchAction="none";
- swimmer.addEventListener("pointerdown",e=>{if(e.button!==0||drag)return; e.preventDefault(); const b=hero.getBoundingClientRect(); drag={id:e.pointerId,dx:e.clientX-b.left-x,dy:e.clientY-b.top-y}; swimmer.setPointerCapture(e.pointerId); swimmer.style.cursor="grabbing";});
+ swimmer.addEventListener("pointerdown",e=>{if(e.button!==0||drag)return; e.preventDefault(); const b=hero.getBoundingClientRect(); drag={id:e.pointerId,dx:e.clientX-b.left-x,dy:e.clientY-b.top-y}; swimmer.setPointerCapture(e.pointerId); swimmer.style.cursor="grabbing";flail(true);});
  swimmer.addEventListener("pointermove",e=>{if(!drag||drag.id!==e.pointerId)return; const b=hero.getBoundingClientRect(); x=Math.max(25,Math.min(hero.clientWidth-25,e.clientX-b.left-drag.dx)); y=Math.max(25,Math.min(hero.clientHeight-25,e.clientY-b.top-drag.dy));});
- function release(e){if(!drag||drag.id!==e.pointerId)return;drag=null;swimmer.style.cursor="grab";change=0;}
+ function release(e){if(!drag||drag.id!==e.pointerId)return;drag=null;swimmer.style.cursor="grab";change=0;flail(false);}
  for(const event of ["pointerup","pointercancel","lostpointercapture"])swimmer.addEventListener(event,release);
  function tick(now){
    if(!enabled.matches){swimmer.style.visibility='hidden';frame=0;started=false;return;}
@@ -1160,6 +1171,33 @@ main { overflow-x: clip; }
  }
  function sync(){if(enabled.matches&&!frame){last=0;frame=requestAnimationFrame(tick);}else if(!enabled.matches){cancelAnimationFrame(frame);frame=0;started=false;swimmer.style.visibility='hidden';}}
  enabled.addEventListener('change',sync);sync();
+})();
+</script>
+<script>
+(() => {
+ const hero=document.querySelector('.home-hero-intro');
+ if(!hero)return;
+ const enabled=matchMedia('(min-width:1100px) and (prefers-reduced-motion:no-preference)');
+ const layer=document.createElement('div');
+ layer.setAttribute('aria-hidden','true');
+ layer.style.cssText='position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0';
+ hero.append(layer);
+ let timer;
+ function schedule(){clearTimeout(timer);if(enabled.matches)timer=setTimeout(shoot,4500+Math.random()*9500);}
+ function shoot(){
+   if(!enabled.matches)return;
+   const star=document.createElement('div');
+   const sample=hero.querySelector('.hero-sky-pattern:not(.hero-sky-dot)');
+   const opacity=sample?getComputedStyle(sample).opacity:'.3';
+   const angle=15+Math.random()*35, distance=100+Math.random()*130;
+   const rad=angle*Math.PI/180;
+   star.style.cssText='position:absolute;width:64px;height:2px;border-radius:50%;background:linear-gradient(90deg,transparent,#947563);transform-origin:right center;pointer-events:none;';
+   star.style.left=(8+Math.random()*77)+'%';star.style.top=(3+Math.random()*78)+'%';
+   layer.append(star);
+   const animation=star.animate([{transform:'translate(0,0) rotate('+angle+'deg)',opacity:0},{opacity:Number(opacity),offset:.18},{opacity:Number(opacity),offset:.55},{transform:'translate('+Math.cos(rad)*distance+'px,'+Math.sin(rad)*distance+'px) rotate('+angle+'deg)',opacity:0}],{duration:650+Math.random()*400,easing:'linear'});
+   animation.onfinish=()=>star.remove();schedule();
+ }
+ enabled.addEventListener('change',()=>{if(!enabled.matches)layer.replaceChildren();schedule();});schedule();
 })();
 </script>
 </body>
