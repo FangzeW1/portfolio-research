@@ -1146,7 +1146,7 @@ main { overflow-x: clip; }
    angle+=Math.max(-dt*1.3,Math.min(dt*1.3,turn));
    const bounds=hero.getBoundingClientRect();
    const obstacles=[...hero.querySelectorAll('.constellation-center, .hero-actions a, .project-links a, .hero-atlas-preview, .hero-intro-copy h1, .hero-intro-copy p, .hero-featured-project h2, .hero-featured-copy p')].map(el=>el.getBoundingClientRect()).filter(b=>b.width&&b.height).map(b=>({l:b.left-bounds.left-24,r:b.right-bounds.left+24,t:b.top-bounds.top-24,b:b.bottom-bounds.top+24}));
-   const blocked=(px,py)=>obstacles.some(b=>px>b.l&&px<b.r&&py>b.t&&py<b.b);
+   const blocked=(px,py)=>py<66||obstacles.some(b=>px>b.l&&px<b.r&&py>b.t&&py<b.b);
    if(blocked(x,y)){
      let best=null;
      for(let py=pad;py<h-pad;py+=20)for(let px=pad;px<w-pad;px+=20){
