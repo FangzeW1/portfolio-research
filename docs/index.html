@@ -158,6 +158,11 @@ main { overflow-x: clip; }
     left:auto; right:calc(50% - clamp(78px,7.5vw,112px) - 79px);
     transform:scaleX(-1);
   }
+  .atlas-arrow-constellations.atlas-arrow-left-side {
+    width:clamp(36px,3.4vw,54px); height:auto;
+    left:calc(50% - clamp(78px,7.5vw,112px) - clamp(36px,3.4vw,54px) - 9px);
+    top:8px;
+  }
 }
 .hero-atlas-preview {
   display:block;
@@ -975,6 +980,16 @@ main { overflow-x: clip; }
             <g fill="#805039" fill-opacity=".3"><circle cx="0" cy="0" r="1.4"/><circle cx="0" cy="15" r="1.6"/><circle cx="0" cy="32" r="2"/><circle cx="-10" cy="21" r="1.4"/><circle cx="10" cy="21" r="1.4"/></g>
           </g>
         </svg>
+        <svg class="atlas-arrow-constellations atlas-arrow-left-side" viewBox="0 0 56 100" aria-hidden="true" focusable="false">
+          <g fill="none" stroke="#947563" stroke-opacity=".26" stroke-width=".8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 14 L26 19 L48 24 M36 11 L48 24 L32 30"/>
+            <path d="M6 78 L26 72 L48 65 M33 58 L48 65 L40 81"/>
+          </g>
+          <g fill="#805039" fill-opacity=".3">
+            <circle cx="5" cy="14" r="1.4"/><circle cx="26" cy="19" r="1.6"/><circle cx="48" cy="24" r="2.2"/><circle cx="36" cy="11" r="1.4"/><circle cx="32" cy="30" r="1.4"/>
+            <circle cx="6" cy="78" r="1.5"/><circle cx="26" cy="72" r="1.8"/><circle cx="48" cy="65" r="2.3"/><circle cx="33" cy="58" r="1.4"/><circle cx="40" cy="81" r="1.4"/>
+          </g>
+        </svg>
         <img class="hero-atlas-preview" src="images/atlas-homepage-preview.jpg" alt="ATLAS homepage showing opportunity filters, job listings, and career profile" width="650" height="371">
         <h2 id="featured-heading">Featured Project: ATLAS</h2>
         <div class="hero-featured-copy project-copy">
@@ -1140,7 +1155,8 @@ main { overflow-x: clip; }
    if(!ready) return;
    const text=copy.getBoundingClientRect(),v=visual.getBoundingClientRect(),project=feature.getBoundingClientRect();
    const inset={left:v.left+Math.min(35,v.width*.05),right:v.right-Math.min(35,v.width*.05),top:v.top+Math.min(65,v.height*.09),bottom:v.bottom-Math.min(65,v.height*.09)};
-   const shown=[];
+   const arrows=[...feature.querySelectorAll('.atlas-arrow-left-side')].map(el=>el.getBoundingClientRect()).filter(r=>r.width&&r.height);
+   const shown=[...arrows];
    for(const star of patterns){
      const b=star.getBoundingClientRect();
      const hide=hits(b,text,12)||hits(b,project,12)||hits(b,inset,12)||shown.some(a=>hits(b,a,7));
@@ -1315,14 +1331,27 @@ main { overflow-x: clip; }
    for(const item of items)item.el.style.display='none';
    if(!media.matches)return;
    const b=hero.getBoundingClientRect(),w=hero.clientWidth,h=hero.clientHeight;
-   const occupied=[...hero.querySelectorAll('h1,h2,p,a,button,.constellation-center,.constellation-node,.hero-atlas-preview,.hero-little-earth,.hero-little-rocket,.hero-smiley-constellation,.hero-sky-pattern:not(.hero-sky-dot)')].map(e=>e.getBoundingClientRect()).filter(r=>r.width&&r.height).map(r=>({l:r.left-b.left-12,r:r.right-b.left+12,t:r.top-b.top-12,b:r.bottom-b.top+12}));
+   const occupied=[...hero.querySelectorAll('h1,h2,p,a,button,.constellation-center,.constellation-node,.hero-atlas-preview,.hero-little-earth,.hero-little-rocket,.hero-smiley-constellation,.atlas-arrow-left-side,.hero-sky-pattern:not(.hero-sky-dot)')].map(e=>e.getBoundingClientRect()).filter(r=>r.width&&r.height).map(r=>({l:r.left-b.left-12,r:r.right-b.left+12,t:r.top-b.top-12,b:r.bottom-b.top+12}));
+   const rocket=hero.querySelector('.hero-little-rocket').getBoundingClientRect();
+   const more=hero.querySelector('.hero-actions .text-link-primary').getBoundingClientRect();
+   // Target the right-hand portion of the space beneath the Explore button,
+   // diagonally down-left from the rocket, instead of the middle-left sky.
+   // offsetTop is unaffected by the rocket's bobbing animation.
+   const rocketTop=hero.querySelector('.hero-little-rocket').offsetTop;
    for(const [i,item] of items.entries()){
-     let best=null;
+     let best=null, alternate=null;
+     const targetX=i===0?w*.88:Math.min(rocket.left-b.left-92,more.right-b.left-34)-item.w/2;
+     const targetY=i===0?h*.82:Math.min(h-item.h-16,rocketTop+rocket.height-12-item.h/2);
      for(let y=75;y<h-item.h-12;y+=12)for(let x=12;x<w-item.w-12;x+=12){
        if(occupied.some(r=>x-8<r.r&&x+item.w+8>r.l&&y-8<r.b&&y+item.h+8>r.t))continue;
-       const score=(x/w-(i===0?.88:.12))**2+(y/h-(i===0?.82:.48))**2;
-       if(!best||score<best.score)best={x,y,score};
+       const centerX=x+item.w/2, centerY=y+item.h/2;
+       if(i===1&&(y<more.bottom-b.top+16||centerX>rocket.left-b.left-55||centerY<rocketTop+rocket.height*.6))continue;
+       const score=((x-targetX)/w)**2+((y-targetY)/h)**2;
+       if(i===1&&(centerX<more.left-b.left-12||centerX>more.right-b.left+12)){
+         if(!alternate||score<alternate.score)alternate={x,y,score};
+       }else if(!best||score<best.score)best={x,y,score};
      }
+     best=best||alternate;
      if(best){item.el.style.left=best.x+'px';item.el.style.top=best.y+'px';item.el.style.display='block';occupied.push({l:best.x-20,r:best.x+item.w+20,t:best.y-20,b:best.y+item.h+20});}
    }
    if(rotation)rotation.cancel();
