@@ -373,6 +373,9 @@ main { overflow-x: clip; }
 .portfolio-constellation .dot { animation: constellation-twinkle 5s ease-in-out infinite alternate; }
 @keyframes constellation-twinkle { from { opacity:.12; } to { opacity:.85; } }
 @media (prefers-reduced-motion:reduce) { .portfolio-constellation .dot { animation:none; } }
+.portfolio-constellation .constellation-static-rings > :not([stroke-dasharray]),
+.portfolio-constellation .constellation-back-rings > path:not([stroke-dasharray]),
+.portfolio-constellation .constellation-front-rings > path:not([stroke-dasharray]) { stroke:#B1A08E; }
 </style>
 <defs>
   <radialGradient id="constellation-ivory" cx="32%" cy="28%" r="90%">
