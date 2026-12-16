@@ -512,7 +512,7 @@ main { overflow-x: clip; }
     const label=node.querySelector('text');
     const labelWidth=Math.max(label.getComputedTextLength(),label.textContent.length*5.7);
     labelLayer.append(label);
-    return {node,label,period:+d.period,direction:+d.direction,phase,point,
+    return {node,label,period:+d.period,direction:+d.direction,phase,point,elapsed:0,
       samples:Array.from({length:121},(_,j)=>point(j*tau/120)),
       back:pathFor(backRings,[1,3,5].includes(i)),front:pathFor(frontRings,[1,3,5].includes(i)),
       labelWidth};
@@ -621,7 +621,7 @@ main { overflow-x: clip; }
     }
     drawCenterGrid();
     const positions=orbits.map(o=>{
-      const p=rotatePoint(o.point(o.phase+o.direction*elapsed*tau/o.period));
+      const p=rotatePoint(o.point(o.phase+o.direction*o.elapsed*tau/o.period));
       return {o,x:cx+p[0],y:cy+p[1],z:p[2]};
     }).sort((a,b)=>a.z-b.z);
     for(const {o,x,y} of positions) {
@@ -656,7 +656,14 @@ main { overflow-x: clip; }
   function tick(now) {
     frame=0;
     if(!visible||document.hidden||!svg.getClientRects().length) {previous=null;return;}
-    if(previous!==null&&!reduced.matches&&(drag?.moved||(!hovered&&!svg.querySelector('.constellation-link:focus-visible')))) elapsed+=Math.min((now-previous)/1000,.1);
+    if(previous!==null&&!reduced.matches) {
+      const dt=Math.min((now-previous)/1000,.1);
+      elapsed+=dt;
+      // Keep the system moving; only pause the orbit being hovered or keyboard-focused.
+      // Dragging rotates the whole constellation while all orbits keep advancing.
+      const paused=drag?.moved?null:(hovered||svg.querySelector('.constellation-link:focus-visible'));
+      for(const o of orbits) if(o.node!==paused) o.elapsed+=dt;
+    }
     previous=now;
     render();
     if(!reduced.matches) frame=requestAnimationFrame(tick);
