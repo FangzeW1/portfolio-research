@@ -87,7 +87,7 @@ main { overflow-x: clip; }
 .home-hero.home-hero-intro { width:min(100% - 48px,1540px); gap:clamp(18px,2vw,32px); }
 .home-hero-intro .hero-intro-copy, .home-hero-intro .hero-featured-project { min-width:0; }
 .hero-featured-project { padding-left:clamp(16px,1.7vw,26px); }
-.hero-featured-project #featured-heading { font-size:clamp(2.25rem,3vw,3rem); line-height:1.08; margin:4px 0 16px; }
+.hero-featured-project #featured-heading { font-size:clamp(1.75rem,2.6vw,2.65rem); font-weight:700; letter-spacing:-.035em; line-height:1.1; margin:0 0 10px; }
 .hero-featured-project .project-copy p { font-size:.9375rem; line-height:1.6; }
 .hero-featured-project .project-copy .lead { color:var(--ink); font-weight:600; }
 .hero-featured-project .project-copy .project-meta { font-size:.75rem; color:var(--muted); }
@@ -104,7 +104,7 @@ main { overflow-x: clip; }
 @media (min-width:1100px) {
   .home-hero.home-hero-intro { grid-template-columns:minmax(0,1fr) minmax(0,1.8fr) minmax(0,1fr); min-height:calc(100svh - var(--intro-header-height,76px)); padding-block:48px; }
   .home-hero-intro #intro-heading { font-size:clamp(2.7rem,3.55vw,3.75rem); line-height:1.06; }
-  .home-hero-intro .hero-intro-copy .eyebrow, .hero-featured-project .eyebrow { font-size:.7rem; letter-spacing:.075em; }
+  .home-hero-intro .hero-intro-copy .eyebrow { font-size:.7rem; letter-spacing:.075em; }
   .home-hero-intro .hero-subtitle { font-size:clamp(1.125rem,1.52vw,1.5rem); }
   .home-hero-intro .hero-intro-copy .lead { font-size:.9375rem; line-height:1.65; }
 
@@ -130,8 +130,8 @@ main { overflow-x: clip; }
 </style>
 <style>
 /* Let the copy hug the empty space around the constellation, without clipping text. */
-.hero-featured-title { display:flex; align-items:center; gap:14px; margin: 4px 0 16px; }
-.hero-featured-title #featured-heading { margin:0; }
+.hero-featured-title { display:flex; align-items:flex-start; gap:14px; margin:0 0 14px; }
+.hero-featured-title #featured-atlas-title { font-size:clamp(1.45rem,1.9vw,1.9rem); font-weight:700; line-height:1.12; margin:2px 0 0; }
 .hero-atlas-preview {
   display:block;
   width:clamp(100px,10vw,164px);
@@ -141,7 +141,7 @@ main { overflow-x: clip; }
   box-shadow:0 3px 12px #60453615;
 }
 @media (min-width:1100px) {
-  .home-hero-intro .hero-featured-project { text-align:right; padding-left:0; }
+  .home-hero-intro .hero-featured-project { text-align:right; padding-left:0; position:relative; top:-8px; }
   .hero-featured-title, .hero-featured-project .project-links { justify-content:flex-end; }
   .hero-intro-flow, .hero-featured-flow { display:flow-root; }
   .hero-intro-flow::before {
@@ -831,10 +831,10 @@ main { overflow-x: clip; }
 </script>
       </div>
       <section class="hero-featured-project" id="featured-project" aria-labelledby="featured-heading">
-        <p class="eyebrow"><span aria-hidden="true" style="color:#a67d3d">✦</span> Featured project</p>
+        <h2 id="featured-heading">Featured Project</h2>
         <div class="hero-featured-title">
           <img class="hero-atlas-preview" src="images/atlas-homepage-preview.jpg" alt="ATLAS homepage showing opportunity filters, job listings, and career profile" width="650" height="371">
-          <h2 id="featured-heading">ATLAS</h2>
+          <h3 id="featured-atlas-title">ATLAS</h3>
         </div>
         <div class="hero-featured-copy project-copy">
           <div class="hero-featured-flow">
