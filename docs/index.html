@@ -141,6 +141,20 @@ main { overflow-x: clip; }
 }
 @media (min-width:1100px) {
   .home-hero-intro .hero-featured-project { text-align:right; padding-left:0; }
+  .home-hero-intro .home-hero-visual { position:relative; }
+  .home-hero-intro .home-hero-visual::before,
+  .home-hero-intro .home-hero-visual::after {
+    content:"";
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    width:2px;
+    height:min(440px,70svh);
+    background:#ad8950;
+    pointer-events:none;
+  }
+  .home-hero-intro .home-hero-visual::before { left:clamp(-16px,-1vw,-9px); }
+  .home-hero-intro .home-hero-visual::after { right:clamp(-16px,-1vw,-9px); }
   .hero-featured-project #featured-heading { font-size:clamp(1.35rem,2vw,2rem); }
   .hero-featured-project .project-links { justify-content:flex-end; }
   .hero-featured-project .hero-atlas-preview { margin-left:auto; }
