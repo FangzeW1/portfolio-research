@@ -656,7 +656,7 @@ main { overflow-x: clip; }
   function tick(now) {
     frame=0;
     if(!visible||document.hidden||!svg.getClientRects().length) {previous=null;return;}
-    if(previous!==null&&!reduced.matches&&!hovered&&!drag&&!svg.querySelector('.constellation-link:focus-visible')) elapsed+=Math.min((now-previous)/1000,.1);
+    if(previous!==null&&!reduced.matches&&(drag?.moved||(!hovered&&!svg.querySelector('.constellation-link:focus-visible')))) elapsed+=Math.min((now-previous)/1000,.1);
     previous=now;
     render();
     if(!reduced.matches) frame=requestAnimationFrame(tick);
