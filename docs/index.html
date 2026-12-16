@@ -87,10 +87,10 @@ main { overflow-x: clip; }
 .home-hero.home-hero-intro { width:min(100% - 48px,1540px); gap:clamp(18px,2vw,32px); }
 .home-hero-intro .hero-intro-copy, .home-hero-intro .hero-featured-project { min-width:0; }
 .hero-featured-project { padding-left:clamp(16px,1.7vw,26px); }
-.hero-featured-project #featured-heading { font-size:clamp(1.75rem,2.6vw,2.65rem); font-weight:700; letter-spacing:-.035em; line-height:1.1; margin:0 0 10px; }
+.hero-featured-project #featured-heading { font-size:clamp(1.5rem,2.4vw,2rem); font-weight:700; letter-spacing:-.035em; line-height:1.15; margin:0 0 10px; text-wrap:balance; }
 .hero-featured-project .project-copy p { font-size:.9375rem; line-height:1.65; color:var(--muted); }
 .hero-featured-project .project-copy .lead { color:var(--ink); font-weight:600; }
-.hero-featured-project .project-copy .project-meta { font-size:.75rem; color:var(--muted); }
+.hero-featured-project .project-copy .project-meta { font-size:.75rem; color:var(--muted); margin-block:4px 12px; }
 .hero-featured-project .project-links { margin-top:16px; }
 .home-hero-intro .home-hero-visual { justify-self:center; min-width:0; width:100%; }
 .home-hero-visual .portfolio-constellation { max-width:700px; transform:none; }
@@ -130,7 +130,6 @@ main { overflow-x: clip; }
 </style>
 <style>
 /* Let the copy hug the empty space around the constellation, without clipping text. */
-.hero-featured-project #featured-atlas-title { font-size:clamp(1.15rem,1.45vw,1.4rem); font-weight:600; color:var(--ink); line-height:1.15; margin:0 0 12px; }
 .hero-atlas-preview {
   display:block;
   width:clamp(156px,15vw,224px);
@@ -142,6 +141,7 @@ main { overflow-x: clip; }
 }
 @media (min-width:1100px) {
   .home-hero-intro .hero-featured-project { text-align:right; padding-left:0; position:relative; top:-8px; }
+  .hero-featured-project #featured-heading { font-size:clamp(1.35rem,2vw,2rem); }
   .hero-featured-project .project-links { justify-content:flex-end; }
   .hero-featured-project .hero-atlas-preview { margin-left:auto; }
   .hero-intro-flow, .hero-featured-flow { display:flow-root; }
@@ -162,7 +162,7 @@ main { overflow-x: clip; }
     text-wrap:balance;
   }
   .hero-featured-flow > p:nth-child(2) { max-width:95%; }
-  .hero-featured-flow > p:last-child { margin-bottom:6px; }
+  .hero-featured-flow > p:last-child { margin-bottom:4px; }
 }
 </style>
   <link rel="stylesheet" href="portfolio-assistant.css?v=2026-12-09">
@@ -832,8 +832,7 @@ main { overflow-x: clip; }
       </div>
       <section class="hero-featured-project" id="featured-project" aria-labelledby="featured-heading">
         <img class="hero-atlas-preview" src="images/atlas-homepage-preview.jpg" alt="ATLAS homepage showing opportunity filters, job listings, and career profile" width="650" height="371">
-        <h2 id="featured-heading">Featured Project</h2>
-        <h3 id="featured-atlas-title">ATLAS</h3>
+        <h2 id="featured-heading">Featured Project: ATLAS</h2>
         <div class="hero-featured-copy project-copy">
           <div class="hero-featured-flow">
             <p class="lead">Discover career opportunities across industries.</p>
