@@ -7,7 +7,7 @@
   <title>Fangze Wang · Portfolio</title>
   <link rel="stylesheet" href="style.css?v=unified-nav-2026-12-08"><script src="navigation.js?v=unified-nav-2026-12-08" defer></script>
 <style>
-  .hero-actions .profile-link { min-height:44px; box-sizing:border-box; padding:10px 18px; border:1px solid #334155; border-radius:6px; background:#172033; color:#fff; font-weight:700; text-decoration:none; justify-content:center; }
+  .hero-actions .profile-link { min-height:50px; box-sizing:border-box; padding:10px 18px; border:1px solid #334155; border-radius:6px; background:#172033; color:#fff; font-weight:700; text-decoration:none; justify-content:center; }
   .hero-actions .profile-link:hover { background:#334155; color:#fff; }
   .hero-actions .profile-link:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
 .home-hero-visual .portfolio-constellation { max-width: 700px; transform: scale(1.05); transform-origin: center; }
@@ -58,7 +58,6 @@ main { overflow-x: clip; }
 </style>
 <style>
 .home-hero-intro .hero-actions { gap:12px; }
-.home-hero-intro .hero-actions .text-link-primary { min-height:44px; box-sizing:border-box; }
 @media (min-width:901px) {
   .home-hero.home-hero-intro { padding-block:28px; align-items:center; }
 }
@@ -100,7 +99,7 @@ main { overflow-x: clip; }
 .hero-featured-project .project-copy .project-meta { font-size:.75rem; color:var(--muted); margin-block:4px 12px; }
 .hero-featured-project .project-links { margin-top:16px; }
 .home-hero-intro .home-hero-visual { justify-self:center; min-width:0; width:100%; position:relative; }
-.home-hero-visual .constellation-hint { position:absolute; top:100%; left:0; right:0; margin:2px 0 0; text-align:center; color:#a89b8c; font-size:.75rem; line-height:1.4; pointer-events:none; }
+.home-hero-visual .constellation-hint { position:absolute; top:calc(100% + 40px); left:0; right:0; margin:0; text-align:center; color:#a89b8c; font-size:.75rem; line-height:1.4; pointer-events:none; }
 .home-hero-visual .portfolio-constellation { max-width:700px; transform:none; }
 .selected-work-band .selected-work { border-bottom:0; padding-block:40px 50px; }
 .selected-work .selected-projects > .work-card { border:2px solid #ad8950; }
@@ -111,9 +110,8 @@ main { overflow-x: clip; }
 .selected-work-heading { max-width:none; display:grid; grid-template-columns:minmax(max-content,1fr) minmax(0,1.5fr) minmax(max-content,1fr); align-items:center; gap:16px; }
 .selected-work-heading .selected-work-stars { display:block; width:min(100%,420px); height:auto; margin-inline:auto; opacity:.85; }
 .selected-work-heading > a { justify-self:end; }
-.home-hero-intro .hero-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; max-width:280px; }
-.home-hero-intro .hero-actions .text-link { justify-content:center; font-size:.875rem; padding-inline:8px; }
-.home-hero-intro .hero-actions .text-link-primary { grid-column:1/-1; grid-row:1; border-radius:6px; font-size:1rem; box-shadow:0 3px 10px #60453620; }
+.home-hero-intro .hero-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; max-width:320px; }
+.home-hero-intro .hero-actions .text-link { justify-content:center; font-size:1rem; padding-inline:10px; }
 @media (min-width:1100px) {
   .home-hero.home-hero-intro { grid-template-columns:minmax(0,1.06fr) minmax(0,1.32fr) minmax(0,1.36fr); min-height:calc(100svh - var(--intro-header-height,76px)); padding-block:54px; }
   .home-hero-intro #intro-heading { font-size:clamp(2.7rem,3.55vw,3.75rem); line-height:1.06; }
@@ -127,7 +125,7 @@ main { overflow-x: clip; }
   .home-hero-intro #intro-heading { font-size:clamp(2.75rem,5vw,3.6rem); }
   .home-hero-intro .hero-subtitle { font-size:clamp(1.3rem,2.2vw,1.625rem); }
   .home-hero-intro .hero-featured-project { grid-column:2; grid-row:1; }
-  .home-hero-intro .home-hero-visual { grid-column:1/-1; grid-row:2; width:min(100%,560px); margin-top:10px; }
+  .home-hero-intro .home-hero-visual { grid-column:1/-1; grid-row:2; width:min(100%,560px); margin-top:10px; margin-bottom:64px; }
 }
 @media (max-width:700px) {
   .home-hero.home-hero-intro { width:min(100% - 36px,1280px); grid-template-columns:minmax(0,1fr); padding-block:32px; min-height:0; gap:28px; }
@@ -180,7 +178,7 @@ main { overflow-x: clip; }
     text-wrap:balance;
   }
   .hero-featured-flow > p.lead { max-width:min(100%,34ch); }
-  .hero-featured-flow > p:nth-child(2) { max-width:min(100%,38ch); }
+  .hero-featured-flow > p:nth-child(2) { max-width:min(100%,50ch); }
   .hero-featured-flow > p:last-child { margin-bottom:4px; }
 }
 </style>
@@ -487,7 +485,6 @@ main { overflow-x: clip; }
         <p class="lead">I explore how AI, web applications, and infrastructure can work together to solve real-world problems. My projects focus on useful applications, automation, and reliable systems as I pursue a career in applied AI and software engineering.</p>
         </div>
         <div class="hero-actions">
-          <a class="text-link text-link-primary" href="atlas-case-study.html">Explore ATLAS <span aria-hidden="true">→</span></a>
           <a class="text-link profile-link" href="https://github.com/FangzeW1" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
           <a class="text-link profile-link" href="https://www.linkedin.com/in/fangze-wang-6306033b9/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
         </div>
@@ -543,10 +540,10 @@ main { overflow-x: clip; }
 </defs>
 
 <g class="constellation-static-rings" fill="none" stroke="#B9AA99" stroke-width="1.05" opacity=".88">
-<circle cx="240" cy="220" r="148" />
-<circle cx="240" cy="220" r="222" stroke-dasharray="4 4.5"/>
-<circle cx="240" cy="220" r="296" />
-<ellipse cx="240" cy="220" rx="370" ry="180" transform="rotate(48 240 220)"/>
+<circle cx="240" cy="220" r="176" />
+<circle cx="240" cy="220" r="250" stroke-dasharray="4 4.5"/>
+<circle cx="240" cy="220" r="324" />
+<ellipse cx="240" cy="220" rx="398" ry="194" transform="rotate(48 240 220)"/>
 </g>
 <g class="constellation-back-rings" fill="none" stroke="#B9AA99" stroke-width="1.05" opacity=".78"></g>
 <g class="constellation-back-nodes"></g>
@@ -558,19 +555,19 @@ main { overflow-x: clip; }
 </a>
 <g class="constellation-front-rings" fill="none" stroke="#B9AA99" stroke-width="1.05" opacity=".88"></g>
 <g class="constellation-front-nodes">
-<a class="constellation-node constellation-link" transform="translate(201.695 77.043)" data-phase-offset="0" data-radius="148" data-period="115" data-direction="-1" data-inclination="-11" data-x="201.695" data-y="77.043" href="rag-case-study.html" aria-label="RAG Chatbot case study">
+<a class="constellation-node constellation-link" transform="translate(194.448 49.997)" data-phase-offset="0" data-radius="176" data-period="115" data-direction="-1" data-inclination="-11" data-x="194.448" data-y="49.997" href="rag-case-study.html" aria-label="RAG Chatbot case study">
 <circle r="10" fill="url(#constellation-gold)" stroke="#A77D28" stroke-width=".8"/>
   <text y="-17" font-size="12" font-family="monospace" fill="#705747" text-anchor="middle" paint-order="stroke" stroke="#F5EFE5" stroke-width="3" stroke-linejoin="round">RAG CHATBOT</text>
 </a>
-<a class="constellation-node constellation-link" transform="translate(410.062 362.699)" data-phase-offset="0" data-radius="222" data-period="210" data-direction="1" data-inclination="13" data-x="410.062" data-y="362.699" href="bench-bolt.html" aria-label="Bench &amp; Bolt case study">
+<a class="constellation-node constellation-link" transform="translate(431.511 380.697)" data-phase-offset="0" data-radius="250" data-period="210" data-direction="1" data-inclination="13" data-x="431.511" data-y="380.697" href="bench-bolt.html" aria-label="Bench &amp; Bolt case study">
 <circle r="10" fill="url(#constellation-orange)" stroke="#C66D35" stroke-width=".8"/>
   <text y="-17" font-size="12" font-family="monospace" fill="#705747" text-anchor="middle" paint-order="stroke" stroke="#F5EFE5" stroke-width="3" stroke-linejoin="round">BENCH &amp; BOLT</text>
 </a>
-<a class="constellation-node constellation-link" transform="translate(-2.469 50.221)" data-phase-offset="0" data-radius="296" data-period="280" data-direction="-1" data-inclination="-9" data-x="-2.469" data-y="50.221" href="career-pathway-case-study.html" aria-label="Career Pathway Explorer case study">
+<a class="constellation-node constellation-link" transform="translate(-25.405 34.161)" data-phase-offset="0" data-radius="324" data-period="280" data-direction="-1" data-inclination="-9" data-x="-25.405" data-y="34.161" href="career-pathway-case-study.html" aria-label="Career Pathway Explorer case study">
 <circle r="10" fill="url(#constellation-brown)" stroke="#805039" stroke-width=".8"/>
   <text y="-17" font-size="12" font-family="monospace" fill="#705747" text-anchor="middle" paint-order="stroke" stroke="#F5EFE5" stroke-width="3" stroke-linejoin="round">CAREER PATHWAYS</text>
 </a>
-<a class="constellation-node constellation-link" transform="translate(65.275 290.867)" data-phase-offset="100" data-radius="370" data-period="155" data-direction="1" data-inclination="0" data-x="487.578" data-y="494.964" data-ellipse="true" href="research.html#ai-retrieval-heading" aria-label="Applied AI and information retrieval research">
+<a class="constellation-node constellation-link" transform="translate(51.775 296.479)" data-phase-offset="100" data-radius="398" data-period="155" data-direction="1" data-inclination="0" data-x="506.314" data-y="515.772" data-ellipse="true" href="research.html#ai-retrieval-heading" aria-label="Applied AI and information retrieval research">
 <circle r="10" fill="url(#constellation-brown)" stroke="#805039" stroke-width=".8"/>
   <text y="-17" font-size="12" font-family="monospace" fill="#705747" text-anchor="middle" paint-order="stroke" stroke="#F5EFE5" stroke-width="3" stroke-linejoin="round">APPLIED AI</text>
 </a>
@@ -629,10 +626,10 @@ document.addEventListener('DOMContentLoaded', () => {
     let u,v,phase=0;
     if (d.ellipse) {
       // A tilted circular orbit projects to a distinct elliptical silhouette.
-      const a=48*rad, minor=180/radius, depth=Math.sqrt(1-minor*minor);
+      const a=48*rad, minor=194/radius, depth=Math.sqrt(1-minor*minor);
       u=[Math.cos(a),Math.sin(a),0];
       v=[-Math.sin(a)*minor,Math.cos(a)*minor,depth];
-      phase=Math.atan2((-x*Math.sin(a)+y*Math.cos(a))/180,(x*Math.cos(a)+y*Math.sin(a))/radius);
+      phase=Math.atan2((-x*Math.sin(a)+y*Math.cos(a))/194,(x*Math.cos(a)+y*Math.sin(a))/radius);
     } else {
       // Incline each orbit around its starting radius so its first node stays put.
       const a=Math.atan2(y,x), tilt=+d.inclination*rad;
