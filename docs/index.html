@@ -1319,7 +1319,8 @@ document.addEventListener('DOMContentLoaded', () => {
      const minX=i===0?12:Math.max(-Math.floor(b.left)+8,-72);
      const step=i===0?12:6;
      for(let y=75;y<h-item.h-12;y+=step)for(let x=minX;x<w-item.w-12;x+=step){
-       const overlaps=r=>x-8<r.r&&x+item.w+8>r.l&&y-8<r.b&&y+item.h+8>r.t;
+       const margin=i===1?5:8;
+       const overlaps=r=>x-margin<r.r&&x+item.w+margin>r.l&&y-margin<r.b&&y+item.h+margin>r.t;
        if(occupied.some(overlaps))continue;
        if(i===1&&(overlaps(visualBounds)||(y+item.h/2>github.bottom-b.top+6&&x+item.w>profile.left-b.left-28&&x<profile.right-b.left+28)))continue;
        const score=((x-targetX)/w)**2+((y-targetY)/h)**2;
