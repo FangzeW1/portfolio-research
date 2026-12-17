@@ -275,5 +275,32 @@ export const seriesTwo = [
       {p:"M57 124 C40 113 47 99 56 90 S67 71 56 63 M143 124 C160 113 153 99 144 90 S133 71 144 63",s:0,w:3},
       {p:"M77 47 A4 4 0 1 1 76.99 47Z M123 47 A4 4 0 1 1 122.99 47Z M100 154 A4 4 0 1 1 99.99 154Z",f:2}
     ]
+  },
+  {
+    id: "good", name: "Good", rarity: "Rare", weight: 20,
+    colors: ["#e5c16f", "#fff5dc", "#a9d9ed"],
+    description: "The choice to carry a little light into a world that owes you none.",
+    motif: [
+      {p:"M94 132 Q49 126 43 61 Q61 78 80 83 L67 63 Q91 78 96 104Z M106 132 Q151 126 157 61 Q139 78 120 83 L133 63 Q109 78 104 104Z",f:0},
+      {p:"M94 121 Q63 113 53 80 Q72 96 89 98Z M106 121 Q137 113 147 80 Q128 96 111 98Z",f:2},
+      {p:"M100 43 L112 85 L137 99 L112 111 L100 151 L88 111 L63 99 L88 85Z",f:0},
+      {p:"M100 57 L106 91 L124 99 L106 107 L100 135 L94 107 L76 99 L94 91Z",f:1},
+      {p:"M72 49 Q100 29 128 49 M77 151 Q100 165 123 151",s:2,w:2},
+      {p:"M100 30 L104 36 L100 42 L96 36Z",f:1}
+    ]
+  },
+  {
+    id: "evil", name: "Evil", rarity: "Rare", weight: 20,
+    colors: ["#dc4058", "#684078", "#211b2b"],
+    description: "The will to extinguish another's light, simply because it can be done.",
+    motif: [
+      {p:"M43 48 L76 76 L100 53 L124 76 L157 48 L142 116 L100 159 L58 116Z",f:1},
+      {p:"M43 48 L83 91 L100 65 L117 91 L157 48 L137 111 L100 159 L63 111Z",f:0},
+      {p:"M56 65 L79 96 L100 78 L121 96 L144 65 L130 111 L100 144 L70 111Z",f:2},
+      {p:"M66 103 Q100 74 134 103 Q100 132 66 103Z",f:0},
+      {p:"M100 86 Q112 103 100 120 Q88 103 100 86Z",f:2},
+      {p:"M100 94 L103 103 L100 112 L97 103Z",f:1},
+      {p:"M50 125 L67 143 M150 125 L133 143 M100 151 V164",s:0,w:3}
+    ]
   }
 ];
