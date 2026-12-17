@@ -261,5 +261,19 @@ export const seriesTwo = [
       {p:"M100 77 A23 23 0 0 1 100 123 Q125 100 100 77Z",f:1},
       {p:"M92 87 Q83 94 86 104",s:2,w:3}
     ]
+  },
+  {
+    id: "poison", name: "Poison", rarity: "Uncommon", weight: 50,
+    colors: ["#9edb58", "#76539f", "#e4ffad"],
+    description: "A quiet corruption, turning what once sustained life into the very thing that unravels it.",
+    motif: [
+      {p:"M100 47 C91 70 65 94 65 116 A35 35 0 0 0 135 116 C135 94 109 70 100 47Z",f:1},
+      {p:"M100 57 C91 80 73 99 73 116 A27 27 0 0 0 127 116 C127 99 109 80 100 57Z",f:0},
+      {p:"M100 57 C91 80 73 99 73 116 A27 27 0 0 0 100 143 Q85 119 100 57Z",f:2},
+      {p:"M80 112 Q100 98 120 112 Q100 126 80 112Z",f:1},
+      {p:"M100 105 L105 112 L100 119 L95 112Z",f:2},
+      {p:"M57 124 C40 113 47 99 56 90 S67 71 56 63 M143 124 C160 113 153 99 144 90 S133 71 144 63",s:0,w:3},
+      {p:"M77 47 A4 4 0 1 1 76.99 47Z M123 47 A4 4 0 1 1 122.99 47Z M100 154 A4 4 0 1 1 99.99 154Z",f:2}
+    ]
   }
 ];
