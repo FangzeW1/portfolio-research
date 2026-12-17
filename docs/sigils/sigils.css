@@ -122,7 +122,7 @@ main { position: relative; padding: 28px 24px 60px; }
 .rarity::before { content: "◆"; margin-right: 5px; font-size: .62rem; }
 .rarity[data-tier="Uncommon"]::before { content: "◆◆"; letter-spacing: -.13em; margin-right: 7px; }
 .rarity[data-tier="Rare"]::before { content: "◆◆◆"; letter-spacing: -.13em; margin-right: 7px; }
-.rarity[data-tier="Mythic"]::before { content: "✦"; font-size: .85rem; line-height: .6; }
+.rarity[data-tier="Mythic"]::before { content: "✦✦"; font-size: .85rem; line-height: .6; letter-spacing: -.08em; }
 /* Keep a reserved description area so text never changes card height. */
 .meaning { flex: 1; min-height: 0; overflow-y: auto; overflow-wrap: anywhere; scrollbar-width: thin; width: 100%; margin: 14px 0 0; padding: 12px 2px 0; border-top: 1px solid var(--line); color: #d5d2ca; font-size: .79rem; line-height: 1.48; opacity: 0; transition: opacity .18s; }
 @media (hover:hover) { .draw[data-mode="instant"] .emblem:hover .meaning { opacity: 1; } }
@@ -367,6 +367,6 @@ main { position: relative; padding: 28px 24px 60px; }
 }
 
 .rarity[data-tier="Epic"] { color: #c5a0ed; }
-.rarity[data-tier="Epic"]::before { content: "✧✧"; letter-spacing: -.08em; }
+.rarity[data-tier="Epic"]::before { content: "✦"; font-size: .85rem; line-height: .6; }
 .rarity[data-tier="Transcendent"] { color: #f1a8ce; }
-.rarity[data-tier="Transcendent"]::before { content: "✦✧✦"; }
+.rarity[data-tier="Transcendent"]::before { content: "✦✦✦"; font-size: .85rem; line-height: .6; letter-spacing: -.08em; }
