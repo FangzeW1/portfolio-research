@@ -202,7 +202,7 @@ main { position: relative; padding: 28px 24px 60px; }
 .collection-toolbar input { width: 100%; }
 .collection-search { width: min(100%, 245px); }
 .collection-grid {
-  display: grid; grid-template-columns: repeat(8,minmax(0,1fr));
+  display: grid; grid-template-columns: repeat(10,minmax(0,1fr));
   gap: clamp(6px,1.2vw,15px); align-items: center;
 }
 .collection-emblem {
@@ -235,8 +235,8 @@ main { position: relative; padding: 28px 24px 60px; }
 .collection-emblem:not(.is-dismissed):focus-visible .collection-info,
 .collection-emblem.is-open .collection-info { visibility: visible; opacity: 1; transform: translate(var(--info-offset,-50%),0); }
 @media(min-width:1001px) {
-  .collection-emblem:nth-child(8n + 1) .collection-info { left: 0; --info-offset: 0%; }
-  .collection-emblem:nth-child(8n) .collection-info { left: auto; right: 0; --info-offset: 0%; }
+  .collection-emblem:nth-child(10n + 1) .collection-info { left: 0; --info-offset: 0%; }
+  .collection-emblem:nth-child(10n) .collection-info { left: auto; right: 0; --info-offset: 0%; }
 }
 @media(min-width:631px) and (max-width:1000px) {
   .collection-grid { grid-template-columns: repeat(6,minmax(0,1fr)); }
