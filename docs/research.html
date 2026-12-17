@@ -43,7 +43,20 @@
   <link rel="stylesheet" href="portfolio-assistant.css?v=2026-12-09">
   <script src="portfolio-assistant.js?v=2026-12-09" defer></script>
   <link rel="stylesheet" href="mobile-polish.css?v=1">
-</head>
+<style>
+.research-layout{display:grid;grid-template-columns:minmax(190px,235px) minmax(0,1fr);gap:clamp(20px,3vw,42px);align-items:start;margin:20px 0 40px}
+.research-body{min-width:0}.research-body .research-primary{margin-top:0}
+.research-toc{position:sticky;top:var(--toc-top,76px);z-index:6;background:var(--surface);border:1px solid #ad8950;box-shadow:0 5px 16px #60453610}
+.research-toc summary{padding:14px;color:#604536;font-weight:700;cursor:pointer;border-bottom:1px solid #d3b986}
+.toc-current{display:none}.toc-links{display:grid;padding:6px}
+.toc-links a{display:flex;gap:9px;align-items:baseline;padding:12px 9px;color:#604536;text-decoration:none;border-left:2px solid transparent;font-size:.9rem;line-height:1.4}
+.toc-links a:hover,.toc-links a[aria-current=location]{background:#ede2d3;border-left-color:#a05236;color:#783d28}
+.toc-number{color:#805e24;font-size:.72rem;font-family:monospace}
+.research-body h2,.research-body #study-lab{scroll-margin-top:var(--toc-offset,140px)}
+@media(min-width:851px){.research-toc summary{list-style:none;cursor:default;pointer-events:none}.research-toc summary::-webkit-details-marker{display:none}}
+@media(max-width:850px){.research-layout{display:block}.research-toc{margin-bottom:18px}.research-toc summary{display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 12px;cursor:pointer}.research-toc summary::after{content:'⌄';margin-left:auto}.research-toc details[open] summary::after{content:'⌃'}.toc-current{display:block;font-size:.8rem;font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}.toc-links{max-height:50vh;overflow:auto}.toc-links a{min-height:44px}.research-toc details:not([open]) summary{border-bottom:0}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style></head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 
@@ -72,7 +85,7 @@
         <circle cx="80" cy="80" r="12" fill="#EDE2D3" stroke="#A05236"/><circle cx="80" cy="80" r="5" fill="#B38B35"/>
       </svg>
     </div>
-    <section class="section research-primary" aria-labelledby="ai-retrieval-heading">
+    <div class="research-layout"><nav class="research-toc" aria-label="Research contents"><details open><summary><span>Contents</span><span class="toc-current">Research topics</span></summary><div class="toc-links"><a href="#ai-retrieval-heading"><span class="toc-number">01</span>AI &amp; Information Retrieval</a><a href="#application-engineering-heading"><span class="toc-number">02</span>Application Engineering</a><a href="#infrastructure-operations-heading"><span class="toc-number">03</span>Infrastructure &amp; Development Operations</a><a href="#career-planning-heading"><span class="toc-number">04</span>Career &amp; Planning</a><a href="#study-lab"><span class="toc-number">05</span>Interactive study lab</a></div></details></nav><div class="research-body"><section class="section research-primary" aria-labelledby="ai-retrieval-heading">
       <h2 id="ai-retrieval-heading">AI &amp; Information Retrieval</h2>
       <div class="research-catalogue">
         <article class="research-entry"><p class="eyebrow">Catalogue / 01</p><h3>RAG and Vector Search</h3><p>Embeddings, LanceDB, retrieval quality, source attribution, and grounded answers.</p><a class="button-link project-research" href="rag.html" aria-label="Read research: RAG and Vector Search">Read research</a></article>
@@ -106,7 +119,8 @@
         <article class="research-entry"><p class="eyebrow">Catalogue / 14</p><h3>Planning Notes</h3><p>Earlier working roadmap and design notes. These are plans and concepts, not completed projects.</p><a class="button-link project-research" href="planning.html" aria-label="Read research: Planning Notes">Read research</a></article>
       </div>
     </section>
-    <p class="meta">Supplementary tool: <a href="study.html">Interactive study lab</a></p>
+    <p class="meta" id="study-lab">Supplementary tool: <a href="study.html">Interactive study lab</a></p>
+    </div></div>
   </main>
 
   <footer class="footer">
@@ -115,5 +129,7 @@
       <a href="index.html">Back to home ↑</a>
     </div>
   </footer>
-</body>
+<script>
+(()=>{const nav=document.querySelector('.research-toc'),details=nav.querySelector('details'),header=document.querySelector('.site-header'),layout=document.querySelector('.research-layout'),links=[...nav.querySelectorAll('a')],targets=links.map(a=>document.getElementById(a.hash.slice(1))),mobile=matchMedia('(max-width:850px)');function size(){const h=header.getBoundingClientRect().height;nav.style.setProperty('--toc-top',h+'px');layout.style.setProperty('--toc-offset',(h+(mobile.matches?nav.querySelector('summary').getBoundingClientRect().height:0)+18)+'px');}function mode(){details.open=!mobile.matches;size();}mode();mobile.addEventListener('change',mode);window.addEventListener('resize',size);if(window.ResizeObserver)new ResizeObserver(size).observe(header);function active(){const threshold=header.getBoundingClientRect().height+(mobile.matches?nav.querySelector('summary').getBoundingClientRect().height:0)+35;let i=0;targets.forEach((t,j)=>{if(t.getBoundingClientRect().top<=threshold)i=j});if(window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-4)i=targets.length-1;links.forEach((a,j)=>{if(i===j)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});nav.querySelector('.toc-current').textContent=targets[i].id==='study-lab'?'Interactive study lab':targets[i].textContent;}let pending=false;window.addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(()=>{active();pending=false})}},{passive:true});links.forEach(a=>a.addEventListener('click',()=>{if(mobile.matches)details.open=false;size()}));active();})();
+</script></body>
 </html>
