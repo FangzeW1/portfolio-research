@@ -16,20 +16,70 @@ const pagination=document.querySelector("#collection-pagination");
 const previous=document.querySelector("#collection-prev");
 const next=document.querySelector("#collection-next");
 const pageNumber=document.querySelector("#collection-page-number");
-const pageSize=36;
+const pageSize=48;
 let page=0;
 
+function closeOpen(except=null) {
+  grid.querySelectorAll(".is-open").forEach(card=>{
+    if(card!==except){
+      card.classList.remove("is-open");
+      card.setAttribute("aria-expanded","false");
+    }
+  });
+}
+
 function makeCollectionCard(emblem) {
-  const card=document.createElement("article");
-  card.className="slot collection-card";
+  const card=document.createElement("button");
+  card.type="button";
+  card.className="collection-emblem";
   card.style.setProperty("--emblem",emblem.colors[0]);
+  card.setAttribute("aria-label",emblem.name+", "+emblem.rarity);
+  card.setAttribute("aria-expanded","false");
+  card.setAttribute("aria-describedby","collection-meaning-"+emblem.id);
   const medallion=document.createElement("span");medallion.className="medallion";
   const canvas=document.createElement("canvas");canvas.width=360;canvas.height=360;canvas.setAttribute("aria-hidden","true");
   medallion.append(canvas);
-  const name=document.createElement("h2");name.className="emblem-name";name.textContent=emblem.name;
+  const info=document.createElement("span");info.className="collection-info";
+  const name=document.createElement("span");name.className="emblem-name";name.textContent=emblem.name;
   const tier=document.createElement("span");tier.className="rarity";tier.dataset.tier=emblem.rarity;tier.textContent=emblem.rarity;
-  const meaning=document.createElement("p");meaning.className="meaning";meaning.textContent=emblem.description;
-  card.append(medallion,name,tier,meaning);
+  const meaning=document.createElement("span");meaning.className="meaning";meaning.id="collection-meaning-"+emblem.id;meaning.textContent=emblem.description;
+  info.append(name,tier,meaning);
+  card.append(medallion,info);
+
+  // Default to above the emblem; near the top of the viewport, open below.
+  function positionInfo() {
+    card.dataset.infoSide=card.getBoundingClientRect().top<180?"below":"above";
+  }
+  card.addEventListener("pointerenter",event=>{
+    if(event.pointerType==="mouse"){
+      closeOpen(card);
+      card.classList.remove("is-dismissed");
+      positionInfo();
+    }
+  });
+  card.addEventListener("focus",()=>{
+    closeOpen(card);
+    card.classList.remove("is-dismissed");
+    positionInfo();
+  });
+  card.addEventListener("click",()=>{
+    const open=card.classList.contains("is-open");
+    closeOpen();
+    if(!open){
+      card.classList.remove("is-dismissed");
+      positionInfo();
+      card.classList.add("is-open");
+      card.setAttribute("aria-expanded","true");
+    } else {
+      card.classList.add("is-dismissed");
+    }
+  });
+  card.addEventListener("keydown",event=>{
+    if(event.key==="Escape"){
+      closeOpen();
+      card.classList.add("is-dismissed");
+    }
+  });
   paint(canvas,emblem);
   return card;
 }
@@ -55,6 +105,7 @@ search.addEventListener("input",()=>{page=0;render();});
 rarity.addEventListener("change",()=>{page=0;render();});
 previous.addEventListener("click",()=>{page--;render();});
 next.addEventListener("click",()=>{page++;render();});
+document.addEventListener("click",event=>{if(!event.target.closest?.(".collection-emblem")) closeOpen();});
 window.addEventListener("storage",render);
 window.addEventListener("pageshow",render);
 render();

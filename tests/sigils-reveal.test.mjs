@@ -26,6 +26,7 @@ class Element {
     return this.children.flatMap(c=>[...(c.classList.contains(name)?[c]:[]),...c.querySelectorAll(selector)]);
   }
   getContext(){return null;}
+  getBoundingClientRect(){return {top:200};}
   focus(){}
 }
 function fixture(savedMode){
@@ -119,11 +120,21 @@ test("collection page displays only discovered sigils and supports filters",asyn
   fields["#collection-search"].value=""; fields["#collection-rarity"].value="";
   const storage=new Map([[COLLECTION_KEY,JSON.stringify(["fire","space","fire","unknown"])]]);
   globalThis.localStorage={getItem:key=>storage.get(key),setItem:(key,value)=>storage.set(key,value)};
-  globalThis.document={querySelector:s=>fields[s],createElement:()=>new Element()};
+  globalThis.document={querySelector:s=>fields[s],createElement:()=>new Element(),addEventListener(){}};
   globalThis.window={addEventListener(){}};
   await import("../docs/sigils/collection.js?collection-test");
   assert.equal(fields["#collection-summary"].textContent,"2 of 30 emblems discovered");
   assert.deepEqual(names(fields["#collection-grid"]),["Fire","Space"]);
+  const [first,second]=fields["#collection-grid"].children;
+  assert.equal(first.className,"collection-emblem");
+  assert.equal(first.getAttribute("aria-expanded"),"false");
+  first.emit("click");
+  assert.equal(first.getAttribute("aria-expanded"),"true");
+  second.emit("click");
+  assert.equal(first.getAttribute("aria-expanded"),"false");
+  assert.equal(second.getAttribute("aria-expanded"),"true");
+  second.emit("keydown",{key:"Escape"});
+  assert.equal(second.getAttribute("aria-expanded"),"false");
   assert.equal(fields["#collection-empty"].hidden,true);
   fields["#collection-rarity"].value="Mythic";
   fields["#collection-rarity"].emit("change");
@@ -138,7 +149,7 @@ test("collection page shows an empty state before any discoveries",async()=>{
   const fields=Object.fromEntries(selectors.map(s=>["#collection-"+s,new Element()]));
   fields["#collection-search"].value=""; fields["#collection-rarity"].value="";
   globalThis.localStorage={getItem:()=>null,setItem(){}};
-  globalThis.document={querySelector:s=>fields[s],createElement:()=>new Element()};
+  globalThis.document={querySelector:s=>fields[s],createElement:()=>new Element(),addEventListener(){}};
   globalThis.window={addEventListener(){}};
   await import("../docs/sigils/collection.js?empty-test");
   assert.equal(fields["#collection-summary"].textContent,"0 of 30 emblems discovered");
