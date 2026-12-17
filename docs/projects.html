@@ -55,7 +55,23 @@
   <link rel="stylesheet" href="portfolio-assistant.css?v=2026-12-09">
   <script src="portfolio-assistant.js?v=2026-12-09" defer></script>
   <link rel="stylesheet" href="mobile-polish.css?v=1">
-</head>
+<style>
+.showcase-controls[hidden],.project-app-card[hidden]{display:none!important}
+.showcase-controls{position:sticky;top:var(--showcase-header,72px);z-index:5;background:var(--bg);border:1px solid #ad8950;padding:10px;margin-bottom:16px;box-shadow:0 5px 16px #60453612}
+.showcase-tabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.showcase-controls button{font:inherit;color:#604536;background:var(--surface);border:1px solid #b99b69;padding:8px 12px;min-height:44px;cursor:pointer}
+.showcase-tabs button[aria-current=true]{background:#604536;color:#fff8ef;border-color:#604536}
+.showcase-arrows{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
+.showcase-count{font-size:.85rem;color:var(--muted);text-align:center}
+.project-showcase-grid.is-showcase{display:block;overflow:hidden}
+.is-showcase .project-app-card{display:flex;flex-direction:column;min-width:0}
+.is-showcase .project-app-preview img{width:100%;aspect-ratio:1003/560}
+@media(min-width:900px){.is-showcase .project-app-card{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);min-height:390px}.is-showcase .project-app-preview{display:flex;align-items:center;border-right:1px solid #d3b986;border-bottom:0}.is-showcase .project-app-copy{justify-content:center}.is-showcase .project-app-actions{margin-top:0}}
+@media(max-width:700px){.showcase-tabs{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:thin}.showcase-tabs button{flex:none;font-size:.8rem}.showcase-controls{padding:7px}.showcase-arrows button{font-size:.82rem}}
+@keyframes showcase-arrive{from{opacity:0;transform:translateX(var(--slide-offset,40px)) scale(.975);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
+@keyframes showcase-image{from{opacity:.5;clip-path:inset(0 8% 0 8%)}to{opacity:1;clip-path:inset(0)}}
+@media(prefers-reduced-motion:no-preference){.showcase-enter{animation:showcase-arrive .42s cubic-bezier(.2,.75,.2,1) both}.showcase-enter .project-app-preview{animation:showcase-image .55s ease-out both}}
+</style></head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 
@@ -87,7 +103,7 @@
         <g fill="#A05236" opacity=".65"><circle cx="24" cy="25" r="2"/><circle cx="210" cy="45" r="2"/><circle cx="219" cy="128" r="1.5"/></g>
       </svg>
     </div>
-    <div class="grid project-showcase-grid">
+    <nav class="showcase-controls" aria-label="Project selection" hidden><div class="showcase-tabs"><button type="button" data-slide="0" aria-controls="atlas">ATLAS</button><button type="button" data-slide="1" aria-controls="sigils">Sigils</button><button type="button" data-slide="2" aria-controls="career-pathway">Career Pathway Explorer</button><button type="button" data-slide="3" aria-controls="rag">RAG Chatbot</button><button type="button" data-slide="4" aria-controls="bench-bolt">Bench &amp; Bolt</button><button type="button" data-slide="5" aria-controls="calculator">Calculator on Docker + Traefik</button></div><div class="showcase-arrows"><button type="button" data-step="-1" aria-label="Previous project">← Previous</button><span class="showcase-count" aria-live="polite"></span><button type="button" data-step="1" aria-label="Next project">Next →</button></div></nav><div class="grid project-showcase-grid" aria-label="Project showcase">
       <article class="card project-app-card flagship-project" id="atlas">
         <div class="project-app-preview">
           <img src="images/atlas-project-preview.jpg" alt="ATLAS application with job search filters, opportunities, and a career profile editor" width="1348" height="770" fetchpriority="high" decoding="async">
@@ -191,5 +207,9 @@
       <a href="index.html">Back to home ↑</a>
     </div>
   </footer>
-</body>
+<script>
+(()=>{const grid=document.querySelector('.project-showcase-grid'),nav=document.querySelector('.showcase-controls'),cards=[...grid.querySelectorAll('.project-app-card')],tabs=[...nav.querySelectorAll('[data-slide]')],count=nav.querySelector('.showcase-count');let index=0;const header=document.querySelector('.site-header');const size=()=>nav.style.setProperty('--showcase-header',header.getBoundingClientRect().height+'px');size();window.addEventListener('resize',size);if(window.ResizeObserver)new ResizeObserver(size).observe(header);
+function show(next,animate=true,write=true){next=(next+cards.length)%cards.length;const direction=next===((index+cards.length-1)%cards.length)?-1:1;index=next;cards.forEach((card,i)=>{card.hidden=i!==index;card.classList.remove('showcase-enter');});tabs.forEach((tab,i)=>tab.setAttribute('aria-current',String(i===index)));count.textContent=(index+1)+' / '+cards.length;const card=cards[index];card.style.setProperty('--slide-offset',direction*48+'px');if(animate){void card.offsetWidth;card.classList.add('showcase-enter')}if(write)history.replaceState(null,'','#'+card.id);const tab=tabs[index],strip=tab.parentElement;if(tab.offsetLeft<strip.scrollLeft||tab.offsetLeft+tab.offsetWidth>strip.scrollLeft+strip.clientWidth)strip.scrollLeft=tab.offsetLeft-strip.offsetLeft;}
+nav.hidden=false;grid.classList.add('is-showcase');const initial=cards.findIndex(c=>'#'+c.id===location.hash);show(initial<0?0:initial,false,false);nav.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;show(b.hasAttribute('data-slide')?Number(b.dataset.slide):index+Number(b.dataset.step));});document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.defaultPrevented||e.target.closest('input,textarea,select,[contenteditable],button,a,[role=dialog]'))return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();show(index+(e.key==='ArrowRight'?1:-1));}});let start=null;grid.addEventListener('touchstart',e=>{if(e.touches.length===1)start=[e.touches[0].clientX,e.touches[0].clientY];},{passive:true});grid.addEventListener('touchend',e=>{if(!start)return;const t=e.changedTouches[0],dx=t.clientX-start[0],dy=t.clientY-start[1];start=null;if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.5)show(index+(dx<0?1:-1));},{passive:true});grid.addEventListener('touchcancel',()=>start=null);window.addEventListener('hashchange',()=>{const i=cards.findIndex(c=>'#'+c.id===location.hash);if(i>=0)show(i,false,false);});})();
+</script></body>
 </html>
