@@ -6,8 +6,8 @@
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#10151b">
   <title>Sigils</title>
-  <link rel="stylesheet" href="sigils.css?v=collection-1">
-  <script type="module" src="game.js?v=collection-1"></script>
+  <link rel="stylesheet" href="sigils.css?v=essence-1">
+  <script type="module" src="game.js?v=essence-1"></script>
 </head>
 <body>
   <header class="topbar">
@@ -28,7 +28,12 @@
         <div class="slot placeholder"><div class="empty-medallion" aria-hidden="true"><span>✧</span></div></div>
       </div>
       <div class="actions">
-        <button id="summon" type="button"><span aria-hidden="true">✦</span> Draw four emblems</button>
+        <p class="essence-balance"><span class="essence-gem" aria-hidden="true">✧</span> <strong id="essence-count">0</strong> essence</p>
+        <div class="draw-buttons">
+          <button id="summon" type="button"><span aria-hidden="true">✦</span> Draw four emblems</button>
+          <button id="discovery-summon" type="button" disabled><span aria-hidden="true">✧</span> Discovery draw <span class="discovery-cost" id="discovery-cost">12 essence</span></button>
+        </div>
+        <p class="hint" id="discovery-hint">Duplicates earn essence. Discovery draws guarantee a new emblem.</p>
         <p class="hint" id="mode-hint">Draw four cards, then click each to reveal its emblem.</p>
         <p class="hint storage-warning" id="collection-warning" hidden>Collection progress cannot be saved in this browser.</p>
         <p class="sr-only" id="announcement" role="status" aria-live="polite"></p>

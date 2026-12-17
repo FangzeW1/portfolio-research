@@ -37,3 +37,19 @@ export function drawEmblems(catalog, count = 4, random = Math.random) {
   }
   return result;
 }
+
+// One weighted unseen pick plus ordinary weighted picks from the remaining
+// catalog, shuffled so its position gives nothing away.
+export function drawDiscoveryEmblems(catalog, seen, count=4, random=Math.random) {
+  if (!Number.isInteger(count) || count<1 || count>catalog.length) throw new RangeError("Invalid discovery draw size.");
+  const unseen=catalog.filter(e=>!seen.has(e.id));
+  if (!unseen.length) return null;
+  const guaranteed=drawEmblems(unseen,1,random)[0];
+  const others=count===1?[]:drawEmblems(catalog.filter(e=>e.id!==guaranteed.id),count-1,random);
+  const hand=[guaranteed,...others];
+  for(let i=hand.length-1;i>0;i--){
+    const j=Math.floor(random()*(i+1));
+    [hand[i],hand[j]]=[hand[j],hand[i]];
+  }
+  return hand;
+}
