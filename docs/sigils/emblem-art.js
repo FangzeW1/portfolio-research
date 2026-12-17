@@ -102,7 +102,8 @@ function animateAnomaly(canvas) {
       const g=sin(17*p*q+3*a-2*b+t*.07);
       const seam=Math.pow(1-Math.abs(sin(f*1.5+g)),9);
       const plane=clamp(.5+.28*f+.16*g);
-      const edge=clamp((1.02-r)/.25);
+      const fade=clamp((.82-r)/.15);
+      const edge=fade*fade*(3-2*fade);
       const outside=clamp((r-.57)/.22);
       const intensity=(.17+.65*plane+.28*seam)*(1-.65*outside);
       const k=(y*size+x)*4;
