@@ -327,3 +327,41 @@ main { position: relative; padding: 28px 24px 60px; }
   .game-controls .mode-switch { position: static; margin: 0; }
   #reset-progress { position: static; margin-left: auto; }
 }
+
+/* Fit the game itself within typical desktop and laptop viewports. */
+@media (min-width: 761px) {
+  .sigils-game {
+    --game-card-height: clamp(260px, calc(100svh - 325px), 400px);
+  }
+  .sigils-game .topbar { padding-block: 14px; }
+  .sigils-game main { padding-block: 8px 24px; }
+  .sigils-game .heading { padding: 3px 0 20px; }
+  .sigils-game .celestial-line { margin-bottom: 4px; }
+  .sigils-game .heading h1 { font-size: clamp(2.9rem,8.5svh,5rem); margin: 5px 0 10px; }
+  .sigils-game .draw .slot { height: var(--game-card-height); }
+  .sigils-game .draw .card-face { padding: 18px 11px 13px; }
+  .sigils-game .draw .medallion {
+    width: min(100%,clamp(95px,calc(var(--game-card-height) - 175px),200px));
+  }
+  .sigils-game .draw .emblem-name { font-size: clamp(1.2rem,2.65svh,1.7rem); margin-top: 5px; }
+  .sigils-game .draw .rarity { margin-top: 5px; }
+  .sigils-game .draw .meaning { margin-top: 9px; padding-top: 8px; }
+  .sigils-game .actions { margin-top: 17px; }
+  .sigils-game .essence-balance { margin-bottom: 8px; }
+}
+@media (min-width: 1001px) and (min-height: 630px) {
+  .sigils-game .game-controls { display: block; padding: 0; }
+  .sigils-game .game-controls .mode-switch { position: fixed; left: clamp(18px,4vw,56px); bottom: 15px; margin: 0; }
+  .sigils-game #reset-progress { position: fixed; right: clamp(18px,4vw,56px); bottom: 15px; margin: 0; }
+}
+@media (min-width: 761px) and (max-width: 1000px) {
+  .sigils-game { --game-card-height: clamp(255px,calc(100svh - 375px),380px); }
+}
+@media (min-width: 761px) and (max-height: 680px) {
+  .sigils-game .heading { padding-bottom: 12px; }
+  .sigils-game .heading h1 { font-size: clamp(2.45rem,7.5svh,3.6rem); }
+  .sigils-game .actions { margin-top: 11px; }
+  .sigils-game .essence-balance { margin-bottom: 5px; }
+  .sigils-game .topbar { padding-block: 10px; }
+  .sigils-game .draw .meaning { font-size: .74rem; line-height: 1.35; }
+}
