@@ -3110,7 +3110,7 @@ export const seriesTwo = [
     }
   ]
 },
-// Deferred next batches: Trust, Doubt, Courage, Curiosity, Loneliness, Regret, Hunger, Comfort, Wonder, Silence, Echo, Melody, Sleep, Rhythm, Identity, Imagination.
+// The 150th emblem is reserved for a separate collaborative decision.
   {
     id: "language", name: "Language", rarity: "Uncommon", weight: 50,
     colors: ["#528c91", "#add3cc", "#f6e6ba"],
@@ -3642,6 +3642,204 @@ export const seriesTwo = [
       {p:"M58 78 H70 M64 72 V84 M130 78 H142",s:0,w:2.5},
       {p:"M64 61 C60 29 140 29 136 61 M64 60 Q100 34 136 60 M79 64 Q100 48 121 64",s:1,w:2.5},
       {p:"M49 58 Q32 39 54 29 M151 58 Q168 39 146 29",s:2,w:2.5}
+    ]
+  },
+  {
+    id: "trust", name: "Trust", rarity: "Uncommon", weight: 50,
+    colors: ["#6f9896", "#b1d6c7", "#edddad"],
+    description: "The willingness to place something precious in the care of another.",
+    motif: [
+      {p:"M62 82 L82 62 Q98 46 114 62 Q130 78 114 94 L94 114 Q78 130 62 114 Q46 98 62 82Z",s:0,w:13},
+      {p:"M86 106 L106 86 Q122 70 138 86 Q154 102 138 118 L118 138 Q102 154 86 138 Q70 122 86 106Z",s:1,w:13},
+      {p:"M62 82 L82 62 Q98 46 114 62 Q130 78 114 94 L102 106",s:0,w:13},
+      {p:"M65 79 L84 65 Q98 51 111 65 M89 141 Q102 151 116 137 L135 118",s:2,w:2.5},
+      {p:"M100 34 L104 41 L111 45 L104 49 L100 56 L96 49 L89 45 L96 41Z M100 144 L104 151 L111 155 L104 159 L100 166 L96 159 L89 155 L96 151Z",f:2}
+    ]
+  },
+  {
+    id: "doubt", name: "Doubt", rarity: "Uncommon", weight: 50,
+    colors: ["#8d83a4", "#c7b7d1", "#eadbc2"],
+    description: "The hesitation that arises when certainty no longer feels secure.",
+    motif: [
+      {p:"M67 69 C67 42 91 38 109 43 C132 49 139 69 127 85 C117 99 100 100 100 119",s:0,w:15},
+      {p:"M67 69 C67 42 91 38 109 43 C127 48 134 62 129 74",s:1,w:7},
+      {p:"M125 84 C115 98 100 100 100 119",s:1,w:7},
+      {p:"M100 132 L109 141 L100 150 L91 141Z",f:2},
+      {p:"M58 104 L47 113 M142 105 L153 114 M57 128 L48 133 M143 128 L152 133",s:0,w:3}
+    ]
+  },
+  {
+    id: "courage", name: "Courage", rarity: "Uncommon", weight: 50,
+    colors: ["#a55b55", "#e5a477", "#f9e5b2"],
+    description: "The resolve to move forward even while fear remains.",
+    motif: [
+      {p:"M100 37 L148 55 V94 Q148 134 100 160 Q52 134 52 94 V55Z",f:0,s:1,w:4},
+      {p:"M100 47 L138 62 V95 Q138 128 100 149 Q62 128 62 95 V62Z",s:2,w:2.5},
+      {p:"M100 60 C103 81 125 88 125 110 Q125 131 100 139 Q75 131 75 110 Q75 93 91 80 Q88 99 100 101 Q108 83 100 60Z",f:1},
+      {p:"M101 101 Q116 116 100 130 Q84 120 101 101Z",f:2}
+    ]
+  },
+  {
+    id: "curiosity", name: "Curiosity", rarity: "Uncommon", weight: 50,
+    colors: ["#628ea7", "#a5cddc", "#f2d4a4"],
+    description: "The impulse to look a little closer, to ask what lies beyond the familiar.",
+    motif: [
+      {p:"M118 119 L145 146",s:0,w:17},
+      {p:"M118 119 L145 146",s:2,w:8},
+      {p:"M88 43 A45 45 0 1 1 87.99 43Z",f:0,s:1,w:4},
+      {p:"M88 52 A36 36 0 1 1 87.99 52Z",s:1,w:3},
+      {p:"M88 67 L93 82 L108 88 L93 94 L88 109 L83 94 L68 88 L83 82Z",f:2},
+      {p:"M63 70 Q67 61 77 57",s:2,w:3},
+      {p:"M138 51 L141 58 L148 61 L141 64 L138 71 L135 64 L128 61 L135 58Z",f:1}
+    ]
+  },
+  {
+    id: "loneliness", name: "Loneliness", rarity: "Common", weight: 100,
+    colors: ["#646f8a", "#a1adc6", "#e0d9ce"],
+    description: "The ache of distance when companionship is wanted but absent.",
+    motif: [
+      {p:"M40 139 Q100 116 160 139",s:0,w:3},
+      {p:"M100 90 A10 10 0 1 1 99.99 90Z",f:1},
+      {p:"M100 111 Q88 111 87 124 L86 140 H114 L113 124 Q112 111 100 111Z",f:1},
+      {p:"M94 139 L91 154 M106 139 L109 154",s:1,w:4},
+      {p:"M100 47 L104 58 L115 62 L104 66 L100 77 L96 66 L85 62 L96 58Z",f:2},
+      {p:"M59 69 A2 2 0 1 1 58.99 69Z M144 83 A2 2 0 1 1 143.99 83Z",f:0}
+    ]
+  },
+  {
+    id: "regret", name: "Regret", rarity: "Uncommon", weight: 50,
+    colors: ["#986d78", "#d1a3a1", "#e8cbb3"],
+    description: "The wish to return to a moment that can no longer be changed.",
+    motif: [
+      {p:"M132 58 Q157 82 143 118 Q124 155 84 143 Q57 134 53 106",s:0,w:10},
+      {p:"M132 58 Q157 82 143 118 Q124 155 84 143 Q57 134 53 106",s:1,w:4},
+      {p:"M40 111 L52 84 L70 108Z",f:1,s:2,w:2},
+      {p:"M100 42 L119 64 L107 85 L101 66 L89 74 L81 63Z",f:2},
+      {p:"M89 83 L98 72 L104 90 L100 103Z",f:1},
+      {p:"M82 113 L89 119 M112 108 L119 114",s:0,w:3}
+    ]
+  },
+  {
+    id: "hunger", name: "Hunger", rarity: "Common", weight: 100,
+    colors: ["#a38472", "#d7c2a6", "#f0e3c8"],
+    description: "The body's quiet call for nourishment, asking for what it needs to continue.",
+    motif: [
+      {p:"M100 58 A42 42 0 1 1 99.99 58Z",f:0,s:1,w:3},
+      {p:"M100 68 A32 32 0 1 1 99.99 68Z",s:2,w:3},
+      {p:"M44 65 V94 Q44 104 52 104 Q60 104 60 94 V65 M52 65 V139",s:2,w:3.5},
+      {p:"M157 65 Q146 65 146 91 V104 H157 V139",s:2,w:4},
+      {p:"M89 148 H111",s:0,w:3}
+    ]
+  },
+  {
+    id: "comfort", name: "Comfort", rarity: "Common", weight: 100,
+    colors: ["#af836b", "#e8bc8f", "#f7e4bb"],
+    description: "The small warmth that makes the world feel safe enough to rest in.",
+    motif: [
+      {p:"M49 92 L100 49 L151 92 V146 H49Z",f:0,s:1,w:3},
+      {p:"M39 93 L100 41 L161 93",s:2,w:5},
+      {p:"M83 146 V112 Q83 98 100 98 Q117 98 117 112 V146Z",f:1},
+      {p:"M60 99 H76 V115 H60Z M124 99 H140 V115 H124Z",f:2},
+      {p:"M100 116 L103 123 L110 126 L103 129 L100 136 L97 129 L90 126 L97 123Z",f:2},
+      {p:"M43 151 H157",s:1,w:3}
+    ]
+  },
+  {
+    id: "wonder", name: "Wonder", rarity: "Uncommon", weight: 50,
+    colors: ["#7c88b4", "#c0bce6", "#ffe0ad"],
+    description: "The astonishment of encountering something greater or stranger than expected.",
+    motif: [
+      {p:"M64 103 L114 64 L128 82 L78 121Z",f:0,s:1,w:3},
+      {p:"M111 60 L123 51 L138 71 L126 85Z",f:1,s:2,w:2},
+      {p:"M61 104 L72 117 L59 128 L48 115Z",f:1},
+      {p:"M94 108 V128 M94 128 L66 155 M94 128 L122 155 M94 128 V155",s:1,w:4},
+      {p:"M142 33 L146 44 L157 48 L146 52 L142 63 L138 52 L127 48 L138 44Z M104 36 L107 43 L114 46 L107 49 L104 56 L101 49 L94 46 L101 43Z",f:2},
+      {p:"M155 76 L158 81 L163 84 L158 87 L155 92 L152 87 L147 84 L152 81Z",f:1}
+    ]
+  },
+  {
+    id: "silence", name: "Silence", rarity: "Common", weight: 100,
+    colors: ["#788b9a", "#b8c9cf", "#e5dfd7"],
+    description: "The stillness left when sound recedes and no voice fills the space.",
+    motif: [
+      {p:"M39 100 H48 L58 76 L69 123 L80 86 L90 111 L100 95 L110 103 L120 100 H161",s:1,w:4},
+      {p:"M120 100 H161",s:2,w:4},
+      {p:"M60 64 Q100 48 140 64 M60 136 Q100 152 140 136",s:0,w:2},
+      {p:"M39 96 A4 4 0 1 1 38.99 96Z M161 96 A4 4 0 1 1 160.99 96Z",f:2}
+    ]
+  },
+  {
+    id: "echo", name: "Echo", rarity: "Uncommon", weight: 50,
+    colors: ["#6f8ea3", "#a6cad5", "#e1e9d6"],
+    description: "A sound returned by its surroundings, a fading repetition of what came before.",
+    motif: [
+      {p:"M50 92 L58 100 L50 108 L42 100Z",f:2},
+      {p:"M63 65 Q100 100 63 135",s:2,w:5},
+      {p:"M88 72 Q119 100 88 128",s:1,w:4.5},
+      {p:"M112 79 Q134 100 112 121",s:0,w:4},
+      {p:"M132 87 Q145 100 132 113",s:0,w:3},
+      {p:"M153 61 V139",s:1,w:2.5}
+    ]
+  },
+  {
+    id: "melody", name: "Melody", rarity: "Uncommon", weight: 50,
+    colors: ["#9380b6", "#d7b8df", "#f3dcaa"],
+    description: "Notes arranged in succession, giving sound a shape the heart can remember.",
+    motif: [
+      {p:"M40 78 Q100 57 160 78 M40 91 Q100 70 160 91 M40 104 Q100 83 160 104 M40 117 Q100 96 160 117 M40 130 Q100 109 160 130",s:0,w:2.5},
+      {p:"M75 122 V67 M129 109 V54",s:1,w:4},
+      {p:"M75 67 L129 54 V69 L75 82Z",f:1},
+      {p:"M75 120 A13 10 -18 1 1 64 112 Q72 108 75 120Z M129 107 A13 10 -18 1 1 118 99 Q126 95 129 107Z",f:2},
+      {p:"M75 78 L129 65",s:2,w:2}
+    ]
+  },
+  {
+    id: "sleep", name: "Sleep", rarity: "Common", weight: 100,
+    colors: ["#7588ab", "#b7c6da", "#ece0ca"],
+    description: "The recurring rest in which the body grows quiet and restores itself.",
+    motif: [
+      {p:"M45 79 V142 M155 106 V142 M45 131 H155",s:1,w:5},
+      {p:"M48 98 Q48 88 59 88 H78 Q91 88 91 102 V113 H48Z",f:2,s:0,w:2},
+      {p:"M90 102 Q118 91 145 108 Q155 115 155 131 H48 V113 H90Z",f:0,s:1,w:3},
+      {p:"M99 111 Q126 104 145 115",s:1,w:2.5},
+      {p:"M111 42 H137 L111 66 H137 M78 55 H94 L78 71 H94",s:2,w:3.5}
+    ]
+  },
+  {
+    id: "rhythm", name: "Rhythm", rarity: "Uncommon", weight: 50,
+    colors: ["#b4836c", "#e4bc91", "#f1e1bb"],
+    description: "A pattern of recurring beats, carrying movement and sound through time.",
+    motif: [
+      {p:"M59 84 Q100 67 141 84 V132 Q100 151 59 132Z",f:0,s:1,w:3},
+      {p:"M59 84 A41 15 0 1 0 141 84 A41 15 0 1 0 59 84Z",f:2,s:1,w:3},
+      {p:"M61 97 L74 137 L87 98 L100 139 L113 98 L126 137 L139 97",s:1,w:3},
+      {p:"M61 43 L91 78 M139 43 L109 78",s:2,w:5},
+      {p:"M52 39 L61 43 M148 39 L139 43 M98 40 V54 M47 67 L38 61 M153 67 L162 61",s:1,w:3}
+    ]
+  },
+  {
+    id: "identity", name: "Identity", rarity: "Rare", weight: 20,
+    colors: ["#8678b6", "#b8b2da", "#e6d9ef"],
+    description: "The qualities by which a self remains distinct, even as it changes.",
+    motif: [
+      {p:"M48 94 C48 27 151 29 152 94 Q153 123 143 147",s:0,w:4},
+      {p:"M58 110 C45 42 143 31 143 94 Q143 122 133 152",s:1,w:4},
+      {p:"M68 123 C59 99 62 54 100 54 C137 54 137 102 123 151",s:2,w:4},
+      {p:"M78 135 C73 110 65 65 100 66 C129 67 127 109 112 151",s:1,w:4},
+      {p:"M88 145 C82 121 75 77 100 77 C123 77 117 111 102 146",s:0,w:4},
+      {p:"M97 132 Q85 87 100 88 Q113 89 100 119",s:2,w:4}
+    ]
+  },
+  {
+    id: "imagination", name: "Imagination", rarity: "Rare", weight: 20,
+    colors: ["#a581bd", "#d9b4dc", "#f4d9a5"],
+    description: "The mind's power to shape what is absent, impossible, or not yet conceived.",
+    motif: [
+      {p:"M42 114 L89 85 L103 96 L85 138 L77 116Z",f:0,s:1,w:3},
+      {p:"M42 114 L77 116 L103 96 M77 116 L85 138",s:2,w:2},
+      {p:"M89 85 Q76 56 57 47 Q94 47 112 73 Q131 47 153 52 Q141 74 131 87 L148 92 L128 99 Q109 124 85 138 L103 96Z",f:1,s:2,w:3},
+      {p:"M112 73 L103 96 L128 83 M67 53 Q93 64 103 96",s:0,w:2.5},
+      {p:"M146 39 L149 46 L156 49 L149 52 L146 59 L143 52 L136 49 L143 46Z M58 142 L61 148 L67 151 L61 154 L58 160 L55 154 L49 151 L55 148Z",f:2}
     ]
   }
 
