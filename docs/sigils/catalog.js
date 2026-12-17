@@ -2,7 +2,7 @@
 // and distinctive motif. Add entries (or import more catalog modules) without
 // changing the game UI or sampling algorithm. Coordinates use a 200 × 200 field.
 // Motif paths use the browser's Path2D syntax; f = fill palette index, s = stroke.
-import { seriesTwo } from "./catalog-series-02.js?v=sixty-1";
+import { seriesTwo } from "./catalog-series-02.js?v=nameless-1";
 
 export const emblems = [
   {
@@ -115,5 +115,9 @@ export const emblems = [
       {p:"M100 36 V46 M100 154 V164",s:1,w:3}
     ]
   },
-  ...seriesTwo
+  ...seriesTwo,
+  { id: "unclassified", name: "", rarity: "Unclassified", weight: 2,
+    colors: ["#a9a3c6", "#b8d9cf", "#ead5b9"],
+    description: "Every attempt to describe it describes something else.",
+    motif: [], animated: true }
 ];
