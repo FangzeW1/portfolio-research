@@ -3,9 +3,10 @@ export function validateCatalog(catalog) {
   for (const e of catalog) {
     if (!e.id || ids.has(e.id)) throw new Error("Missing or duplicate emblem ID: " + e.id);
     ids.add(e.id);
-    if (!e.name || !e.rarity || !e.description || !Number.isFinite(e.weight) || e.weight <= 0 ||
+    const exception = e.id === "unclassified" && e.name === "" && e.rarity === "Unclassified" && e.animated === true;
+    if ((!e.name && !exception) || !e.rarity || !e.description || !Number.isFinite(e.weight) || e.weight <= 0 ||
       !Array.isArray(e.colors) || e.colors.length < 1 || e.colors.length > 3 ||
-      !e.colors.every(c => /^#[0-9a-f]{6}$/i.test(c)) || !Array.isArray(e.motif) || !e.motif.length ||
+      !e.colors.every(c => /^#[0-9a-f]{6}$/i.test(c)) || !Array.isArray(e.motif) || (!e.motif.length && !exception) ||
       !e.motif.every(m => typeof m.p === "string" && [m.f,m.s].some(i=>Number.isInteger(i)) &&
         [m.f,m.s].every(i=> i == null || (Number.isInteger(i) && i>=0 && i<e.colors.length)))) {
       throw new Error("Invalid emblem: " + e.id);
