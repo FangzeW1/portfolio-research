@@ -3752,10 +3752,10 @@ export const seriesTwo = [
     colors: ["#7c88b4", "#c0bce6", "#ffe0ad"],
     description: "The astonishment of encountering something greater or stranger than expected.",
     motif: [
-      {p:"M64 103 L114 64 L128 82 L78 121Z",f:0,s:1,w:3},
-      {p:"M109 61 L119 53 L136 75 L126 83Z",f:1,s:2,w:2},
-      {p:"M61 104 L72 117 L59 128 L48 115Z",f:1},
-      {p:"M94 108 V128 M94 128 L66 155 M94 128 L122 155 M94 128 V155",s:1,w:4},
+      {p:"M61 108 L117 64 L129 80 L73 124Z",f:0,s:1,w:3},
+      {p:"M113 64 L123 56 L139 76 L129 84Z",f:1,s:2,w:2},
+      {p:"M63 111 L71 121 L60 130 L52 120Z",f:1},
+      {p:"M99 104 V128 M99 128 L71 155 M99 128 L127 155 M99 128 V155",s:1,w:4},
       {p:"M142 33 L146 44 L157 48 L146 52 L142 63 L138 52 L127 48 L138 44Z M104 36 L107 43 L114 46 L107 49 L104 56 L101 49 L94 46 L101 43Z",f:2},
       {p:"M155 76 L158 81 L163 84 L158 87 L155 92 L152 87 L147 84 L152 81Z",f:1}
     ]
