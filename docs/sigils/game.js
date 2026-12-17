@@ -1,6 +1,6 @@
-import { emblems } from "./catalog.js?v=sixty-1";
-import { paint } from "./emblem-art.js?v=sixty-1";
-import { createCollection, DISCOVERY_COST } from "./collection-store.js?v=sixty-1";
+import { emblems } from "./catalog.js?v=nameless-1";
+import { paint } from "./emblem-art.js?v=nameless-1";
+import { createCollection, DISCOVERY_COST } from "./collection-store.js?v=nameless-1";
 import { drawEmblems, validateCatalog } from "./draw.js";
 
 validateCatalog(emblems);
@@ -114,6 +114,7 @@ function makeCard(emblem, i, animate = true, restore = false) {
   const canvas = document.createElement("canvas"); canvas.width=440;canvas.height=440;canvas.setAttribute("aria-hidden","true");
   medallion.append(canvas);
   const name = document.createElement("span");name.className="emblem-name";name.textContent=emblem.name;
+  if(emblem.animated) name.classList.add("nameless");
   const rarity=document.createElement("span");rarity.className="rarity";rarity.dataset.tier=emblem.rarity;rarity.textContent=emblem.rarity;
   const meaning = document.createElement("span");meaning.className="meaning";meaning.id="meaning-"+i;meaning.textContent=emblem.description;
   const reward=document.createElement("span");reward.className="draw-reward";reward.hidden=true;
@@ -127,7 +128,7 @@ function makeCard(emblem, i, animate = true, restore = false) {
     reward.dataset.kind=result?.isNew?"new":"duplicate";
     reward.hidden=!result;
     front.removeAttribute("aria-hidden");
-    card.setAttribute("aria-label",emblem.name+", "+emblem.rarity+(result?", "+rewardText(result):""));
+    card.setAttribute("aria-label",(emblem.name || "Unnamed emblem")+", "+emblem.rarity+(result?", "+rewardText(result):""));
     card.setAttribute("aria-describedby",meaning.id);
     if(mode==="flip"){
       card.setAttribute("aria-expanded","true");
@@ -147,7 +148,7 @@ function makeCard(emblem, i, animate = true, restore = false) {
       const result=claimPosition(i);
       showFace(result);
       const count=tray.querySelectorAll(".is-flipped").length;
-      announcement.textContent="Revealed "+count+" of "+hand.length+": "+emblem.name+" ("+emblem.rarity+"). "+rewardText(result)+".";
+      announcement.textContent="Revealed "+count+" of "+hand.length+": "+(emblem.name || "Unnamed emblem")+" ("+emblem.rarity+"). "+rewardText(result)+".";
       if(count===hand.length) hint.textContent="All four revealed. Draw again whenever you're ready.";
       return;
     }
@@ -181,7 +182,7 @@ function renderHand(animate,restore=false) {
     const count=restore?results.filter(Boolean).length:0;
     announcement.textContent=count?"Resumed Discovery draw: "+count+" of four revealed.":"Four face-down emblems ready to reveal.";
   } else {
-    announcement.textContent="Drawn: "+hand.map((e,i)=>e.name+" ("+e.rarity+", "+rewardText(results[i])+")").join(", ")+".";
+    announcement.textContent="Drawn: "+hand.map((e,i)=>(e.name || "Unnamed emblem")+" ("+e.rarity+", "+rewardText(results[i])+")").join(", ")+".";
   }
 }
 function summonFour() {
