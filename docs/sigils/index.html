@@ -6,8 +6,8 @@
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#10151b">
   <title>Sigils</title>
-  <link rel="stylesheet" href="sigils.css?v=uniform-cards">
-  <script type="module" src="game.js"></script>
+  <link rel="stylesheet" href="sigils.css?v=flip-mode">
+  <script type="module" src="game.js?v=flip-mode"></script>
 </head>
 <body>
   <header class="topbar">
@@ -29,10 +29,17 @@
       </div>
       <div class="actions">
         <button id="summon" type="button"><span aria-hidden="true">✦</span> Draw four emblems</button>
-        <p class="hint">Hover, focus, or tap an emblem to reveal its meaning.</p>
+        <p class="hint" id="mode-hint">Draw four cards, then click each to reveal its emblem.</p>
         <p class="sr-only" id="announcement" role="status" aria-live="polite"></p>
       </div>
     </section>
   </main>
+  <fieldset class="mode-switch" aria-label="Draw mode">
+    <legend>Draw mode</legend>
+    <div class="mode-options">
+      <label><input type="radio" name="draw-mode" value="flip" checked><span>Flip</span></label>
+      <label><input type="radio" name="draw-mode" value="instant"><span>Instant</span></label>
+    </div>
+  </fieldset>
 </body>
 </html>
