@@ -3110,7 +3110,7 @@ export const seriesTwo = [
     }
   ]
 },
-// Deferred concept for a future batch: Manifestation.
+// Deferred next batches: Trust, Doubt, Courage, Curiosity, Loneliness, Regret, Hunger, Comfort, Wonder, Silence, Echo, Melody, Sleep, Rhythm, Identity, Imagination.
   {
     id: "language", name: "Language", rarity: "Uncommon", weight: 50,
     colors: ["#528c91", "#add3cc", "#f6e6ba"],
@@ -3509,6 +3509,139 @@ export const seriesTwo = [
       {p:"M48 143 Q100 130 152 143 V153 H48Z",f:0,s:1,w:3},
       {p:"M43 156 H157",s:2,w:4},
       {p:"M60 122 L51 114 M71 116 L68 105 M44 133 L34 130",s:2,w:3}
+    ]
+  },
+  {
+    id: "rain", name: "Rain", rarity: "Common", weight: 100,
+    colors: ["#5687ac", "#99cde1", "#e2f4f6"],
+    description: "Water returning from the sky, renewing the earth one drop at a time.",
+    motif: [
+      {p:"M44 85 Q49 48 100 48 Q151 48 156 85 Q137 74 118 85 Q100 74 82 85 Q63 74 44 85Z",f:0,s:1,w:3},
+      {p:"M100 48 V39 M100 79 V139 Q100 151 112 151 Q124 151 124 139",s:2,w:4},
+      {p:"M100 48 Q78 53 82 85 M100 48 Q122 53 118 85",s:1,w:2.5},
+      {p:"M59 103 L51 117 M80 101 L72 115 M145 103 L137 117 M61 130 L53 144 M143 130 L135 144",s:1,w:5},
+      {p:"M46 155 H77 M125 155 H154",s:0,w:3}
+    ]
+  },
+  {
+    id: "snow", name: "Snow", rarity: "Common", weight: 100,
+    colors: ["#789bb8", "#c7dce8", "#f4faf7"],
+    description: "Countless frozen flakes falling softly, redrawing the world beneath a quiet white blanket.",
+    motif: [
+      {p:"M42 133 Q68 109 97 129 Q129 107 158 129 L150 146 H50Z",f:0},
+      {p:"M42 133 Q68 109 97 129 Q129 107 158 129 L153 138 Q130 121 98 140 Q69 122 47 140Z",f:2},
+      {p:"M100 43 V71 M88 50 L112 64 M88 64 L112 50 M100 48 L96 44 M100 48 L104 44 M100 66 L96 70 M100 66 L104 70",s:2,w:2.5},
+      {p:"M65 78 V98 M56 83 L74 93 M56 93 L74 83 M136 75 V95 M127 80 L145 90 M127 90 L145 80",s:1,w:2.5},
+      {p:"M80 43 A3 3 0 1 1 79.99 43Z M122 44 A3 3 0 1 1 121.99 44Z M96 105 A3 3 0 1 1 95.99 105Z M151 107 A2.5 2.5 0 1 1 150.99 107Z M49 105 A2.5 2.5 0 1 1 48.99 105Z",f:2}
+    ]
+  },
+  {
+    id: "fog", name: "Fog", rarity: "Common", weight: 100,
+    colors: ["#72888a", "#b3cbca", "#e0e7dc"],
+    description: "A veil of suspended droplets, softening the distance between what is seen and what is hidden.",
+    motif: [
+      {p:"M63 48 L41 93 H56 L37 116 H89 L70 93 H85Z M127 46 L105 97 H119 L101 119 H153 L135 97 H149Z",f:0},
+      {p:"M48 81 Q73 73 101 82 T152 82 M40 103 Q72 112 100 103 T160 103 M44 126 Q75 117 103 126 T156 126 M62 144 Q99 135 138 144",s:1,w:7},
+      {p:"M49 79 Q73 71 101 80 T150 80 M45 101 Q72 110 100 101 T155 101 M67 142 Q99 133 133 142",s:2,w:2}
+    ]
+  },
+  {
+    id: "smoke", name: "Smoke", rarity: "Common", weight: 100,
+    colors: ["#686a79", "#a5a7b2", "#ded9d6"],
+    description: "The drifting trace of burning, carrying the remnants of what was changed.",
+    motif: [
+      {p:"M86 157 C48 138 68 113 102 102 C136 89 127 76 97 72 C55 67 63 43 91 36 C76 56 117 51 138 70 C160 96 119 113 100 126 C79 139 92 149 106 155Z",f:0},
+      {p:"M89 150 C67 132 86 118 112 106 C150 89 145 70 114 62 Q85 56 91 36 C74 56 100 64 112 67 C140 74 142 92 109 104 C75 117 68 139 89 150Z",f:1},
+      {p:"M98 152 Q79 137 109 124 C141 111 153 100 151 82 M65 73 Q44 58 59 42",s:2,w:2.5},
+      {p:"M75 162 H117",s:1,w:2}
+    ]
+  },
+  {
+    id: "cloud", name: "Cloud", rarity: "Common", weight: 100,
+    colors: ["#829ebd", "#c1d9e7", "#eff5f3"],
+    description: "A wandering mass of droplets, holding a piece of the sky in temporary form.",
+    motif: [
+      {p:"M61 119 Q42 119 43 100 Q43 84 60 80 Q61 58 83 58 Q98 39 118 52 Q132 60 133 78 Q157 80 156 101 Q156 121 137 122 H61Z",f:0,s:1,w:3},
+      {p:"M61 111 Q50 110 50 100 Q50 88 66 87 Q66 65 86 65 Q98 47 115 59 Q129 66 127 85 Q149 85 149 100 Q149 112 136 114 H61Z",f:1},
+      {p:"M74 86 Q74 72 89 70 M97 61 Q110 55 118 67",s:2,w:4},
+      {p:"M58 136 H142 M78 146 H122",s:0,w:3}
+    ]
+  },
+  {
+    id: "salt", name: "Salt", rarity: "Common", weight: 100,
+    colors: ["#899ca4", "#dce6dc", "#f8efd8"],
+    description: "A mineral of sea and earth, preserving and seasoning with the sharpness of tiny grains.",
+    motif: [
+      {p:"M82 40 H118 Q126 40 128 51 L130 61 H70 L72 51 Q74 40 82 40Z",f:0,s:1,w:3},
+      {p:"M74 61 H126 L137 137 Q139 151 125 151 H75 Q61 151 63 137Z",f:0,s:1,w:3},
+      {p:"M75 111 Q100 103 125 111 L130 139 Q131 145 124 145 H76 Q69 145 70 139Z",f:1},
+      {p:"M84 49 H86 M99 49 H101 M114 49 H116",s:2,w:4},
+      {p:"M80 75 L75 101 M84 121 L88 125 M114 118 L119 123 M102 132 L106 136",s:2,w:2.5},
+      {p:"M49 144 L55 150 L49 156 L43 150Z M151 144 L157 150 L151 156 L145 150Z",f:2}
+    ]
+  },
+  {
+    id: "ink", name: "Ink", rarity: "Common", weight: 100,
+    colors: ["#69617f", "#aca2c4", "#ead9bd"],
+    description: "A lasting trace of thought, flowing from a point into words, marks, and forms.",
+    motif: [
+      {p:"M100 38 L133 76 L121 103 L100 137 L79 103 L67 76Z",f:0,s:1,w:3},
+      {p:"M100 38 L100 137 L79 103 L67 76Z",f:1},
+      {p:"M100 79 A7 7 0 1 1 99.99 79Z",f:2},
+      {p:"M100 86 V135 M73 76 H127",s:2,w:3},
+      {p:"M100 138 Q89 150 92 154 A8 8 0 0 0 108 154 Q111 150 100 138Z",f:1},
+      {p:"M67 160 Q100 151 133 160 Q100 171 67 160Z",f:0,s:1,w:2}
+    ]
+  },
+  {
+    id: "paper", name: "Paper", rarity: "Common", weight: 100,
+    colors: ["#b4a78a", "#eee1c1", "#a0b1ae"],
+    description: "A thin, quiet surface upon which thoughts and histories can take form.",
+    motif: [
+      {p:"M62 43 H121 L143 65 V150 H62Z",f:1,s:0,w:3.5},
+      {p:"M121 43 V65 H143Z",f:0},
+      {p:"M76 80 H129 M76 93 H129 M76 106 H116",s:0,w:3},
+      {p:"M62 137 Q85 137 85 150 H62Z",f:2},
+      {p:"M44 57 V157 Q44 164 51 164 H129",s:2,w:3}
+    ]
+  },
+  {
+    id: "steam", name: "Steam", rarity: "Uncommon", weight: 50,
+    colors: ["#8dabb2", "#d0e4e3", "#d6b99d"],
+    description: "Water escaping into vapor as warmth loosens its hold on liquid form.",
+    motif: [
+      {p:"M51 109 H137 V126 Q137 151 94 151 Q51 151 51 126Z",f:0,s:1,w:3},
+      {p:"M137 113 Q158 111 158 126 Q158 140 136 139",s:1,w:5},
+      {p:"M46 155 H145",s:2,w:4},
+      {p:"M78 97 C55 78 101 69 78 48 M102 97 C79 78 125 69 102 43 M126 97 C103 78 149 69 126 48",s:1,w:5},
+      {p:"M60 114 H128",s:2,w:2}
+    ]
+  },
+  {
+    id: "rust", name: "Rust", rarity: "Uncommon", weight: 50,
+    colors: ["#825449", "#c5845c", "#e3bea0"],
+    description: "The slow transformation of iron as air and moisture leave their mark upon it.",
+    motif: [
+      ...Array.from({length:8},(_,i)=>({p:"M91 38 H109 L113 54 H87Z",f:0,r:i*45})),
+      {p:"M100 49 A51 51 0 1 1 99.99 49Z",f:0,s:1,w:3},
+      {p:"M100 64 A36 36 0 1 1 99.99 64Z",s:1,w:5},
+      {p:"M100 81 A19 19 0 1 1 99.99 81Z",s:2,w:4},
+      {p:"M73 57 L89 62 L83 75 L64 83 L56 73Z M125 87 L139 83 L149 98 L140 112 L126 105Z M75 121 L90 118 L94 132 L84 145 L68 136Z",f:1},
+      {p:"M72 64 L83 68 M135 94 L140 99 M78 133 L85 128 M114 53 L119 58 M115 143 L121 138",s:2,w:2.5}
+    ]
+  },
+  {
+    id: "magnetism", name: "Magnetism", rarity: "Epic", weight: 12,
+    colors: ["#717fab", "#b0dce1", "#e8a5a4"],
+    description: "An unseen field that draws opposing poles together and turns like poles apart.",
+    motif: [
+      {p:"M64 77 V113 A36 36 0 0 0 136 113 V77",s:0,w:24},
+      {p:"M64 77 V113 A36 36 0 0 0 136 113 V77",s:1,w:13},
+      {p:"M52 67 H76 V90 H52Z",f:2,s:1,w:2},
+      {p:"M124 67 H148 V90 H124Z",f:1,s:0,w:2},
+      {p:"M58 78 H70 M64 72 V84 M130 78 H142",s:0,w:2.5},
+      {p:"M64 61 C60 29 140 29 136 61 M64 60 Q100 34 136 60 M79 64 Q100 48 121 64",s:1,w:2.5},
+      {p:"M49 58 Q32 39 54 29 M151 58 Q168 39 146 29",s:2,w:2.5}
     ]
   }
 
