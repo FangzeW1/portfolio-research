@@ -3109,5 +3109,103 @@ export const seriesTwo = [
       "f": 2
     }
   ]
-}
+},
+// Deferred concepts for a future batch: Strength, Plastic, Justice, Beauty.
+// The 100th emblem is reserved for a separate collaborative decision.
+  {
+    id: "language", name: "Language", rarity: "Rare", weight: 20,
+    colors: ["#528c91", "#add3cc", "#f6e6ba"],
+    description: "Through sounds and symbols, one mind reaches across the silence to another.",
+    motif: [
+      {p:"M92 78 H139 Q154 78 154 93 V121 Q154 135 139 135 H125 L134 153 L106 135 H92 Q77 135 77 120 V93 Q77 78 92 78Z",f:0,s:1,w:3},
+      {p:"M104 104 H137 M111 115 H137",s:2,w:3},
+      {p:"M57 47 H113 Q130 47 130 64 V89 Q130 106 113 106 H78 L55 124 L61 106 H57 Q42 106 42 89 V64 Q42 47 57 47Z",f:1,s:2,w:3},
+      {p:"M59 89 L69 63 L79 89 M63 80 H75 M88 66 H110 M99 61 V91 M91 73 Q94 84 110 91 M107 73 Q103 84 88 91",s:0,w:3.5}
+    ]
+  },
+  {
+    id: "stardust", name: "Stardust", rarity: "Rare", weight: 20,
+    colors: ["#c38a62", "#edbd8b", "#fff1c9"],
+    description: "The scattered remnants of ancient stars, woven into all that lives.",
+    motif: [
+      {p:"M42 137 Q76 145 108 115 Q141 85 156 55 Q146 99 112 129 Q73 159 42 137Z",f:0},
+      {p:"M42 137 Q81 139 113 110 Q139 87 156 55",s:1,w:2.5},
+      {p:"M98 50 L103 70 L123 75 L103 80 L98 100 L93 80 L73 75 L93 70Z",f:2},
+      {p:"M145 83 L149 94 L160 98 L149 102 L145 113 L141 102 L130 98 L141 94Z M64 112 L68 123 L79 127 L68 131 L64 142 L60 131 L49 127 L60 123Z",f:2},
+      {p:"M57 77 L60 84 L67 87 L60 90 L57 97 L54 90 L47 87 L54 84Z M119 132 L123 140 L131 144 L123 148 L119 156 L115 148 L107 144 L115 140Z",f:1},
+      {p:"M128 48 A3 3 0 1 1 127.99 48Z M42 109 A3 3 0 1 1 41.99 109Z M81 107 A3 3 0 1 1 80.99 107Z M120 91 A2.5 2.5 0 1 1 119.99 91Z M90 144 A3 3 0 1 1 89.99 144Z M150 124 A2.5 2.5 0 1 1 149.99 124Z M71 57 A2.5 2.5 0 1 1 70.99 57Z",f:1},
+      {p:"M84 91 L88 95 L84 99 L80 95Z M134 68 L137 71 L134 74 L131 71Z M71 151 L74 154 L71 157 L68 154Z M104 119 L107 122 L104 125 L101 122Z",f:2}
+    ]
+  },
+  {
+    id: "faith", name: "Faith", rarity: "Epic", weight: 12,
+    colors: ["#9b82ad", "#e1b989", "#fff1c8"],
+    description: "To reach toward a light unseen, and trust that the darkness is not all there is.",
+    motif: [
+      {p:"M100 35 L106 57 L128 63 L106 69 L100 91 L94 69 L72 63 L94 57Z",f:2},
+      {p:"M100 27 V19 M70 39 L64 33 M130 39 L136 33 M63 63 H54 M137 63 H146",s:1,w:3},
+      {p:"M74 151 L59 135 Q47 123 49 110 L56 84 Q58 78 64 80 Q70 82 68 89 L64 110 L77 120 L73 104 Q72 98 78 97 Q83 97 86 105 L94 124 Q99 138 89 151Z",f:0,s:1,w:3},
+      {p:"M126 151 L141 135 Q153 123 151 110 L144 84 Q142 78 136 80 Q130 82 132 89 L136 110 L123 120 L127 104 Q128 98 122 97 Q117 97 114 105 L106 124 Q101 138 111 151Z",f:0,s:1,w:3},
+      {p:"M64 110 Q62 122 80 134 M136 110 Q138 122 120 134 M74 151 L89 151 M111 151 H126",s:2,w:3}
+    ]
+  },
+  {
+    id: "energy", name: "Energy", rarity: "Mythic", weight: 8,
+    colors: ["#418eaa", "#83e0dc", "#fff4bd"],
+    description: "The unseen capacity for change, pulsing through everything that moves and lives.",
+    motif: [
+      {p:"M50 61 Q80 35 112 46 Q147 57 153 93 M150 139 Q120 165 88 154 Q53 143 47 107",s:0,w:5},
+      {p:"M64 73 Q85 53 109 60 Q135 68 141 91 M136 127 Q115 147 91 140 Q65 132 59 109",s:1,w:5},
+      {p:"M39 100 H65 L80 76 L93 121 L108 83 L121 100 H161",s:2,w:4},
+      {p:"M100 78 L107 93 L122 100 L107 107 L100 122 L93 107 L78 100 L93 93Z",f:0,s:1,w:3},
+      {p:"M100 90 L103 97 L110 100 L103 103 L100 110 L97 103 L90 100 L97 97Z",f:2},
+      {p:"M46 54 L42 44 M153 146 L158 156 M152 54 L158 45 M48 146 L42 155",s:1,w:3}
+    ]
+  },
+  {
+    id: "schadenfreude", name: "Schadenfreude", rarity: "Rare", weight: 20,
+    colors: ["#825776", "#c1849b", "#f5d8ac"],
+    description: "A smile born not of one's own good fortune, but of another's misfortune.",
+    motif: [
+      {p:"M94 94 Q129 101 154 80 L153 116 Q150 146 127 157 Q104 151 94 128Z",f:0,s:1,w:3},
+      {p:"M111 117 Q115 111 120 116 M134 112 Q139 104 144 108 M115 140 Q127 126 139 135",s:2,w:3.5},
+      {p:"M141 117 Q136 124 137 128 A4 4 0 0 0 145 128 Q145 124 141 117Z",f:2},
+      {p:"M44 50 Q85 64 125 42 L122 79 Q116 108 89 121 Q60 114 50 90Z",f:1,s:2,w:3},
+      {p:"M61 75 Q69 66 77 76 M95 69 Q104 57 111 65",s:0,w:4},
+      {p:"M67 87 Q87 101 109 79 Q102 104 87 107 Q74 106 67 87Z",f:0},
+      {p:"M75 91 Q87 96 103 86",s:2,w:2.5}
+    ]
+  },
+  {
+    id: "pareidolia", name: "Pareidolia", rarity: "Rare", weight: 20,
+    colors: ["#797f85", "#afb6a5", "#e7d5b4"],
+    description: "The familiar found in the accidental, as the mind gives meaning to things that have none.",
+    motif: [
+      {p:"M49 66 L59 50 L79 45 L91 59 L84 77 L62 82 L47 77Z",f:0,s:1,w:2},
+      {p:"M112 54 L135 48 L152 62 L148 80 L126 83 L108 70Z",f:0,s:1,w:2},
+      {p:"M57 62 L77 54 L84 61 L65 69Z M120 61 L135 55 L144 64 L126 71Z",f:2},
+      {p:"M95 79 L107 91 L113 111 L91 116 L83 105Z",f:1},
+      {p:"M95 79 L91 103 L83 105Z",f:2},
+      {p:"M48 121 L68 126 L83 138 L77 147 L61 144 L46 135Z M87 141 L103 137 L120 140 L124 150 L105 155 L88 151Z M129 137 L143 125 L156 117 L160 132 L145 146 L130 148Z",f:0,s:1,w:2},
+      {p:"M50 93 L58 89 L67 94 L63 102 L53 103Z M138 94 L149 89 L158 97 L150 105 L139 103Z M73 111 L79 114 L76 120 L69 117Z",f:1}
+    ]
+  },
+  {
+    id: "liminality", name: "Liminality", rarity: "Epic", weight: 12,
+    colors: ["#818ab3", "#d9b7c7", "#f7e2c3"],
+    description: "Neither here nor there, the quiet uncertainty of a threshold between what was and what will be.",
+    motif: [
+      {p:"M39 62 L77 75 V136 L39 151Z",f:0},
+      {p:"M161 62 L123 75 V136 L161 151Z",f:1},
+      {p:"M39 151 L77 136 H123 L161 151 L139 160 H61Z",f:0},
+      {p:"M77 136 V47 H123 V136",s:2,w:5},
+      {p:"M84 132 V54 H116 V132Z",f:0},
+      {p:"M84 54 H116 V96 H84Z",f:1},
+      {p:"M84 100 Q100 88 116 101 V113 H84Z",f:2},
+      {p:"M84 113 H116 V132 H84Z",f:1},
+      {p:"M77 136 L54 154 M123 136 L146 154 M89 136 L80 159 M111 136 L120 159",s:2,w:2},
+      {p:"M39 62 L77 75 M123 75 L161 62",s:1,w:2}
+    ]
+  }
+
 ];
