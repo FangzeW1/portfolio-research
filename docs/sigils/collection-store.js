@@ -17,7 +17,7 @@ export function createCollection(catalog, storage = browserStorage()) {
   const known = new Map(catalog.map(e=>[e.id,e]));
   const remembered = new Set();
   let persistent = Boolean(storage);
-  let essence=0, sequence=0, pending=null;
+  let essence=0, sequence=0, generation=0, pending=null;
 
   function mergeIds(ids) {
     if (Array.isArray(ids)) for (const id of ids) if(typeof id==="string") remembered.add(id);
@@ -32,20 +32,26 @@ export function createCollection(catalog, storage = browserStorage()) {
   function refresh() {
     if (!persistent) return;
     try {
-      mergeIds(decode(storage.getItem(COLLECTION_KEY),[]));
       const saved=decode(storage.getItem(PROGRESS_KEY),null);
       if(saved&&typeof saved==="object"){
+        const savedGeneration=safeBalance(saved.generation);
+        if(savedGeneration!==generation){
+          // A reset in another tab must discard, not merge, our old IDs.
+          remembered.clear();
+          generation=savedGeneration;
+        }
+        if(generation===0) mergeIds(decode(storage.getItem(COLLECTION_KEY),[]));
         mergeIds(saved.ids);
         essence=safeBalance(saved.essence);
         sequence=safeBalance(saved.sequence);
         pending=validPending(saved.pending)?saved.pending:null;
-      }
+      } else if(generation===0) mergeIds(decode(storage.getItem(COLLECTION_KEY),[]));
     } catch { persistent=false; }
   }
   function save() {
     if(!persistent) return;
     try {
-      storage.setItem(PROGRESS_KEY,JSON.stringify({ids:[...remembered],essence,sequence,pending}));
+      storage.setItem(PROGRESS_KEY,JSON.stringify({ids:[...remembered],essence,sequence,generation,pending}));
     } catch { persistent=false; }
   }
   function snapshotPending() {
@@ -102,9 +108,20 @@ export function createCollection(catalog, storage = browserStorage()) {
     save();
     return outcome;
   }
+  function reset(){
+    refresh();
+    remembered.clear();
+    essence=0;
+    pending=null;
+    generation++;
+    // Keep sequence monotonic so stale paid-hand IDs can never be reused.
+    save();
+    if(persistent){try{storage.setItem(COLLECTION_KEY,"[]");}catch{persistent=false;}}
+  }
   refresh();
   return {
-    ids,discover,reveal,startDiscovery,revealDiscovery,
+    ids,discover,reveal,startDiscovery,revealDiscovery,reset,
+    get generation(){refresh();return generation;},
     get balance(){refresh();return essence;},
     get pendingDiscovery(){refresh();return snapshotPending();},
     get persistent(){return persistent;}

@@ -1,6 +1,6 @@
 import { emblems } from "./catalog.js?v=collection-1";
 import { paint } from "./emblem-art.js";
-import { createCollection, DISCOVERY_COST } from "./collection-store.js?v=essence-1";
+import { createCollection, DISCOVERY_COST } from "./collection-store.js?v=reset-1";
 import { drawEmblems, validateCatalog } from "./draw.js";
 
 validateCatalog(emblems);
@@ -10,11 +10,16 @@ const discoverySummon = document.querySelector("#discovery-summon");
 const essenceCount = document.querySelector("#essence-count");
 const discoveryCost = document.querySelector("#discovery-cost");
 const discoveryHint = document.querySelector("#discovery-hint");
+const resetButton = document.querySelector("#reset-progress");
+const resetDialog = document.querySelector("#reset-dialog");
+const resetCancel = document.querySelector("#reset-cancel");
+const resetConfirm = document.querySelector("#reset-confirm");
 const byId = new Map(emblems.map(e=>[e.id,e]));
 const announcement = document.querySelector("#announcement");
 const collectionCount = document.querySelector("#collection-count");
 const collectionWarning = document.querySelector("#collection-warning");
 const collection = createCollection(emblems);
+let observedGeneration=collection.generation;
 const hint = document.querySelector("#mode-hint");
 const modeInputs = [...document.querySelectorAll('input[name="draw-mode"]')];
 let mode = "flip";
@@ -51,6 +56,27 @@ function refreshCollectionCount() {
       ? "Collection complete! Keep earning essence for future emblems."
       : "Duplicates earn essence. Discovery draws guarantee at least one new emblem.";
   collectionWarning.hidden=collection.persistent;
+}
+
+function clearHand(){
+  hand=[];results=[];discoveryId=null;isDiscovery=false;
+  tray.replaceChildren(...Array.from({length:4},()=>{
+    const slot=document.createElement("div");slot.className="slot placeholder";
+    const medallion=document.createElement("div");medallion.className="empty-medallion";medallion.setAttribute("aria-hidden","true");
+    const star=document.createElement("span");star.textContent="✧";
+    medallion.append(star);slot.append(medallion);
+    return slot;
+  }));
+  updateModeUI();
+  refreshCollectionCount();
+  announcement.textContent="Progress reset.";
+}
+function syncReset(){
+  const generation=collection.generation;
+  if(generation===observedGeneration) return false;
+  observedGeneration=generation;
+  clearHand();
+  return true;
 }
 
 function claimPosition(i) {
@@ -115,6 +141,7 @@ function makeCard(emblem, i, animate = true, restore = false) {
     showFace(results[i]);
   }
   card.addEventListener("click",()=>{
+    if(syncReset()) return;
     if(mode==="flip"){
       if(card.classList.contains("is-flipped")) return;
       const result=claimPosition(i);
@@ -158,6 +185,7 @@ function renderHand(animate,restore=false) {
   }
 }
 function summonFour() {
+  syncReset();
   if(restoreRequired()) return;
   isDiscovery=false;discoveryId=null;
   hand=drawEmblems(emblems,4);
@@ -173,6 +201,7 @@ function restoreRequired(){
   return false;
 }
 function summonDiscovery() {
+  syncReset();
   if(restoreRequired()) return;
   const pending=collection.startDiscovery();
   if(!pending){refreshCollectionCount();return;}
@@ -184,13 +213,24 @@ modeInputs.forEach(input=>input.addEventListener("change",()=>{
   if(!input.checked || input.value===mode) return;
   mode=input.value;
   try { localStorage.setItem("sigils-draw-mode",mode); } catch {}
+  syncReset();
   if(hand.length) renderHand(false); else updateModeUI();
 }));
 if(restorePending()) renderHand(false,true); else {updateModeUI();refreshCollectionCount();}
 summon.addEventListener("click",summonFour);
 discoverySummon.addEventListener("click",summonDiscovery);
+resetButton.addEventListener("click",()=>resetDialog.showModal());
+resetCancel.addEventListener("click",()=>resetDialog.close());
+resetConfirm.addEventListener("click",()=>{
+  collection.reset();
+  observedGeneration=collection.generation;
+  clearHand();
+  resetDialog.close();
+});
+resetDialog.addEventListener("close",()=>resetButton.focus());
 // Refresh the balance and restore a paid hand started in another open tab.
 if(typeof window!=="undefined") window.addEventListener("storage",()=>{
+  if(syncReset()) return;
   if(!paidHandIncomplete() && restorePending()) renderHand(false,true);
   else refreshCollectionCount();
 });

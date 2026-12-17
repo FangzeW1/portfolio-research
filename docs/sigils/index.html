@@ -6,8 +6,8 @@
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#10151b">
   <title>Sigils</title>
-  <link rel="stylesheet" href="sigils.css?v=essence-1">
-  <script type="module" src="game.js?v=essence-1"></script>
+  <link rel="stylesheet" href="sigils.css?v=reset-1">
+  <script type="module" src="game.js?v=reset-1"></script>
 </head>
 <body>
   <header class="topbar">
@@ -40,6 +40,7 @@
       </div>
     </section>
   </main>
+  <footer class="game-controls">
   <fieldset class="mode-switch" aria-label="Draw mode">
     <legend>Draw mode</legend>
     <div class="mode-options">
@@ -47,5 +48,15 @@
       <label><input type="radio" name="draw-mode" value="instant"><span>Instant</span></label>
     </div>
   </fieldset>
+    <button id="reset-progress" type="button">Reset progress</button>
+  </footer>
+  <dialog id="reset-dialog" aria-labelledby="reset-title" aria-describedby="reset-description">
+    <h2 id="reset-title">Are you sure?</h2>
+    <p id="reset-description">This permanently erases all your discovered emblems, essence, and unfinished draws on this browser. Your draw-mode preference will stay the same. This cannot be undone.</p>
+    <div class="reset-dialog-actions">
+      <button id="reset-cancel" type="button" autofocus>Cancel</button>
+      <button id="reset-confirm" type="button">Reset progress</button>
+    </div>
+  </dialog>
 </body>
 </html>

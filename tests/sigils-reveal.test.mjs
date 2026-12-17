@@ -29,19 +29,22 @@ class Element {
   getContext(){return null;}
   getBoundingClientRect(){return {top:200};}
   focus(){}
+  showModal(){this.open=true;}
+  close(){this.open=false;this.emit('close');}
 }
 function fixture(savedMode, progress=null, legacy=null){
   const tray=new Element(), summon=new Element(), announcement=new Element(), hint=new Element();
   const flip=new Element(), instant=new Element(), collectionCount=new Element(), collectionWarning=new Element();
   const discovery=new Element(), essenceCount=new Element(), discoveryCost=new Element(), discoveryHint=new Element();
+  const reset=new Element(), resetDialog=new Element(), resetCancel=new Element(), resetConfirm=new Element();
   flip.value="flip";instant.value="instant";
-  const fields={"#draw":tray,"#summon":summon,"#announcement":announcement,"#mode-hint":hint,"#collection-count":collectionCount,"#collection-warning":collectionWarning,"#discovery-summon":discovery,"#essence-count":essenceCount,"#discovery-cost":discoveryCost,"#discovery-hint":discoveryHint};
+  const fields={"#draw":tray,"#summon":summon,"#announcement":announcement,"#mode-hint":hint,"#collection-count":collectionCount,"#collection-warning":collectionWarning,"#discovery-summon":discovery,"#essence-count":essenceCount,"#discovery-cost":discoveryCost,"#discovery-hint":discoveryHint,"#reset-progress":reset,"#reset-dialog":resetDialog,"#reset-cancel":resetCancel,"#reset-confirm":resetConfirm};
   const storage=new Map(savedMode?[["sigils-draw-mode",savedMode]]:[]);
   if(progress) storage.set(PROGRESS_KEY,JSON.stringify(progress));
   if(legacy) storage.set(COLLECTION_KEY,JSON.stringify(legacy));
   globalThis.localStorage={getItem:key=>storage.get(key),setItem:(key,value)=>storage.set(key,value)};
   globalThis.document={querySelector:s=>fields[s],querySelectorAll:()=>[flip,instant],createElement:()=>new Element()};
-  return {tray,summon,announcement,hint,flip,instant,storage,collectionCount,collectionWarning,discovery,essenceCount,discoveryCost,discoveryHint};
+  return {tray,summon,announcement,hint,flip,instant,storage,collectionCount,collectionWarning,discovery,essenceCount,discoveryCost,discoveryHint,reset,resetDialog,resetCancel,resetConfirm};
 }
 const names=tray=>tray.children.map(card=>card.querySelectorAll(".emblem-name")[0].textContent);
 
@@ -226,4 +229,33 @@ test("instant Discovery draws spend essence, reveal and collect all four immedia
   assert.equal(f.tray.querySelectorAll(".is-flipped").length,4);
   assert.equal(f.summon.disabled,false);
   assert.equal(f.discovery.disabled,true);
+});
+
+test("reset confirmation can be cancelled and confirmed reset clears progress, pending hand, and UI",async()=>{
+  const f=fixture("instant",{ids:["fire","water"],essence:15,sequence:1,pending:null},["earth"]);
+  await import("../docs/sigils/game.js?reset-confirm-test");
+  assert.equal(f.collectionCount.textContent,"3/30");
+  assert.equal(f.essenceCount.textContent,"15");
+  f.reset.emit("click");
+  assert.equal(f.resetDialog.open,true);
+  assert.equal(f.essenceCount.textContent,"15");
+  f.resetCancel.emit("click");
+  assert.equal(f.resetDialog.open,false);
+  assert.equal(f.collectionCount.textContent,"3/30");
+  assert.equal(f.essenceCount.textContent,"15");
+  f.reset.emit("click");
+  f.resetConfirm.emit("click");
+  assert.equal(f.resetDialog.open,false);
+  assert.equal(f.collectionCount.textContent,"0/30");
+  assert.equal(f.essenceCount.textContent,"0");
+  assert.equal(f.tray.querySelectorAll(".placeholder").length,4);
+  assert.equal(f.tray.dataset.mode,"instant");
+  assert.equal(f.storage.get("sigils-draw-mode"),"instant");
+  assert.equal(f.discovery.disabled,true);
+  assert.equal(f.summon.disabled,false);
+  assert.deepEqual(JSON.parse(f.storage.get(COLLECTION_KEY)),[]);
+  const progress=JSON.parse(f.storage.get(PROGRESS_KEY));
+  assert.deepEqual(progress.ids,[]);
+  assert.equal(progress.essence,0);
+  assert.equal(progress.pending,null);
 });

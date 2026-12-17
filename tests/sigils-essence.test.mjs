@@ -71,3 +71,21 @@ test("a paid draw is persisted, paid once, and claims each slot once even across
   assert.equal(first.revealDiscovery(draw.id,i),null);
   assert.equal(first.balance,before);
 });
+
+test("reset erases legacy discoveries, balance and pending draw across open store instances",()=>{
+  const storage=memoryStorage({essence:20,ids:["a","b"]},["c"]);
+  const first=createCollection(catalog,storage), second=createCollection(catalog,storage);
+  const paid=first.startDiscovery(()=>0);
+  assert.ok(paid);assert.ok(second.pendingDiscovery);
+  assert.equal(second.ids().size,3);
+  first.reset();
+  assert.equal(first.balance,0);
+  assert.equal(second.balance,0);
+  assert.equal(second.ids().size,0);
+  assert.equal(second.pendingDiscovery,null);
+  assert.deepEqual(JSON.parse(storage.getItem(COLLECTION_KEY)),[]);
+  assert.equal(createCollection(catalog,storage).ids().size,0);
+  assert.equal(second.revealDiscovery(paid.id,0),null);
+  assert.deepEqual(second.reveal("a"),{isNew:true,earned:0});
+  assert.deepEqual([...first.ids()],["a"]);
+});
