@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#10151b">
+  <title>Sigils</title>
+  <link rel="stylesheet" href="sigils.css">
+  <script type="module" src="game.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a href="../projects.html" class="back"><span aria-hidden="true">←</span> Portfolio</a>
+    <span class="wordmark" aria-hidden="true"><span class="tiny-star">✦</span> SIGILS</span>
+  </header>
+  <main>
+    <section class="chamber" aria-labelledby="title">
+      <div class="heading">
+        <div class="celestial-line" aria-hidden="true"><i></i><span>✦</span><i></i></div>
+        <h1 id="title">Sigils</h1>
+        <p>Draw four emblems. See what finds you.</p>
+      </div>
+      <div id="draw" class="draw" aria-label="Drawn emblems">
+        <div class="slot placeholder"><div class="empty-medallion" aria-hidden="true"><span>✧</span></div></div>
+        <div class="slot placeholder"><div class="empty-medallion" aria-hidden="true"><span>✧</span></div></div>
+        <div class="slot placeholder"><div class="empty-medallion" aria-hidden="true"><span>✧</span></div></div>
+        <div class="slot placeholder"><div class="empty-medallion" aria-hidden="true"><span>✧</span></div></div>
+      </div>
+      <div class="actions">
+        <button id="summon" type="button"><span aria-hidden="true">✦</span> Draw four emblems</button>
+        <p class="hint">Hover, focus, or tap an emblem to reveal its meaning.</p>
+        <p class="sr-only" id="announcement" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
