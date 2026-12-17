@@ -3356,6 +3356,160 @@ export const seriesTwo = [
       {p:"M51 70 Q39 80 46 93 M149 58 Q163 68 156 81 M88 158 Q101 166 114 159",s:1,w:2.5},
       {p:"M50 53 L53 60 L60 63 L53 66 L50 73 L47 66 L40 63 L47 60Z M148 128 L151 133 L156 136 L151 139 L148 144 L145 139 L140 136 L145 133Z",f:2}
     ]
+  },
+  {
+    id: "day", name: "Day", rarity: "Common", weight: 100,
+    colors: ["#dfa94b", "#ffe1a1", "#b7deeb"],
+    description: "The open hours in which the world unfolds beneath the sun.",
+    motif: [
+      ...Array.from({length:8},(_,i)=>({p:"M100 34 L104 48 L100 56 L96 48Z",f:0,r:i*45})),
+      {p:"M100 62 A38 38 0 1 1 99.99 62Z",f:0},
+      {p:"M100 68 A32 32 0 1 1 99.99 68Z",f:1},
+      {p:"M51 126 Q50 114 62 111 Q66 96 82 99 Q93 83 110 92 Q120 96 123 109 Q143 105 149 119 Q154 135 137 137 H64 Q51 137 51 126Z",f:2},
+      {p:"M64 130 H137",s:1,w:2.5}
+    ]
+  },
+  {
+    id: "night", name: "Night", rarity: "Common", weight: 100,
+    colors: ["#56668e", "#a9b8da", "#e8e8ef"],
+    description: "The quieter half of the world's turning, when distant lights become visible.",
+    motif: [
+      {p:"M108 43 C69 48 48 80 60 115 C74 155 125 159 149 123 Q111 139 89 104 Q69 70 108 43Z",f:0,s:1,w:3},
+      {p:"M92 53 C64 71 64 103 83 125 Q102 145 128 139 Q92 149 73 123 Q48 83 92 53Z",f:1},
+      {p:"M132 47 L136 59 L148 63 L136 67 L132 79 L128 67 L116 63 L128 59Z M148 90 L151 97 L158 100 L151 103 L148 110 L145 103 L138 100 L145 97Z M112 88 L115 94 L121 97 L115 100 L112 106 L109 100 L103 97 L109 94Z",f:2},
+      {p:"M124 117 A2.5 2.5 0 1 1 123.99 117Z M151 48 A2.5 2.5 0 1 1 150.99 48Z",f:1}
+    ]
+  },
+  {
+    id: "twilight", name: "Twilight", rarity: "Uncommon", weight: 50,
+    colors: ["#776f9e", "#dc9a9c", "#f5ce93"],
+    description: "The brief hour when the departing day meets the approaching night.",
+    motif: [
+      {p:"M100 39 A61 61 0 0 1 161 100 H39 A61 61 0 0 1 100 39Z",f:0},
+      {p:"M45 83 Q100 69 155 83 L161 100 H39Z",f:1},
+      {p:"M77 100 A23 23 0 0 1 123 100Z",f:2},
+      {p:"M39 105 H161 M48 116 H152 M65 127 H135",s:1,w:3},
+      {p:"M100 109 L113 119 L137 119 L156 139 H44 L66 119 L81 122Z",f:0},
+      {p:"M69 50 L72 56 L78 59 L72 62 L69 68 L66 62 L60 59 L66 56Z M133 57 L136 63 L142 66 L136 69 L133 75 L130 69 L124 66 L130 63Z",f:2}
+    ]
+  },
+  {
+    id: "eclipse", name: "Eclipse", rarity: "Rare", weight: 20,
+    colors: ["#36304c", "#da926a", "#ffe2b1"],
+    description: "A momentary alignment in which one celestial body hides the radiance of another.",
+    motif: [
+      ...Array.from({length:12},(_,i)=>({p:"M100 33 L106 53 L100 60 L94 53Z",f:i%3===0?2:1,r:i*30})),
+      {p:"M100 49 A51 51 0 1 1 99.99 49Z",f:1},
+      {p:"M100 55 A45 45 0 1 1 99.99 55Z",f:2},
+      {p:"M100 59 A41 41 0 1 1 99.99 59Z",f:0},
+      {p:"M131 56 L135 65 L144 69 L135 73 L131 82 L127 73 L118 69 L127 65Z",f:2},
+      {p:"M55 95 A45 45 0 0 1 82 59 M145 105 A45 45 0 0 1 118 141",s:2,w:2}
+    ]
+  },
+  {
+    id: "aurora", name: "Aurora", rarity: "Rare", weight: 20,
+    colors: ["#7066aa", "#72d8c0", "#dbf1bb"],
+    description: "A luminous curtain drawn across the night by the restless sky.",
+    motif: [
+      {p:"M38 76 C66 34 87 116 116 59 Q134 29 161 53 L155 90 Q136 65 119 105 C88 163 67 78 46 109Z",f:0},
+      {p:"M38 76 C66 34 87 116 116 59 Q134 29 161 53 L158 64 Q138 45 118 77 C89 135 67 58 41 89Z",f:1},
+      {p:"M41 79 C67 44 87 121 117 65 Q137 36 159 57",s:2,w:3},
+      {p:"M51 83 L56 104 M70 87 L75 120 M89 109 L91 133 M107 94 L110 116 M126 66 L129 88 M145 62 L149 83",s:1,w:2},
+      {p:"M49 143 L73 117 L94 141 L121 114 L151 143Z",f:0},
+      {p:"M49 143 H151",s:2,w:2.5}
+    ]
+  },
+  {
+    id: "rainbow", name: "Rainbow", rarity: "Uncommon", weight: 50,
+    colors: ["#eb92a0", "#f2d78c", "#8ad4d1"],
+    description: "A spectrum born where sunlight passes through falling rain.",
+    motif: [
+      {p:"M42 126 A58 58 0 0 1 158 126",s:0,w:11},
+      {p:"M54 126 A46 46 0 0 1 146 126",s:1,w:11},
+      {p:"M66 126 A34 34 0 0 1 134 126",s:2,w:11},
+      {p:"M78 126 A22 22 0 0 1 122 126",s:2,w:3},
+      {p:"M36 133 Q36 125 45 125 Q50 115 61 121 Q68 123 70 133Z M130 133 Q130 125 139 125 Q144 115 155 121 Q162 123 164 133Z",f:2},
+      {p:"M100 40 L103 47 L110 50 L103 53 L100 60 L97 53 L90 50 L97 47Z",f:1}
+    ]
+  },
+  {
+    id: "oil", name: "Oil", rarity: "Common", weight: 100,
+    colors: ["#66556b", "#ad9469", "#c9b3ac"],
+    description: "A slick and ancient substance, buried beneath the world and drawn into its works.",
+    motif: [
+      {p:"M100 35 C91 62 63 87 63 111 A37 37 0 0 0 137 111 C137 87 109 62 100 35Z",f:0,s:1,w:3},
+      {p:"M95 52 Q81 84 80 108 Q80 126 94 132 Q73 130 70 111 Q69 95 95 52Z",f:1},
+      {p:"M76 108 Q97 94 127 103 M81 119 Q101 107 130 112",s:2,w:2.5},
+      {p:"M62 146 C81 138 118 138 138 146 Q150 151 138 156 Q100 166 62 156 Q50 151 62 146Z",f:0,s:1,w:2},
+      {p:"M78 151 Q100 157 122 151",s:2,w:2}
+    ]
+  },
+  {
+    id: "acid", name: "Acid", rarity: "Uncommon", weight: 50,
+    colors: ["#7b9c43", "#cded83", "#b3c4a4"],
+    description: "A reactive substance that can change or dissolve the materials it meets.",
+    motif: [
+      {p:"M61 43 L74 35 L118 102 Q124 113 114 120 Q104 126 97 115Z",s:2,w:4},
+      {p:"M76 63 L91 64 L113 100 Q120 113 111 116 Q104 120 99 110Z",f:0},
+      {p:"M56 46 L78 32",s:2,w:5},
+      {p:"M111 121 Q106 130 106 136 A6 6 0 0 0 118 136 Q118 130 111 121Z",f:1},
+      {p:"M42 145 H96 L104 151 L115 145 H158 V159 H42Z",f:2},
+      {p:"M80 143 L84 137 M130 143 L135 131 M119 124 L124 117 M101 120 L96 114",s:1,w:3},
+      {p:"M81 77 L101 107",s:1,w:3}
+    ]
+  },
+  {
+    id: "chemical", name: "Chemical", rarity: "Common", weight: 100,
+    colors: ["#768abf", "#b7bcf0", "#e3e7e8"],
+    description: "The substance of matter, defined by the atoms and bonds that give it character.",
+    motif: [
+      {p:"M100 100 L100 48 M100 100 L145 74 M100 100 L145 126 M100 100 L55 126 M100 100 L55 74 M100 100 L100 152",s:0,w:7},
+      {p:"M100 81 A19 19 0 1 1 99.99 81Z",f:0,s:1,w:3},
+      ...Array.from({length:6},(_,i)=>({p:"M100 37 A11 11 0 1 1 99.99 37Z",f:i%2===0?1:2,s:0,w:2,r:i*60})),
+      {p:"M100 90 L110 100 L100 110 L90 100Z",f:2}
+    ]
+  },
+  {
+    id: "growth", name: "Growth", rarity: "Common", weight: 100,
+    colors: ["#679f69", "#c2df8b", "#d9b892"],
+    description: "The patient unfolding of what was once too small to be seen.",
+    motif: [
+      {p:"M100 135 Q94 99 105 59",s:0,w:7},
+      {p:"M100 98 Q71 59 48 62 Q44 94 75 105 Q91 108 100 98Z M102 80 Q113 43 146 43 Q149 74 126 87 Q112 92 102 80Z",f:0,s:1,w:3},
+      {p:"M53 68 Q78 79 94 99 M141 49 Q122 63 106 81",s:1,w:2.5},
+      {p:"M47 130 Q73 116 100 130 Q127 116 153 130 V139 H47Z",f:2},
+      {p:"M100 139 L91 153 M100 139 L111 153 M91 153 L83 157 M111 153 L119 157",s:2,w:3},
+      {p:"M100 135 V140",s:1,w:3}
+    ]
+  },
+  {
+    id: "nostalgia", name: "Nostalgia", rarity: "Rare", weight: 20,
+    colors: ["#9c786f", "#d7ad91", "#f7e1b8"],
+    description: "A tenderness for the past, mingled with the ache of knowing it cannot return.",
+    motif: [
+      {p:"M47 51 L132 43 L141 137 L56 145Z",f:0,s:1,w:3},
+      {p:"M64 57 H149 V155 H64Z",f:1,s:2,w:3},
+      {p:"M73 67 H140 V131 H73Z",f:0},
+      {p:"M78 122 Q106 113 135 122 V131 H78Z",f:2},
+      {p:"M82 120 V81 H130 V120 M87 81 L106 71 L125 81",s:2,w:3},
+      {p:"M100 82 V105 M117 82 V105 M97 105 H120",s:1,w:3},
+      {p:"M83 142 H130",s:0,w:2.5},
+      {p:"M52 36 L55 42 L61 45 L55 48 L52 54 L49 48 L43 45 L49 42Z",f:2}
+    ]
+  },
+  {
+    id: "judgement", name: "Judgement", rarity: "Rare", weight: 20,
+    colors: ["#8573a4", "#c2adcf", "#e9cb93"],
+    description: "The moment a choice is weighed and a conclusion is pronounced.",
+    motif: [
+      {p:"M100 89 H111 V153 Q111 160 105.5 160 Q100 160 100 153Z",f:2,r:-45},
+      {p:"M75 51 H136 V90 H75Z",f:0,s:1,w:3,r:-45},
+      {p:"M70 46 H82 V95 H70Z M129 46 H141 V95 H129Z",f:1,s:2,w:2.5,r:-45},
+      {p:"M87 59 H124 M87 82 H124",s:2,w:2,r:-45},
+      {p:"M48 143 Q100 130 152 143 V153 H48Z",f:0,s:1,w:3},
+      {p:"M43 156 H157",s:2,w:4},
+      {p:"M60 122 L51 114 M71 116 L68 105 M44 133 L34 130",s:2,w:3}
+    ]
   }
 
 ];
