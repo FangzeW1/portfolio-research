@@ -13,7 +13,7 @@
   <script src="project-availability.js?v=2026-12-08" defer></script>
   <link rel="stylesheet" href="portfolio-assistant.css?v=2026-12-09">
   <script src="portfolio-assistant.js?v=2026-12-09" defer></script>
-  <link rel="stylesheet" href="research-article.css?v=1">
+  <link rel="stylesheet" href="research-article.css?v=2">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -47,8 +47,12 @@
     </div>
     <section class="section panel">
       <h2>The problem and student journey</h2>
-      <p>Undergraduate IT students may know what they enjoy without knowing which occupational titles to investigate. The planned experience starts with a short description of interests, suggests up to three relevant pathways, explains the matching evidence, and connects the student to the original occupational sources. The site should support further research, not promise a career outcome.</p>
-      <p>The scope is six career pathway articles, a student search screen, a matching API, and a GitHub content review and publication process.</p>
+      <p>Undergraduate IT students may know what they enjoy without knowing which occupational titles to investigate. The original team experience starts with a short description of interests, suggests up to three relevant pathways, explains the matching evidence, and connects the student to the original occupational sources. The site should support further research, not promise a career outcome.</p>
+      <p>The original scope comprised six career pathway articles, student search, a matching API, and a GitHub content review and publication process. The enhanced demo adds a browsable catalog, guided interest assessment, career comparison, saved careers, skill tracking and actionable learning roadmaps.</p>
+      <figure class="case-study-preview">
+        <img src="images/career-pathway-preview.webp" alt="Career Pathway Explorer showing a sample interests search and a Data Analyst result with occupational sources" width="1003" height="560" loading="lazy" decoding="async">
+        <figcaption class="meta">Earlier project preview showing an interest search and source-backed match; the live demo now also includes the expanded dashboard.</figcaption>
+      </figure>
     </section>
     <section class="section panel">
       <h2>How the system works</h2>
@@ -60,19 +64,19 @@
       <h2>My contributions</h2>
       <p>I designed the content review and publication workflow, added a GitHub pull request checklist, and authored Data Analyst and Cloud Engineer pathway drafts. My drafts use registered BLS sources and explicitly distinguish specialized career labels from broader BLS occupations where statistics are reported.</p>
       <p>The workflow requires another teammate to review source claims, reference years, contextual details, wording, and citation links. It records corrections, approval, and evidence in the pull request. Content progresses through draft, approved, and published; only published material is eligible to appear in matching results after import.</p>
-      <p>The workflow and both drafts were merged through <a href="https://github.com/edgaroj52218/is373-group-content-system/pull/2">PR #2</a>. Both of my career pages currently remain <strong>drafts</strong> awaiting independent source review and publication.</p>
-      <p><a href="https://github.com/edgaroj52218/is373-group-content-system/blob/main/docs/content-review.md">Editorial workflow</a> · <a href="https://github.com/edgaroj52218/is373-group-content-system/blob/main/pathways/data-analyst.md">Data Analyst draft</a> · <a href="https://github.com/edgaroj52218/is373-group-content-system/blob/main/pathways/cloud-engineer.md">Cloud Engineer draft</a></p>
+      <p>The workflow and both drafts were merged through <a href="https://github.com/edgaroj52218/is373-group-content-system/pull/2">PR #2</a>. The original main branch retains these drafts. On the enhanced dashboard branch, both articles are marked published with Mohamad Hammoudeh recorded as reviewer.</p>
+      <p><a href="https://github.com/edgaroj52218/is373-group-content-system/blob/main/docs/content-review.md">Editorial workflow</a> · <a href="https://github.com/edgaroj52218/is373-group-content-system/blob/enhancement/pathways-dashboard/pathways/data-analyst.md">Data Analyst</a> · <a href="https://github.com/edgaroj52218/is373-group-content-system/blob/enhancement/pathways-dashboard/pathways/cloud-engineer.md">Cloud Engineer</a></p>
     </section>
     <section class="section panel">
       <h2>Team responsibilities</h2>
       <p>Mohamad owns source registration, backend import and TF-IDF matching, hosting, and the security operations and IT support pages. Edgar owns the student-facing prototype, search-result explanations and source links, and the network administration and software development pages. I own editorial review rules, publication evidence, and the data analyst and cloud engineer pages. The team reviews one another's work.</p>
-      <p>IT Support has been reviewed and marked published in Git. The other pathways still require the appropriate reviews or publication decisions; publication on the hosted system must be checked independently.</p>
+      <p>The original academic project and its contribution history remain in the team repository. My subsequent dashboard enhancements are maintained on the separate <a href="https://github.com/edgaroj52218/is373-group-content-system/tree/enhancement/pathways-dashboard">enhancement/pathways-dashboard branch</a> and hosted at my demo URL. I built the additional browsing, comparison, saved-career and roadmap experience over the team’s existing content and backend; I did not author my teammates’ four career articles or their original system components.</p>
     </section>
     <section class="section panel">
       <h2>Evidence, limits, and next steps</h2>
       <p>In my editorial workflow pull request, the reported checks included 14 passing automated tests and an importer run that processed five registered sources, four pathways, and 28 sections. These are results recorded for that revision, not a claim that the complete application has passed end-to-end verification.</p>
       <p>The repository also documents isolated frontend checks for keyboard interaction, error cases, and a simulated 360-pixel layout. Those tests used mock data, not live backend results or a physical device.</p>
-      <p>A hosted search smoke test succeeded on December 9. I also reported an incidental keyword match for “walking” in <a href="https://github.com/edgaroj52218/is373-group-content-system/issues/5">issue #5</a>. Remaining work includes improving matching relevance, independently reviewing remaining articles, reimporting published content, and broader desktop, mobile, and citation verification.</p>
+      <p>A hosted search smoke test succeeded on December 9. I also reported an incidental keyword match for “walking” in <a href="https://github.com/edgaroj52218/is373-group-content-system/issues/5">issue #5</a>. The enhanced dashboard exposes all six published career profiles, and saves comparison selections, skills and learning progress in browser local storage without user accounts. The original team verification records describe earlier revisions; the enhanced demo is still a career exploration tool, not a guarantee of suitability or employment. Broader independent usability and citation verification remain valuable.</p>
       <p><a href="https://github.com/edgaroj52218/is373-group-content-system/blob/main/README.md">Project status</a> · <a href="https://github.com/edgaroj52218/is373-group-content-system/blob/main/career-pathway/checks.md">Checks and planned verification</a></p>
     </section>
   </main>

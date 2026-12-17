@@ -12,7 +12,7 @@
 </style>
   <link rel="stylesheet" href="portfolio-assistant.css?v=2026-12-09">
   <script src="portfolio-assistant.js?v=2026-12-09" defer></script>
-  <link rel="stylesheet" href="research-article.css?v=1">
+  <link rel="stylesheet" href="research-article.css?v=2">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -48,6 +48,10 @@
     <section class="section panel">
       <h2>Overview</h2>
       <p><strong>Course:</strong> IS373 | <strong>Role:</strong> Sole developer</p>
+      <figure class="case-study-preview">
+        <img src="images/rag-home-preview.webp" alt="RAG Chatbot interface with suggested questions and a message composer" width="1003" height="560" loading="lazy" decoding="async">
+        <figcaption class="meta">The standalone RAG Chatbot interface; the detailed historical walkthrough below shows example responses and evidence.</figcaption>
+      </figure>
     </section>
     <section class="section panel">
       <h2>Problem and solution</h2>
@@ -56,7 +60,7 @@
     </section>
     <section class="section panel">
       <h2>Architecture and design decisions</h2>
-      <p>Next.js provides the interface and API. The ingestion script splits Markdown by section and uses MiniLM to convert passages into numerical representations called embeddings. LanceDB finds up to eight nearby candidates for each question, and the API sends up to five distinct passages to Groq for answer generation.</p>
+      <p>Next.js provides the interface and API. The ingestion script splits Markdown by section and uses MiniLM to convert passages into numerical representations called embeddings. The API resolves project-specific follow-up questions from up to five completed exchanges, embeds the clarified question, and retrieves up to eight nearby candidates with LanceDB. Relevant project documents are prioritized for up to five distinct passages sent to Groq for answer generation. Conversation history helps resolve references, not supply factual evidence.</p>
       <p>The ingestion pipeline targets 1,100-character, section-aware Markdown chunks without overlap. The same MiniLM embedding model converts both documents and questions into normalized vectors. Vector search helps match questions to passages even when the wording differs. Embedded LanceDB avoids a separate database server. Docker packages the app for DigitalOcean, Traefik handles HTTPS, and GitHub Actions tests, builds, and publishes the container image.</p>
     </section>
     <section class="section panel">
@@ -70,7 +74,7 @@
         <li>Reviewers flagged missing tests in CI, outdated README wording, an unlabeled question field, and partial answers that appeared complete. I added tests before image publishing, clarified the README’s historical context, added a persistent field label, and required stream completion before displaying an answer. <a href="https://github.com/FangzeW1/is373-rag-prototype/issues/10">CI #10</a>, <a href="https://github.com/FangzeW1/is373-rag-prototype/issues/11">README #11</a>, <a href="https://github.com/FangzeW1/is373-rag-prototype/issues/12">Accessibility #12</a>, <a href="https://github.com/FangzeW1/is373-rag-prototype/issues/13">Streaming #13</a>, <a href="https://github.com/FangzeW1/is373-rag-prototype/pull/14">Merged PR #14</a></li>
       </ul>
       <p>Successful peer retesting has yet to be confirmed. The December 9–10 revisions add streaming, expanded research coverage, a floating portfolio assistant, vetted navigation destinations and shorter compact responses. The December 10 release was deployed successfully and returned HTTP 200. Manual browser checks confirmed that broad project questions identify all five projects and that an AI experience question identifies ATLAS and the Knowledge Explorer.</p>
-      <p>The floating assistant is available across the portfolio except on the dedicated chatbot page. Completed exchanges are retained in the browser tab when storage is available; each question is retrieved independently. Navigation suggestions use approved destinations rather than automatic redirects.</p>
+      <p>The floating assistant is available across the portfolio except on the dedicated chatbot page. Completed exchanges are retained in the browser tab when storage is available; up to five completed previous exchanges help resolve project references before retrieval. Factual evidence comes from the indexed documents, not prior chat messages. Navigation suggestions use approved destinations rather than automatic redirects.</p>
       <p>To test the application locally: run the documented ingestion step, start the Next.js development server, ask a question about ATLAS, inspect the numbered evidence, then interrupt a longer response to confirm partial content is not marked complete. Enter submits and Shift+Enter inserts a newline in the new interface. The <a href="https://github.com/FangzeW1/is373-rag-prototype/blob/main/README.md#run-locally">local setup instructions</a> explain how to run the app. The <a href="#rag-walkthrough">portfolio walkthrough</a> shows what visitors can try.</p>
     </section>
     <section class="section panel">
@@ -96,7 +100,7 @@
           <span class="eyebrow">Document-grounded generation</span>
         </div>
         <div class="diagram-row" aria-label="Document ingestion flow">
-          <div class="diagram-node"><strong>Project documents</strong><span>Nine project, research and navigation Markdown files</span></div>
+          <div class="diagram-node"><strong>Project documents</strong><span>Ten project, research and navigation Markdown files</span></div>
           <span class="diagram-arrow" aria-hidden="true">→</span>
           <div class="diagram-node"><strong>Markdown sections</strong><span>About 1,100 characters per chunk · no overlap</span></div>
           <span class="diagram-arrow" aria-hidden="true">→</span>
@@ -166,6 +170,7 @@
         <li><a href="https://github.com/FangzeW1/is373-rag-prototype/blob/main/documents/07-bench-bolt.md">Bench &amp; Bolt project documentation</a></li>
         <li><a href="https://github.com/FangzeW1/is373-rag-prototype/blob/main/documents/08-portfolio-research.md">Research articles and implementation boundaries</a></li>
         <li><a href="https://github.com/FangzeW1/is373-rag-prototype/blob/main/documents/09-portfolio-navigation.md">Portfolio navigation guidance</a></li>
+        <li><a href="https://github.com/FangzeW1/is373-rag-prototype/blob/main/documents/10-career-pathway-explorer.md">Career Pathway Explorer team system</a></li>
       </ul>
 
       <h3>Deployment and limitations</h3>

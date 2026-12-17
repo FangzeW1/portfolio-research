@@ -12,7 +12,7 @@
 </style>
   <link rel="stylesheet" href="portfolio-assistant.css?v=2026-12-09">
   <script src="portfolio-assistant.js?v=2026-12-09" defer></script>
-  <link rel="stylesheet" href="research-article.css?v=1">
+  <link rel="stylesheet" href="research-article.css?v=2">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -49,19 +49,23 @@
       <h2>Overview</h2>
       <p>I built ATLAS as my individual creative project for IS218 at NJIT. It helps students and early-career professionals find opportunities they might otherwise overlook, inspect evidence of availability, understand how a role matches their interests and skills, and save listings privately.</p>
       <p><a href="https://atlas.fwang-is373.lol/">Live application</a> | <a href="https://fangzew1.github.io/portfolio-research/">Career research and portfolio</a></p>
+      <figure class="case-study-preview">
+        <img src="images/atlas-project-preview.jpg" alt="ATLAS application with job search filters, opportunities, and a career profile editor" width="1348" height="770" loading="lazy" decoding="async">
+        <figcaption class="meta">ATLAS discovery interface with opportunity filters and the career profile editor.</figcaption>
+      </figure>
     </section>
     <section class="section panel">
       <h2>How ATLAS works</h2>
       <ol>
-        <li><strong>Discover.</strong> ATLAS retrieves real postings from selected Lever employer boards and filters them by career keyword, location, employment type, and workplace type. I limited the initial release to two boards, Duetti and Syntax Data.</li>
+        <li><strong>Discover.</strong> ATLAS retrieves real postings from a registry of employer boards across Lever, Greenhouse, and Ashby. Users can filter by keyword, location, employment type, and workplace type, sort by detected deadlines, and optionally rank opportunities by profile relevance.</li>
         <li><strong>Verify.</strong> ATLAS shows explicit deadline wording when it finds it in a posting and can independently check whether the application page is reachable. The employer remains the source for current hiring status.</li>
-        <li><strong>Analyze.</strong> Users enter a temporary career profile and request analysis for one listing. ATLAS sends the profile and listing content to Groq and checks that cited excerpts appear in the source text. It displays AI interpretation separately from deadline and page availability evidence. ATLAS does not store profiles, which clear when users reload or leave the page.</li>
-        <li><strong>Save.</strong> Better Auth handles registration, sign-in, and sessions. SQLite persists accounts, sessions, and private listing snapshots so users can revisit their saves after signing back in.</li>
+        <li><strong>Analyze.</strong> Users can enter a career profile manually or import a PDF, DOCX, or pasted résumé with consent to fill editable skills, education, experience, and interest fields. On demand, ATLAS sends the relevant profile and provider posting to Groq and validates quoted excerpts against source text. Streamed AI interpretation is separate from deadline and page availability evidence; missing evidence is acknowledged rather than treated as fact.</li>
+        <li><strong>Save.</strong> Better Auth handles registration, sign-in, and sessions. SQLite persists accounts, sessions, and private listing snapshots. Signed-in profiles autosave and can be deleted; signed-out edits remain in page memory.</li>
       </ol>
     </section>
     <section class="section panel">
       <h2>Engineering and release</h2>
-      <p>Next.js serves the interface and API routes, and TypeScript types the data passed between them. Docker packages the production application. GitHub Actions runs the Node.js test suite and ESLint, builds the production image, runs TypeScript checks, and smoke-tests the image with disposable SQLite data. The suite covers listing filters, availability checks, AI evidence validation, account sessions, and private save persistence. The smoke test checks the homepage, signed-out session lookup, and account registration. Trivy scans the image for high- and critical-severity vulnerabilities and secrets. After verification, the release workflow publishes the tested image to GitHub Container Registry (GHCR).</p>
+      <p>Next.js serves the interface and API routes, and TypeScript types the data passed between them. Docker packages the production application. GitHub Actions runs the Node.js test suite and ESLint, builds the production image, runs TypeScript checks, and smoke-tests the image with disposable SQLite data. The suite covers listing filters, availability checks, AI evidence validation, account sessions, and private save and career-profile persistence. The smoke test checks the homepage, signed-out session lookup, and account registration. Trivy scans the image for high- and critical-severity vulnerabilities and secrets. After verification, the release workflow publishes the tested image to GitHub Container Registry (GHCR).</p>
       <p>I deployed the updated image by digest to a single DigitalOcean instance. Traefik handles HTTPS and applies request limits at the proxy. Post-deployment HTTP checks returned 200 for <code>/</code>, <code>/account</code>, <code>/saved</code>, <code>/api/auth/get-session</code>, and <code>/api/opportunities</code>. Those checks established that the endpoints responded. Browser testing covered user workflows separately. <a href="https://github.com/FangzeW1/atlas/actions/runs/47682868521">Production workflow</a> | <a href="https://github.com/FangzeW1/atlas/blob/main/deploy/production.md">Deployment runbook</a></p>
     </section>
     <section class="section panel">
@@ -71,12 +75,12 @@
     <section class="section panel">
       <h2>Improve and Hand Off</h2>
       <p>The reviewer independently tested filtering, personalized analysis, account creation, and whether a saved listing persisted after sign-out and sign-in. Their filters reduced the displayed results from 16 to 11. Their main difficulty was finding <strong>Analyze relevance</strong>, which blended in with the other listing actions. <a href="https://github.com/FangzeW1/atlas/issues/14">Original peer review</a></p>
-      <p>I gave the existing button the primary green accent and added guidance beneath the temporary career profile. I kept analysis on demand for one listing at a time because bulk analysis would expand the scope, increase API usage, and put more pressure on rate limits. On December 6, 2026, all 46 automated tests passed locally, along with lint, TypeScript, and the production build. PR #15 passed CI, merged, and the update was deployed. <a href="https://github.com/FangzeW1/atlas/pull/15">PR #15</a> | <a href="https://github.com/FangzeW1/atlas/actions/runs/47682534701">PR CI run</a></p>
+      <p>During the December 6 review, I gave the existing button the primary green accent and added guidance beneath the then-temporary career profile. I kept analysis on demand for one listing at a time because bulk analysis would expand the scope, increase API usage, and put more pressure on rate limits. On December 6, 2026, all 46 automated tests passed locally, along with lint, TypeScript, and the production build. PR #15 passed CI, merged, and the update was deployed. <a href="https://github.com/FangzeW1/atlas/pull/15">PR #15</a> | <a href="https://github.com/FangzeW1/atlas/actions/runs/47682534701">PR CI run</a></p>
       <p>The original reviewer returned to the live app and confirmed that the green button was easier to spot. The issue closure records that the added profile guidance also helped. Issue #14 was then closed. <a href="https://github.com/FangzeW1/atlas/issues/14#issuecomment-7462460822">Reviewer retest</a> | <a href="https://github.com/FangzeW1/atlas/issues/14#issuecomment-7462509658">Closure notes</a> | <a href="https://atlas.fwang-is373.lol/">Live application</a> | <a href="https://github.com/FangzeW1/atlas/blob/main/README.md#local-development-and-accounts">Local setup instructions</a></p>
     </section>
     <section class="section panel">
       <h2>Limitations and future work</h2>
-      <p>Coverage is limited to selected Lever boards, and a reachable page does not guarantee active hiring. AI analysis is advisory and can be inaccurate, saved snapshots can become stale, and profiles are temporary. Email ownership verification and password recovery are unavailable. Future work could expand source coverage and add email verification and account recovery.</p>
+      <p>Coverage is limited to registered Lever, Greenhouse, and Ashby boards, not the entire job market. A reachable page does not guarantee active hiring. AI analysis is advisory, saved snapshots can become stale, and email ownership verification and password recovery are unavailable. Future work could expand employer coverage and add account recovery.</p>
     </section>
     <section class="section panel">
       <h2>Career relevance</h2>

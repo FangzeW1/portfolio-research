@@ -13,3 +13,8 @@
 /* Separate the final article panel from the site footer. */
 .research-article { padding-bottom:24px; }
 @media(max-width:650px){.research-article { padding-bottom:16px; }}
+
+/* Compact, uncropped project screenshots within case-study content. */
+.case-study-preview { max-width:720px; margin:20px auto 0; }
+.case-study-preview img { display:block; width:100%; height:auto; border:1px solid #ad8950; border-radius:7px; }
+.case-study-preview figcaption { margin:8px 0 0; text-align:center; }

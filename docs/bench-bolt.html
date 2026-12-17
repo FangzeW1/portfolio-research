@@ -12,7 +12,7 @@
 </style>
   <link rel="stylesheet" href="portfolio-assistant.css?v=2026-12-09">
   <script src="portfolio-assistant.js?v=2026-12-09" defer></script>
-  <link rel="stylesheet" href="research-article.css?v=1">
+  <link rel="stylesheet" href="research-article.css?v=2">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -49,6 +49,10 @@
       <h2>Why we built it</h2>
       <p>In our fictional scenario, Bench &amp; Bolt received repair inquiries on paper and through messages. We built one queue so staff could find the original request, see its current status, and tell the rider what happens next. I prepared the initial discovery notes using a simulated conversation with shop owner Maya Chen and wrote the specification for the staff workflow.</p>
       <p><a href="https://github.com/FangzeW1/Group-Customer-Studio/blob/main/customer-kit/CUSTOMER-NOTES.md">Customer discovery notes</a> · <a href="https://github.com/FangzeW1/Group-Customer-Studio/blob/main/SPEC.md">Project specification</a></p>
+      <figure class="case-study-preview">
+        <img src="images/bench-bolt-home-preview.webp" alt="Bench &amp; Bolt repair workshop homepage with employee login" width="1003" height="560" loading="lazy" decoding="async">
+        <figcaption class="meta">Bench &amp; Bolt’s public workshop landing page and employee sign-in entry point.</figcaption>
+      </figure>
     </section>
 
     <section class="section panel">
@@ -89,7 +93,7 @@
 
     <section class="section panel">
       <h2>Final interface and presentation polish</h2>
-      <p>I redesigned the shared visual presentation around a fictional bicycle workshop: a forest-green and brass palette, an illustrated bicycle homepage, and three workflow cards explaining intake, review, and resolution. The signed-out homepage gives visitors a clear coordinator sign-in entry point; signed-in staff can open the inquiry form or queue directly. I removed redundant navigation links on the homepage and login page while retaining navigation on the protected workflow pages.</p>
+      <p>I redesigned the shared visual presentation around a fictional bicycle workshop: a forest-green and brass palette, an illustrated bicycle homepage, and three workflow cards explaining intake, review, and resolution. The signed-out homepage gives visitors a clear Employee login entry point; signed-in staff can open the inquiry form or queue directly. I removed redundant navigation links on the homepage and login page while retaining navigation on protected workflow pages. The final interface uses “Employee” terminology for the staff role; the underlying coordinator authorization remains unchanged.</p>
       <p>The redesign was deliberately limited to the landing page, shared layout and CSS. It preserved Joseph's intake form, Joshua's coordinator workflow, and the existing authentication and persistence implementation. Pull-request and production-image CI passed. I backed up the production configuration and SQLite database before deploying the new image on December 9, 2026 (Eastern time), and checked the live appearance in a browser.</p>
       <p><a href="https://github.com/FangzeW1/Group-Customer-Studio/pull/15">Interface polish PR #15</a> · <a href="https://bench-bolt.fwang-is373.lol/">View the updated live application</a></p>
     </section>

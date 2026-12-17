@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="A case study of Sigils, a browser-based collectible emblem game.">
+  <title>Sigils · Fangze Wang Portfolio</title>
+  <link rel="stylesheet" href="style.css?v=unified-nav-2026-12-08"><script src="navigation.js?v=unified-nav-2026-12-08" defer></script>
+<style>
+  a.button-link.project-try { background:var(--accent); border-color:var(--accent); color:var(--surface); }
+  a.button-link.project-try:hover { background:var(--accent-hover); border-color:var(--accent-hover); color:var(--surface); }
+</style>
+  <link rel="stylesheet" href="portfolio-assistant.css?v=2026-12-09">
+  <script src="portfolio-assistant.js?v=2026-12-09" defer></script>
+  <link rel="stylesheet" href="research-article.css?v=2">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Main navigation">
+      <a class="brand" href="index.html">Fangze Wang <span>/ Portfolio</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="menu-toggle-label">Menu</span> <span aria-hidden="true">+</span></button>
+      <div class="links" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="projects.html" aria-current="page">Projects</a>
+        <a href="research.html">Research</a>
+        
+        
+        
+        <a href="contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" tabindex="-1" class="wrap research-article">
+    <div class="hero">
+      <div class="eyebrow">Personal project / case study</div>
+      <h1>Sigils</h1>
+      <p class="lead">A browser-based collectible emblem game exploring concepts through symbolic artwork.</p>
+      <p class="meta">Fangze Wang</p>
+      <div class="project-links">
+        <a class="button-link project-try" href="https://fangzew1.github.io/sigils/">Try it!</a>
+        <a class="button-link" href="projects.html#sigils">🡐 All Projects</a>
+        <a class="button-link" href="https://github.com/FangzeW1/sigils">View source</a>
+      </div>
+    </div>
+    <section class="section panel">
+      <h2>Concept and experience</h2>
+      <p>I designed Sigils as a small creative project centered on the surprise of revealing an emblem and discovering its meaning. Each draw contains four distinct emblems; players can reveal them individually or instantly, then revisit discoveries in their collection.</p>
+      <figure class="case-study-preview">
+        <img src="images/sigils-project-preview.jpg" alt="Sigils game showing four revealed emblems: Earth, Love, Dream, and Blood" width="1363" height="761" loading="lazy" decoding="async">
+        <figcaption class="meta">Four revealed emblems in the original artwork style. The catalog continues to evolve.</figcaption>
+      </figure>
+
+    </section>
+    <section class="section panel">
+      <h2>Game systems and visual design</h2>
+      <p>Weighted sampling without replacement determines the four emblems in a draw. Rarer emblems are less likely to appear. Duplicates grant essence based on rarity; spending 12 essence on a Discovery draw guarantees at least one previously undiscovered emblem while discoveries remain.</p>
+      <p>JavaScript modules separate the catalog, draw logic, collection state, and Canvas-rendered artwork. The emblems use programmatically drawn motifs, restrained color palettes, and geometric details rather than external image assets.</p>
+    </section>
+    <section class="section panel">
+      <h2>Persistence and limitations</h2>
+      <p>Collection progress, essence, and unfinished Discovery draws are saved in browser local storage when available. The game does not require an account, backend, or payment; progress is local to the browser and can be lost when site data is cleared.</p>
+      <p>I use the project to explore game-system design, visual consistency, responsive interaction, and persistent client-side state. The emblem catalog and artwork remain in active development.</p>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap">Fangze Wang · Portfolio <a href="https://github.com/FangzeW1/portfolio-research">Site source</a> · Work in progress</div>
+  </footer>
+</body>
+</html>
