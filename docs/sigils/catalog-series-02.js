@@ -3111,6 +3111,7 @@ export const seriesTwo = [
   ]
 },
 // Deferred concepts for a future batch: Strength, Plastic, Justice, Beauty.
+// Transcendent candidates to revisit (not yet assigned): Paradox, Consciousness, Possibility, Meaning.
 // The 100th emblem is reserved for a separate collaborative decision.
   {
     id: "language", name: "Language", rarity: "Rare", weight: 20,
