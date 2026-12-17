@@ -3110,8 +3110,7 @@ export const seriesTwo = [
     }
   ]
 },
-// Deferred concepts for a future batch: Strength, Plastic, Justice, Beauty.
-// Future candidates to revisit (not yet assigned): Paradox, Consciousness, Possibility.
+// Deferred concept for a future batch: Manifestation.
   {
     id: "language", name: "Language", rarity: "Rare", weight: 20,
     colors: ["#528c91", "#add3cc", "#f6e6ba"],
@@ -3225,6 +3224,112 @@ export const seriesTwo = [
       {p:"M39 90 V110 M30 100 H48",s:1,w:3},
       {p:"M56 48 A11 11 0 1 0 68 64 Q54 66 56 48Z",f:0},
       {p:"M100 66 L103 69 L100 72 L97 69Z M134 100 L131 103 L128 100 L131 97Z M100 134 L97 131 L100 128 L103 131Z M66 100 L69 97 L72 100 L69 103Z",f:2}
+    ]
+  },
+  {
+    id: "strength", name: "Strength", rarity: "Uncommon", weight: 50,
+    colors: ["#aa6e4c", "#e3ad78", "#ffe3b6"],
+    description: "The power to endure what presses against us, and to rise against it.",
+    motif: [
+      {p:"M46 133 Q39 116 52 105 Q64 95 83 99 L99 107 Q110 88 105 72 L96 61 L82 61 Q74 61 74 54 L77 45 Q79 40 87 41 L110 44 Q118 45 122 54 L133 85 Q142 108 153 125 Q161 139 147 148 Q126 158 99 151 L76 143 Q58 146 46 133Z",f:0,s:1,w:3},
+      {p:"M53 128 Q49 113 65 107 Q83 102 100 118 Q109 112 115 98 Q121 83 116 66 L128 86 Q137 110 147 127 Q153 136 144 141 Q120 149 97 144 L76 136 Q62 140 53 128Z",f:1},
+      {p:"M64 115 Q82 108 100 123 M112 52 L103 52 M109 69 Q118 84 114 94 M112 134 Q131 141 141 132",s:2,w:3}
+    ]
+  },
+  {
+    id: "plastic", name: "Plastic", rarity: "Common", weight: 100,
+    colors: ["#7199a4", "#abd1cf", "#e0f2e3"],
+    description: "A material shaped by invention, whose traces long outlast its purpose.",
+    motif: [
+      {p:"M87 39 H113 V53 H87Z",f:0,s:1,w:3},
+      {p:"M91 53 V66 Q91 70 81 77 Q72 84 72 96 V143 Q72 157 86 157 H114 Q128 157 128 143 V96 Q128 84 119 77 Q109 70 109 66 V53Z",f:0,s:2,w:3},
+      {p:"M79 95 Q79 87 88 81 L96 70 V59 H104 V70 L112 81 Q121 87 121 95 V142 Q121 150 112 150 H88 Q79 150 79 142Z",f:1},
+      {p:"M78 106 Q100 98 122 106 M78 119 Q100 111 122 119 M78 132 Q100 124 122 132",s:0,w:3.5},
+      {p:"M82 91 Q85 83 91 80 M82 142 V146 M93 43 V49 M100 43 V49 M107 43 V49",s:2,w:2.5}
+    ]
+  },
+  {
+    id: "justice", name: "Justice", rarity: "Rare", weight: 20,
+    colors: ["#9a8151", "#e1ba79", "#fff0c8"],
+    description: "The measure of what is due, held in balance without favor.",
+    motif: [
+      {p:"M100 44 V151 M66 151 H134 M79 143 H121",s:1,w:6},
+      {p:"M48 70 H152",s:2,w:4},
+      {p:"M100 35 L110 53 L100 63 L90 53Z",f:1,s:2,w:2},
+      {p:"M58 70 L41 110 M58 70 L75 110 M142 70 L125 110 M142 70 L159 110",s:1,w:3},
+      {p:"M39 110 H77 Q74 130 58 132 Q42 130 39 110Z M123 110 H161 Q158 130 142 132 Q126 130 123 110Z",f:0,s:2,w:3},
+      {p:"M44 115 H72 M128 115 H156 M100 75 V138",s:1,w:2}
+    ]
+  },
+  {
+    id: "beauty", name: "Beauty", rarity: "Rare", weight: 20,
+    colors: ["#bd7795", "#edb5c0", "#fff0d6"],
+    description: "The harmony that arrests the eye, and the wonder that lingers beyond it.",
+    motif: [
+      {p:"M100 99 Q76 55 48 56 Q38 77 65 101 Q46 104 55 128 Q65 145 92 124 L100 112 Q83 96 100 99Z",f:0,s:1,w:3},
+      {p:"M100 99 Q124 55 152 56 Q162 77 135 101 Q154 104 145 128 Q135 145 108 124 L100 112 Q117 96 100 99Z",f:0,s:1,w:3},
+      {p:"M91 97 Q72 71 57 65 Q54 83 75 98Z M109 97 Q128 71 143 65 Q146 83 125 98Z M88 111 Q67 104 63 121 Q66 136 88 121Z M112 111 Q133 104 137 121 Q134 136 112 121Z",f:1},
+      {p:"M100 85 Q95 99 100 123 Q105 99 100 85Z",f:2},
+      {p:"M100 86 Q94 76 87 74 M100 86 Q106 76 113 74 M75 89 L79 92 M125 89 L121 92",s:2,w:2.5},
+      {p:"M100 39 L103 45 L109 48 L103 51 L100 57 L97 51 L91 48 L97 45Z M100 139 L103 145 L109 148 L103 151 L100 157 L97 151 L91 148 L97 145Z",f:2}
+    ]
+  },
+  {
+    id: "paradox", name: "Paradox", rarity: "Transcendent", weight: 2,
+    colors: ["#716ab5", "#a6bfea", "#f0d8f8"],
+    description: "A contradiction that stands where the rules of understanding fall apart.",
+    motif: [
+      {p:"M50 44 H119 V113 H50Z M83 77 H152 V146 H83Z M50 44 L83 77 M119 44 L152 77 M119 113 L152 146 M50 113 L83 146",s:0,w:15},
+      {p:"M50 44 H119 M50 113 H119",s:1,w:9},
+      {p:"M50 44 V113 M119 44 V113",s:2,w:9},
+      {p:"M50 44 L83 77 M119 44 L152 77 M119 113 L152 146 M50 113 L83 146",s:0,w:15},
+      {p:"M50 44 L83 77 M119 44 L152 77 M119 113 L152 146 M50 113 L83 146",s:1,w:9},
+      {p:"M83 77 H152 V146 H83Z",s:0,w:15},
+      {p:"M83 77 H152 M83 146 H152",s:1,w:9},
+      {p:"M83 77 V146 M152 77 V146",s:2,w:9},
+      {p:"M119 62 V93",s:0,w:15},
+      {p:"M119 62 V93",s:2,w:9},
+      {p:"M53 47 H116 M53 110 H71 M86 80 H106 M132 80 H149 M86 143 H149",s:2,w:1.6},
+      {p:"M53 51 V104 M86 84 V139 M149 84 V139 M116 51 V104",s:1,w:1.6},
+      {p:"M96 29 L99 35 L105 38 L99 41 L96 47 L93 41 L87 38 L93 35Z M104 153 L107 159 L113 162 L107 165 L104 171 L101 165 L95 162 L101 159Z",f:2}
+    ]
+  },
+  {
+    id: "consciousness", name: "Consciousness", rarity: "Mythic", weight: 8,
+    colors: ["#746aaa", "#a8c0e0", "#f1e5c9"],
+    description: "The silent witness through which the universe becomes aware of itself.",
+    motif: [
+      {p:"M72 153 V127 Q52 113 52 90 Q52 48 95 44 Q132 41 145 76 L153 94 L144 101 V116 Q144 125 132 126 H116 V153Z",f:0,s:1,w:3.5},
+      {p:"M93 58 A31 31 0 1 1 92.99 58Z",s:1,w:3},
+      {p:"M70 89 Q93 66 116 89 Q93 112 70 89Z",s:2,w:3},
+      {p:"M93 78 A11 11 0 1 1 92.99 78Z",f:1},
+      {p:"M93 81 L95 87 L101 89 L95 91 L93 97 L91 91 L85 89 L91 87Z",f:2},
+      {p:"M93 51 V43 M65 61 L59 54 M121 61 L127 54 M57 89 H49 M129 89 H137 M93 132 V139",s:2,w:2.5}
+    ]
+  },
+  {
+    id: "possibility", name: "Possibility", rarity: "Mythic", weight: 8,
+    colors: ["#729fba", "#b2d8cd", "#f8dfa8"],
+    description: "All the paths not yet taken, waiting at the edge of what could be.",
+    motif: [
+      {p:"M100 145 V108 Q100 91 74 81 L46 57 M100 108 V49 M100 108 Q100 91 126 81 L154 57",s:0,w:7},
+      {p:"M100 108 Q94 86 80 73 L72 44 M100 108 Q106 86 120 73 L128 44",s:1,w:3.5},
+      {p:"M100 145 V108 Q100 91 74 81 L46 57 M100 108 V49 M100 108 Q100 91 126 81 L154 57",s:1,w:2.5},
+      {p:"M100 30 L105 42 L117 47 L105 52 L100 64 L95 52 L83 47 L95 42Z",f:2},
+      {p:"M46 47 L56 57 L46 67 L36 57Z M154 47 L164 57 L154 67 L144 57Z",f:1},
+      {p:"M72 36 L80 44 L72 52 L64 44Z M128 36 L136 44 L128 52 L120 44Z",f:2},
+      {p:"M100 135 L110 145 L100 155 L90 145Z",f:2}
+    ]
+  },
+  {
+    id: "existence", name: "Existence", rarity: "Mythic", weight: 8,
+    colors: ["#6c929e", "#acd0d2", "#e5f1d9"],
+    description: "The quiet miracle that there is something, rather than nothing.",
+    motif: [
+      {p:"M100 52 A48 48 0 1 1 99.99 52Z",s:1,w:2},
+      {p:"M100 72 A28 28 0 1 1 99.99 72Z",f:0},
+      {p:"M100 82 A18 18 0 1 1 99.99 82Z",f:2},
+      {p:"M100 35 V43 M100 157 V165 M35 100 H43 M157 100 H165",s:1,w:3}
     ]
   }
 
