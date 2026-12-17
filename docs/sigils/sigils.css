@@ -365,3 +365,8 @@ main { position: relative; padding: 28px 24px 60px; }
   .sigils-game .topbar { padding-block: 10px; }
   .sigils-game .draw .meaning { font-size: .74rem; line-height: 1.35; }
 }
+
+.rarity[data-tier="Epic"] { color: #c5a0ed; }
+.rarity[data-tier="Epic"]::before { content: "✧✧"; letter-spacing: -.08em; }
+.rarity[data-tier="Transcendent"] { color: #f1a8ce; }
+.rarity[data-tier="Transcendent"]::before { content: "✦✧✦"; }
