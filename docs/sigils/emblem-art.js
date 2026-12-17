@@ -22,6 +22,26 @@ export function paint(canvas, emblem) {
     ctx.beginPath();ctx.moveTo(0,-95);ctx.lineTo(4,-90);ctx.lineTo(0,-85);ctx.lineTo(-4,-90);ctx.closePath();
     ctx.fillStyle=highlight;ctx.fill();ctx.restore();
   }
+  if (["Epic","Mythic","Transcendent"].includes(emblem.rarity)) {
+    const ornate = emblem.rarity !== "Epic";
+    for (let i=0;i<4;i++) {
+      ctx.save(); ctx.translate(100,100); ctx.rotate(Math.PI/4+i*Math.PI/2);
+      ctx.beginPath(); ctx.moveTo(0,-96); ctx.lineTo(3,-92); ctx.lineTo(0,-88); ctx.lineTo(-3,-92); ctx.closePath();
+      ctx.strokeStyle=highlight+"bd"; ctx.lineWidth=1; ctx.stroke();
+      if (ornate) { ctx.fillStyle=highlight+"80"; ctx.fill(); }
+      ctx.restore();
+    }
+    if (ornate) {
+      ctx.save(); ctx.shadowColor=accent; ctx.shadowBlur=5;
+      circle(97,accent+"65",.9); ctx.restore();
+      for(let i=0;i<8;i++){
+        const a=i*Math.PI/4;
+        ctx.beginPath();ctx.arc(100,100,95,a-.12,a+.12);
+        ctx.strokeStyle=highlight+"a0";ctx.lineWidth=1.2;ctx.stroke();
+      }
+    }
+    if(emblem.rarity==="Transcendent") circle(99,highlight+"a0",1);
+  }
   ctx.lineCap="round"; ctx.lineJoin="round";
   for (const m of emblem.motif) {
     ctx.save();
