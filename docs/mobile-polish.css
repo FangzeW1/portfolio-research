@@ -1,0 +1,129 @@
+/* Phone-only refinements. Keep the desktop orbital system and existing layouts intact. */
+.mobile-constellation { display:none; }
+@media (max-width:700px) {
+  .wrap { width:min(calc(100% - 32px), 1280px); }
+  .site-header .nav { min-height:60px; gap:8px; padding-block:7px; }
+  .site-header .brand { font-size:clamp(.86rem,3.8vw,1.06rem); letter-spacing:-.025em; }
+  .site-header .brand span { margin-left:4px; }
+  .js .site-header .menu-toggle { min-width:76px; min-height:44px; padding-inline:10px; border-radius:5px; }
+  .js .site-header #site-nav { border-radius:0 0 8px 8px; max-height:calc(100dvh - 60px); }
+  .js .site-header #site-nav a { min-height:48px; padding-inline:10px; }
+  .js .site-header #site-nav a[aria-current="page"] { box-shadow:inset 3px 0 #ad8950; }
+
+  /* A compact introduction, followed by a dedicated touch-friendly orbital map. */
+  .home-hero.home-hero-intro {
+    width:min(calc(100% - 32px), 520px);
+    grid-template-columns:minmax(0,1fr); gap:18px; padding-block:32px 26px;
+  }
+  .home-hero-intro .hero-intro-copy { position:relative; grid-row:1; }
+  .home-hero-intro .hero-intro-copy .eyebrow { font-size:clamp(.62rem,2.45vw,.74rem); letter-spacing:.065em; margin:0 0 8px; }
+  .home-hero-intro #intro-heading { font-size:clamp(2.3rem,10.6vw,3.25rem); line-height:1.05; margin:0 0 10px; }
+  .home-hero-intro .hero-subtitle { font-size:clamp(1.18rem,5.1vw,1.5rem); line-height:1.25; margin:0 auto 14px; max-width:28ch; }
+  .home-hero-intro .hero-intro-copy .lead { font-size:.94rem; line-height:1.65; max-width:38ch; margin:0 auto; }
+  .home-hero-intro .hero-actions { gap:16px; margin-top:18px; }
+  .home-hero-intro .hero-actions .profile-link { width:clamp(62px,18vw,76px); font-size:.73rem; }
+  .home-hero-intro .hero-actions .profile-link + .profile-link { margin-top:0; }
+  .home-hero-intro .home-hero-visual { display:none; }
+
+  .mobile-constellation { display:block; grid-row:2; min-width:0; position:relative; max-width:420px; width:100%; margin:0 auto; }
+  .mobile-orbit-map { position:relative; height:clamp(234px,70vw,284px); margin-inline:auto; isolation:isolate; }
+  .mobile-orbit-map::before {
+    content:""; position:absolute; inset:8px 12px;
+    background:radial-gradient(circle at 11% 24%,#b5a08e 0 1px,transparent 1.6px),
+      radial-gradient(circle at 88% 21%,#b5a08e 0 1px,transparent 1.6px),
+      radial-gradient(circle at 15% 79%,#b5a08e 0 1px,transparent 1.6px),
+      radial-gradient(circle at 94% 71%,#b5a08e 0 1px,transparent 1.6px),
+      radial-gradient(circle at 50% 7%,#b5a08e 0 1px,transparent 1.6px);
+    opacity:.65; pointer-events:none;
+  }
+  .mobile-orbit-ring { position:absolute; top:50%; left:50%; width:78%; height:78%; border:1px solid #b9a998; border-radius:50%; transform:translate(-50%,-50%) rotate(-27deg); pointer-events:none; opacity:.72; }
+  .mobile-orbit-ring:nth-child(2) { width:66%; height:91%; border-style:dashed; transform:translate(-50%,-50%) rotate(33deg); opacity:.62; }
+  .mobile-orbit-ring:nth-child(3) { width:93%; height:56%; transform:translate(-50%,-50%) rotate(18deg); }
+  .mobile-orbit-ring:nth-child(4) { width:53%; height:64%; transform:translate(-50%,-50%) rotate(-10deg); opacity:.54; }
+  .mobile-atlas-orb {
+    position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+    width:clamp(104px,31vw,133px); aspect-ratio:1; display:grid; place-content:center; text-align:center; 
+    border:1px solid #ad8950; border-radius:50%; color:#654621; text-decoration:none;
+    background:radial-gradient(ellipse at 28% 24%,#fff1ce 0%,#ecd09a 57%,#d4aa61 100%);
+    box-shadow:inset 0 0 14px #a57c4440,0 4px 12px #83684222; font-family:Georgia,serif; line-height:1.15;
+  }
+  .mobile-atlas-orb::before { content:""; position:absolute; inset:0 29%; border:1px solid #a57c4455; border-radius:50%; pointer-events:none; }
+  .mobile-atlas-orb::after { content:""; position:absolute; inset:29% 0; border:1px solid #a57c4455; border-radius:50%; pointer-events:none; }
+  .mobile-atlas-orb span,.mobile-atlas-orb strong { position:relative; z-index:1; }
+  .mobile-atlas-orb span { font-size:.74rem; font-weight:bold; }
+  .mobile-atlas-orb strong { font-size:1.45rem; letter-spacing:.02em; }
+  .mobile-atlas-orb span:last-child { font-style:italic; font-weight:normal; font-size:.72rem; }
+  .mobile-orbit-link { position:absolute; z-index:1; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:6px; min-width:92px; min-height:48px; padding:3px 5px; color:#654c3d; font-family:ui-monospace,monospace; font-size:clamp(.64rem,2.8vw,.76rem); line-height:1.2; font-weight:700; text-decoration:none; text-align:center; background:radial-gradient(ellipse,#f8f4ed 34%,#f8f4ed00 73%); }
+  .mobile-orbit-link .mobile-orbit-dot { display:block; width:13px; height:13px; border:1px solid #967249; border-radius:50%; background:radial-gradient(circle at 30% 30%,#d0b18a,#885b40); box-shadow:0 0 0 3px #f8f4ed; }
+  .mobile-orbit-link.pathways { left:3%; top:8%; }
+  .mobile-orbit-link.rag { right:3%; top:8%; }
+  .mobile-orbit-link.sigils { left:3%; bottom:8%; }
+  .mobile-orbit-link.bench { right:3%; bottom:8%; }
+  .mobile-orbit-link.rag .mobile-orbit-dot { background:radial-gradient(circle at 30% 30%,#e7c981,#aa7e34); }
+  .mobile-orbit-link.bench .mobile-orbit-dot { background:radial-gradient(circle at 30% 30%,#e9af84,#b66f42); }
+  .mobile-orbit-link:active,.mobile-atlas-orb:active { filter:brightness(1.06); }
+  .mobile-constellation-hint { margin:0; text-align:center; color:#79685a; font-size:.75rem; letter-spacing:.03em; }
+  @media(prefers-reduced-motion:no-preference) {
+    .mobile-orbit-ring:nth-child(3) { animation:mobile-orbit-sway 18s ease-in-out infinite alternate; }
+    @keyframes mobile-orbit-sway { from {transform:translate(-50%,-50%) rotate(12deg)} to {transform:translate(-50%,-50%) rotate(24deg)} }
+  }
+
+  /* The flagship reads as its own gold-framed showcase on a phone. */
+  .home-hero-intro .hero-featured-project {
+    grid-row:3; min-width:0; padding:14px 14px 18px; background:var(--surface); border:1px solid #ad8950; border-radius:9px;
+    box-shadow:0 5px 18px #60453610;
+  }
+  .hero-featured-project .hero-atlas-preview { width:100%; margin:0 auto 14px; border-radius:5px; box-shadow:none; }
+  .hero-featured-project #featured-heading { font-size:clamp(1.45rem,6vw,1.85rem); margin-bottom:10px; }
+  .hero-featured-project .project-copy .lead { font-size:1rem; line-height:1.4; margin-inline:auto; max-width:26ch; }
+  .hero-featured-project .project-copy p { font-size:.91rem; line-height:1.55; }
+  .hero-featured-project .project-copy .project-meta { font-size:.69rem; }
+  .hero-featured-project .project-links { display:flex; gap:8px; margin-top:14px; }
+  .hero-featured-project .project-links > a { flex:1 1 0; text-align:center; white-space:nowrap; }
+
+  /* Shared card and touch-target polish. */
+  .selected-work-band .selected-work { padding-block:30px 34px; }
+  .selected-work .selected-work-heading { grid-template-columns:minmax(0,1fr) auto; gap:10px; align-items:center; }
+  .selected-work .selected-work-heading h2 { font-size:1.47rem; }
+  .selected-work .selected-work-heading > a { justify-self:end; font-size:.8rem; padding:9px 10px; white-space:nowrap; }
+  .selected-work .selected-work-heading .selected-work-stars { grid-column:1/-1; grid-row:2; width:min(100%,230px); }
+  .selected-work .selected-projects { gap:16px; }
+  .selected-work .selected-projects > .work-card, .project-showcase-grid .project-app-card { border-radius:7px; overflow:hidden; box-shadow:0 4px 14px #60453612; }
+  .selected-work .work-card-copy, .project-showcase-grid .project-app-copy { padding:16px; }
+  .work-card-copy h3,.project-app-copy h2 { font-size:1.38rem; }
+  .project-app-copy .pill { font-size:.72rem; white-space:normal; }
+  .work-card-links,.project-app-card .project-app-actions { width:100%; display:flex; flex-wrap:wrap; gap:8px; }
+  .work-card-links > a,.project-app-actions > a { flex:1 1 112px; text-align:center; }
+  a.button-link, .project-try-pending { min-height:44px; line-height:1.35; display:inline-flex; align-items:center; justify-content:center; }
+  .project-showcase-grid { grid-template-columns:minmax(0,1fr); gap:18px; }
+  .project-showcase-grid .project-app-preview img { object-fit:cover; }
+  #sigils .project-app-preview img { transform:none; }
+
+  /* More breathing room for the other mobile pages, using the existing warm palette. */
+  .projects-hero, .research-hero, .contact-page > .hero, .research-article > .hero { padding-top:26px; }
+  .projects-hero h1,.research-hero h1,.contact-page > .hero h1,.research-article > .hero h1 { font-size:clamp(1.85rem,7vw,2.35rem); }
+  .projects-hero > .lead,.research-hero > .lead,.contact-page > .hero > .lead,.research-article > .hero > .lead { font-size:.98rem; line-height:1.55; }
+  .home-research-categories { grid-template-columns:minmax(0,1fr); gap:8px; }
+  .home-research-categories .research-link,.research-entry { border:1px solid var(--line); border-left:3px solid #ad8950; border-radius:4px; background:var(--surface); padding:12px 13px; }
+  .home-research-categories .research-link:nth-child(3) { border-left:3px solid #ad8950; padding-left:13px; }
+  .home-research-categories .research-link:nth-child(n+3) { border-top:1px solid var(--line); }
+  .research-entry .button-link { width:100%; }
+  .contact-panel,.research-article > .panel { border-radius:7px; }
+  .contact-panel input,.contact-panel textarea,.contact-panel select { min-height:44px; font-size:16px; }
+  .case-study-preview { margin-top:16px; }
+  .research-article > .hero .project-links { gap:8px; }
+  .research-article > .hero .project-links a.button-link { font-size:.84rem; }
+  .portfolio-assistant .portfolio-assistant-launcher { min-height:44px; padding:8px 12px; }
+  .portfolio-assistant .portfolio-assistant-star { font-size:21px; }
+  body:has(.portfolio-assistant) .footer { padding-bottom:max(76px,calc(env(safe-area-inset-bottom) + 66px)); }
+}
+@media (max-width:350px) {
+  .site-header .nav { width:calc(100% - 24px); }
+  .site-header .brand { font-size:.8rem; }
+  .js .site-header .menu-toggle { min-width:68px; }
+  .mobile-orbit-link { min-width:84px; }
+  .mobile-orbit-link.pathways,.mobile-orbit-link.sigils { left:0; }
+  .mobile-orbit-link.rag,.mobile-orbit-link.bench { right:0; }
+  .selected-work .selected-work-heading h2 { font-size:1.32rem; }
+  .selected-work .selected-work-heading > a { font-size:.76rem; }
+}

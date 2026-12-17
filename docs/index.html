@@ -221,6 +221,7 @@ main { overflow-x: clip; }
   .hero-featured-side-star.secondary { right:5px; top:auto; bottom:57px; width:clamp(32px,3vw,44px); }
 }
 </style>
+  <link rel="stylesheet" href="mobile-polish.css?v=1">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -906,6 +907,20 @@ document.addEventListener('DOMContentLoaded', () => {
 </script>
         <p class="constellation-hint">Drag to rotate · Select a project</p>
       </div>
+      <nav class="mobile-constellation" aria-label="Project constellation">
+        <div class="mobile-orbit-map">
+          <span class="mobile-orbit-ring" aria-hidden="true"></span>
+          <span class="mobile-orbit-ring" aria-hidden="true"></span>
+          <span class="mobile-orbit-ring" aria-hidden="true"></span>
+          <span class="mobile-orbit-ring" aria-hidden="true"></span>
+          <a class="mobile-atlas-orb" href="https://atlas.fwang-is373.lol/" aria-label="Open the live ATLAS application"><span>Featured</span><strong>ATLAS</strong><span>Tap to explore</span></a>
+          <a class="mobile-orbit-link pathways" href="career-pathway-case-study.html"><span class="mobile-orbit-dot" aria-hidden="true"></span><span>Career<br>Pathways</span></a>
+          <a class="mobile-orbit-link rag" href="rag-case-study.html"><span class="mobile-orbit-dot" aria-hidden="true"></span>RAG Chatbot</a>
+          <a class="mobile-orbit-link sigils" href="https://fangzew1.github.io/sigils/"><span class="mobile-orbit-dot" aria-hidden="true"></span>Sigils</a>
+          <a class="mobile-orbit-link bench" href="bench-bolt.html"><span class="mobile-orbit-dot" aria-hidden="true"></span>Bench &amp; Bolt</a>
+        </div>
+        <p class="mobile-constellation-hint">Select a project</p>
+      </nav>
       <section class="hero-featured-project" id="featured-project" aria-labelledby="featured-heading">
         <svg class="atlas-arrow-constellations" viewBox="-14 0 118 76" aria-hidden="true" focusable="false">
           <g fill="none" stroke="#947563" stroke-opacity=".26" stroke-width=".8" stroke-linecap="round" stroke-linejoin="round">
