@@ -111,7 +111,7 @@
         <circle cx="80" cy="80" r="12" fill="#EDE2D3" stroke="#A05236"/><circle cx="80" cy="80" r="5" fill="#B38B35"/>
       </svg>
     </div>
-    <div class="research-layout"><nav class="research-toc" aria-label="Research contents"><h2 class="toc-title">Contents</h2><details open><summary><span>Contents</span><span class="toc-current">Research topics</span></summary><div class="toc-links"><a href="#ai-retrieval-heading"><span class="toc-number">01</span>AI &amp; Information Retrieval</a><a href="#application-engineering-heading"><span class="toc-number">02</span>Application Engineering</a><a href="#infrastructure-operations-heading"><span class="toc-number">03</span>Infrastructure &amp; Development Operations</a><a href="#career-planning-heading"><span class="toc-number">04</span>Career &amp; Planning</a><a href="#study-lab"><span class="toc-number">05</span>Interactive study lab</a></div></details></nav><div class="research-body"><section class="section research-primary" aria-labelledby="ai-retrieval-heading">
+    <div class="research-layout"><nav class="research-toc" aria-label="Research contents"><h2 class="toc-title">Contents</h2><details open><summary><span>Contents</span><span class="toc-current">Research topics</span></summary><div class="toc-links"><a href="#ai-retrieval-heading"><span class="toc-number">01</span>AI &amp; Information Retrieval</a><a href="#application-engineering-heading"><span class="toc-number">02</span>Application Engineering</a><a href="#infrastructure-operations-heading"><span class="toc-number">03</span>Infrastructure &amp; Development Operations</a><a href="#career-planning-heading"><span class="toc-number">04</span>Career &amp; Planning</a></div></details></nav><div class="research-body"><section class="section research-primary" aria-labelledby="ai-retrieval-heading">
       <h2 id="ai-retrieval-heading">AI &amp; Information Retrieval</h2>
       <div class="research-catalogue">
         <article class="research-entry"><p class="eyebrow">Catalogue / 01</p><h3>RAG and Vector Search</h3><p>Embeddings, LanceDB, retrieval quality, source attribution, and grounded answers.</p><a class="button-link project-research" href="rag.html" aria-label="Read research: RAG and Vector Search">Read research</a></article>
@@ -186,17 +186,13 @@
       if (target.getBoundingClientRect().top <= threshold + 20) index = i;
     });
     if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4) {
-      const requested = targets.findIndex(target => '#' + target.id === location.hash);
-      if (requested >= 0 && targets[requested].getBoundingClientRect().top >= threshold &&
-          targets[requested].getBoundingClientRect().top < window.innerHeight) index = requested;
-      else if (targets.at(-1).getBoundingClientRect().top < window.innerHeight) index = targets.length - 1;
+      index = targets.length - 1;
     }
     links.forEach((link, i) => {
       if (i === index) link.setAttribute('aria-current','location');
       else link.removeAttribute('aria-current');
     });
-    nav.querySelector('.toc-current').textContent = index === targets.length - 1 ?
-      'Interactive study lab' : targets[index].textContent;
+    nav.querySelector('.toc-current').textContent = targets[index].textContent;
   }
   mode();
   mobile.addEventListener('change', mode);
