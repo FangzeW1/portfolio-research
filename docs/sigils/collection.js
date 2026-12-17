@@ -1,6 +1,6 @@
-import { emblems } from "./catalog.js?v=collection-1";
-import { paint } from "./emblem-art.js";
-import { createCollection } from "./collection-store.js?v=reset-1";
+import { emblems } from "./catalog.js?v=rarities-1";
+import { paint } from "./emblem-art.js?v=rarities-1";
+import { createCollection } from "./collection-store.js?v=rarities-1";
 
 const collection=createCollection(emblems);
 const grid=document.querySelector("#collection-grid");
