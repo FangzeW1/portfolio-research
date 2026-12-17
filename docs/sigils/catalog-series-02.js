@@ -97,7 +97,7 @@ export const seriesTwo = [
     ]
   },
   {
-    id: "crystal", name: "Crystal", rarity: "Uncommon", weight: 50,
+    id: "crystal", name: "Crystal", rarity: "Common", weight: 100,
     colors: ["#9a85d8", "#bde7ef", "#f3edff"],
     description: "Geometry born in darkness, gathering hidden light into a thousand facets.",
     motif: [
@@ -120,7 +120,7 @@ export const seriesTwo = [
     ]
   },
   {
-    id: "blood", name: "Blood", rarity: "Uncommon", weight: 50,
+    id: "blood", name: "Blood", rarity: "Common", weight: 100,
     colors: ["#d44b62", "#8f2943", "#f7a4a4"],
     description: "The red thread that binds the body to its beating heart.",
     motif: [
@@ -159,7 +159,7 @@ export const seriesTwo = [
     ]
   },
   {
-    id: "dream", name: "Dream", rarity: "Uncommon", weight: 50,
+    id: "dream", name: "Dream", rarity: "Common", weight: 100,
     colors: ["#ad82d0", "#e6c9ee", "#f8d6a1"],
     description: "A world woven behind closed eyes, where the impossible has no name.",
     motif: [
@@ -251,7 +251,7 @@ export const seriesTwo = [
     ]
   },
   {
-    id: "gravity", name: "Gravity", rarity: "Epic", weight: 12,
+    id: "gravity", name: "Gravity", rarity: "Mythic", weight: 8,
     colors: ["#818df2", "#b9c3ff", "#e5e5fa"],
     description: "The quiet pull that gathers distant things, bending even the paths they meant to take.",
     motif: [
@@ -263,7 +263,7 @@ export const seriesTwo = [
     ]
   },
   {
-    id: "poison", name: "Poison", rarity: "Uncommon", weight: 50,
+    id: "poison", name: "Poison", rarity: "Common", weight: 100,
     colors: ["#9edb58", "#76539f", "#e4ffad"],
     description: "A quiet corruption, turning what once sustained life into the very thing that unravels it.",
     motif: [
@@ -306,8 +306,8 @@ export const seriesTwo = [
 {
   "id": "hope",
   "name": "Hope",
-  "rarity": "Uncommon",
-  "weight": 50,
+  "rarity": "Common",
+  "weight": 100,
   "colors": [
     "#e9a55d",
     "#ffe5a1",
@@ -338,8 +338,8 @@ export const seriesTwo = [
 {
   "id": "fear",
   "name": "Fear",
-  "rarity": "Uncommon",
-  "weight": 50,
+  "rarity": "Common",
+  "weight": 100,
   "colors": [
     "#798b9a",
     "#b8c7cf",
@@ -510,8 +510,8 @@ export const seriesTwo = [
 {
   "id": "nightmare",
   "name": "Nightmare",
-  "rarity": "Rare",
-  "weight": 20,
+  "rarity": "Uncommon",
+  "weight": 50,
   "colors": [
     "#a35b91",
     "#553b78",
@@ -707,8 +707,8 @@ export const seriesTwo = [
 {
   "id": "ocean",
   "name": "Ocean",
-  "rarity": "Uncommon",
-  "weight": 50,
+  "rarity": "Common",
+  "weight": 100,
   "colors": [
     "#287f9f",
     "#65d4ce",
@@ -808,8 +808,8 @@ export const seriesTwo = [
 {
   "id": "color",
   "name": "Color",
-  "rarity": "Rare",
-  "weight": 20,
+  "rarity": "Uncommon",
+  "weight": 50,
   "colors": [
     "#ed83b2",
     "#72d8ce",
@@ -856,8 +856,8 @@ export const seriesTwo = [
 {
   "id": "hate",
   "name": "Hate",
-  "rarity": "Uncommon",
-  "weight": 50,
+  "rarity": "Common",
+  "weight": 100,
   "colors": [
     "#b83e59",
     "#e87a62",
@@ -892,8 +892,8 @@ export const seriesTwo = [
 {
   "id": "glass",
   "name": "Glass",
-  "rarity": "Uncommon",
-  "weight": 50,
+  "rarity": "Common",
+  "weight": 100,
   "colors": [
     "#8bbecb",
     "#d8f5f1",
@@ -967,8 +967,8 @@ export const seriesTwo = [
 {
   "id": "fiction",
   "name": "Fiction",
-  "rarity": "Rare",
-  "weight": 20,
+  "rarity": "Uncommon",
+  "weight": 50,
   "colors": [
     "#bd8bc9",
     "#f0b28f",
@@ -1006,8 +1006,8 @@ export const seriesTwo = [
 {
   "id": "reality",
   "name": "Reality",
-  "rarity": "Epic",
-  "weight": 12,
+  "rarity": "Mythic",
+  "weight": 8,
   "colors": [
     "#739c9a",
     "#d4c9a5",
@@ -1082,8 +1082,8 @@ export const seriesTwo = [
 {
   "id": "despair",
   "name": "Despair",
-  "rarity": "Rare",
-  "weight": 20,
+  "rarity": "Uncommon",
+  "weight": 50,
   "colors": [
     "#545578",
     "#9993b6",
@@ -1123,8 +1123,8 @@ export const seriesTwo = [
 {
   "id": "logic",
   "name": "Logic",
-  "rarity": "Rare",
-  "weight": 20,
+  "rarity": "Uncommon",
+  "weight": 50,
   "colors": [
     "#438e91",
     "#a0d6c4",
@@ -1231,8 +1231,8 @@ export const seriesTwo = [
 {
   "id": "gold",
   "name": "Gold",
-  "rarity": "Uncommon",
-  "weight": 50,
+  "rarity": "Common",
+  "weight": 100,
   "colors": [
     "#b77a25",
     "#edbf58",
@@ -1540,8 +1540,8 @@ export const seriesTwo = [
 {
   "id": "pride",
   "name": "Pride",
-  "rarity": "Epic",
-  "weight": 12,
+  "rarity": "Rare",
+  "weight": 20,
   "colors": [
     "#7950a0",
     "#d7a657",
@@ -1584,8 +1584,8 @@ export const seriesTwo = [
 {
   "id": "greed",
   "name": "Greed",
-  "rarity": "Rare",
-  "weight": 20,
+  "rarity": "Uncommon",
+  "weight": 50,
   "colors": [
     "#477c64",
     "#d3ad58",
@@ -1632,8 +1632,8 @@ export const seriesTwo = [
 {
   "id": "lust",
   "name": "Lust",
-  "rarity": "Rare",
-  "weight": 20,
+  "rarity": "Uncommon",
+  "weight": 50,
   "colors": [
     "#a93d65",
     "#e47991",
@@ -1691,8 +1691,8 @@ export const seriesTwo = [
 {
   "id": "envy",
   "name": "Envy",
-  "rarity": "Rare",
-  "weight": 20,
+  "rarity": "Uncommon",
+  "weight": 50,
   "colors": [
     "#376b59",
     "#83bc79",
@@ -1847,8 +1847,8 @@ export const seriesTwo = [
 {
   "id": "wrath",
   "name": "Wrath",
-  "rarity": "Epic",
-  "weight": 12,
+  "rarity": "Rare",
+  "weight": 20,
   "colors": [
     "#9d3940",
     "#e66a48",
@@ -1919,8 +1919,8 @@ export const seriesTwo = [
 {
   "id": "humility",
   "name": "Humility",
-  "rarity": "Epic",
-  "weight": 12,
+  "rarity": "Rare",
+  "weight": 20,
   "colors": [
     "#9b927d",
     "#b6c9a4",
@@ -1975,8 +1975,8 @@ export const seriesTwo = [
 {
   "id": "charity",
   "name": "Charity",
-  "rarity": "Rare",
-  "weight": 20,
+  "rarity": "Uncommon",
+  "weight": 50,
   "colors": [
     "#709e91",
     "#d5b780",
@@ -2016,8 +2016,8 @@ export const seriesTwo = [
 {
   "id": "chastity",
   "name": "Chastity",
-  "rarity": "Rare",
-  "weight": 20,
+  "rarity": "Uncommon",
+  "weight": 50,
   "colors": [
     "#8499ae",
     "#d0dfd7",
@@ -2070,8 +2070,8 @@ export const seriesTwo = [
 {
   "id": "kindness",
   "name": "Kindness",
-  "rarity": "Rare",
-  "weight": 20,
+  "rarity": "Uncommon",
+  "weight": 50,
   "colors": [
     "#80b6ac",
     "#e6a76f",
@@ -2175,8 +2175,8 @@ export const seriesTwo = [
 {
   "id": "patience",
   "name": "Patience",
-  "rarity": "Epic",
-  "weight": 12,
+  "rarity": "Rare",
+  "weight": 20,
   "colors": [
     "#7c987e",
     "#c5a475",
@@ -2498,8 +2498,8 @@ export const seriesTwo = [
 {
   "id": "sacrifice",
   "name": "Sacrifice",
-  "rarity": "Mythic",
-  "weight": 8,
+  "rarity": "Epic",
+  "weight": 12,
   "colors": [
     "#c49a50",
     "#b1c59c",
@@ -2570,8 +2570,8 @@ export const seriesTwo = [
       "w": 2
     }
   ],
-  "rarity": "Epic",
-  "weight": 12
+  "rarity": "Rare",
+  "weight": 20
 },
 {
   "id": "pestilence",
@@ -2646,8 +2646,8 @@ export const seriesTwo = [
       "f": 2
     }
   ],
-  "rarity": "Epic",
-  "weight": 12
+  "rarity": "Rare",
+  "weight": 20
 },
 {
   "id": "war",
@@ -2715,8 +2715,8 @@ export const seriesTwo = [
       "r": 40
     }
   ],
-  "rarity": "Epic",
-  "weight": 12
+  "rarity": "Rare",
+  "weight": 20
 },
 {
   "id": "conquest",
@@ -2761,14 +2761,14 @@ export const seriesTwo = [
       "w": 3
     }
   ],
-  "rarity": "Epic",
-  "weight": 12
+  "rarity": "Rare",
+  "weight": 20
 },
 {
   "id": "pollution",
   "name": "Pollution",
-  "rarity": "Rare",
-  "weight": 20,
+  "rarity": "Uncommon",
+  "weight": 50,
   "colors": [
     "#657b58",
     "#a9b77a",
@@ -2798,8 +2798,8 @@ export const seriesTwo = [
 {
   "id": "corruption",
   "name": "Corruption",
-  "rarity": "Epic",
-  "weight": 12,
+  "rarity": "Rare",
+  "weight": 20,
   "colors": [
     "#574064",
     "#86b9b5",
@@ -2834,8 +2834,8 @@ export const seriesTwo = [
 {
   "id": "oppression",
   "name": "Oppression",
-  "rarity": "Epic",
-  "weight": 12,
+  "rarity": "Rare",
+  "weight": 20,
   "colors": [
     "#716780",
     "#b6b0c7",
@@ -2880,8 +2880,8 @@ export const seriesTwo = [
 {
   "id": "extinction",
   "name": "Extinction",
-  "rarity": "Mythic",
-  "weight": 8,
+  "rarity": "Epic",
+  "weight": 12,
   "colors": [
     "#877b72",
     "#c5b49a",
@@ -2913,8 +2913,8 @@ export const seriesTwo = [
 {
   "id": "civilization",
   "name": "Civilization",
-  "rarity": "Epic",
-  "weight": 12,
+  "rarity": "Rare",
+  "weight": 20,
   "colors": [
     "#65858d",
     "#b8c9c4",
@@ -2950,8 +2950,8 @@ export const seriesTwo = [
 {
   "id": "technology",
   "name": "Technology",
-  "rarity": "Rare",
-  "weight": 20,
+  "rarity": "Uncommon",
+  "weight": 50,
   "colors": [
     "#397c88",
     "#7ac5c5",
