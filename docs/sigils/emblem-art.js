@@ -1,4 +1,5 @@
 export function paint(canvas, emblem) {
+  if (emblem.animated && emblem.id === "unclassified") { animateAnomaly(canvas); return; }
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
   ctx.scale(canvas.width/200,canvas.height/200);
@@ -74,4 +75,84 @@ export function paint(canvas, emblem) {
     if (m.s != null) {ctx.strokeStyle=emblem.colors[m.s];ctx.lineWidth=m.w||2;ctx.stroke(path);}
     ctx.restore();
   }
+}
+
+/* A continuous field, not a rotating object. Render only visible, revealed cards. */
+function animateAnomaly(canvas) {
+  canvas.classList.add("anomalous");
+  const ctx=canvas.getContext("2d");
+  if(!ctx) return;
+  const size=128, field=document.createElement("canvas");
+  field.width=field.height=size;
+  const fx=field.getContext("2d");
+  if(!fx) return;
+  const pixels=fx.createImageData(size,size), data=pixels.data;
+  const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+  let visible=false, frame=0, time=0, last=0;
+  const tau=Math.PI*2, sin=Math.sin, cos=Math.cos;
+  const clamp=(x)=>Math.max(0,Math.min(1,x));
+  function render(t) {
+    for(let y=0;y<size;y++) for(let x=0;x<size;x++){
+      const u=(x+.5-size/2)/(size/2),v=(y+.5-size/2)/(size/2);
+      const r=Math.hypot(u,v);
+      const a=sin(3.7*u+4.1*v+t*.29)+cos(5.3*v-2.9*u-t*.17);
+      const b=cos(6.2*u-3.4*v+t*.23)+sin(4.8*v+2.1*u+t*.13);
+      const p=u+.23*sin(5*v+a+t*.19),q=v+.21*cos(4*u+b-t*.11);
+      const f=sin(13*p+8*q+2.8*a)+cos(11*q-7*p+2.5*b);
+      const g=sin(17*p*q+3*a-2*b+t*.07);
+      const seam=Math.pow(1-Math.abs(sin(f*1.5+g)),9);
+      const plane=clamp(.5+.28*f+.16*g);
+      const edge=clamp((1.02-r)/.25);
+      const outside=clamp((r-.57)/.22);
+      const intensity=(.17+.65*plane+.28*seam)*(1-.65*outside);
+      const k=(y*size+x)*4;
+      data[k]=Math.round(42+intensity*(150+35*sin(a+g)));
+      data[k+1]=Math.round(47+intensity*(151+32*cos(b-g)));
+      data[k+2]=Math.round(60+intensity*(150+25*sin(b+a)));
+      data[k+3]=Math.round(255*edge*(.24+.76*clamp(plane+seam*.5))*(1-.48*outside));
+    }
+    fx.putImageData(pixels,0,0);
+    ctx.setTransform(canvas.width/200,0,0,canvas.height/200,0,0);
+    ctx.clearRect(0,0,200,200);
+    ctx.drawImage(field,0,0,200,200);
+    // Preserve a readable circular frame, with locally displaced fragments.
+    for(let j=0;j<3;j++){
+      ctx.beginPath();
+      for(let i=0;i<=180;i++){
+        const a=i/180*tau;
+        const local=Math.pow(.5+.5*sin(3*a+t*.19+j*.6),6);
+        const r=67+j*3.4+local*(3.5*sin(9*a-t*.31)+2*cos(15*a+t*.17));
+        const x=100+r*cos(a),y=100+r*sin(a);
+        if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+      }
+      ctx.closePath();ctx.strokeStyle=["#d8c9d899","#a9c7c9bb","#e5d8bf66"][j];ctx.lineWidth=j===1?1.1:.6;ctx.stroke();
+    }
+    for(let i=0;i<28;i++){
+      const a=i/28*tau;
+      const r=73+2*sin(5*a+t*.21);
+      ctx.beginPath();ctx.moveTo(100+r*cos(a),100+r*sin(a));
+      ctx.lineTo(100+(r+2.5)*cos(a),100+(r+2.5)*sin(a));
+      ctx.strokeStyle="#d8d1dc66";ctx.lineWidth=.65;ctx.stroke();
+    }
+  }
+  function active(){return canvas.isConnected && visible && !document.hidden && !reduced.matches && (!canvas.closest(".emblem") || canvas.closest(".emblem").classList.contains("is-flipped"));}
+  function tick(now){
+    frame=0;
+    if(!canvas.isConnected){observer.disconnect();changes.disconnect();document.removeEventListener("visibilitychange",wake);reduced.removeEventListener("change",wake);return;}
+    if(!active()) {last=0;return;}
+    if(!last || now-last>=48){time+=last?Math.min(.1,(now-last)/1000):0;last=now;render(time);}
+    frame=requestAnimationFrame(tick);
+  }
+  function wake(){if(!frame && (active()||!canvas.isConnected))frame=requestAnimationFrame(tick);}
+  const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;wake();});
+  const changes=new MutationObserver(wake);
+  observer.observe(canvas);
+  // Watch reveal state and removal; no animation work on ordinary cards.
+  const card=canvas.closest(".emblem");
+  if(card)changes.observe(card,{attributes:true,attributeFilter:["class"]});
+  const grid=document.querySelector("#draw, #collection-grid");
+  if(grid)changes.observe(grid,{childList:true});
+  document.addEventListener("visibilitychange",wake);
+  reduced.addEventListener("change",wake);
+  render(0);
 }
