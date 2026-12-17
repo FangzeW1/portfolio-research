@@ -16,7 +16,7 @@ const pagination=document.querySelector("#collection-pagination");
 const previous=document.querySelector("#collection-prev");
 const next=document.querySelector("#collection-next");
 const pageNumber=document.querySelector("#collection-page-number");
-const pageSize=100;
+const pageSize=50;
 let page=0;
 
 function closeOpen(except=null) {
