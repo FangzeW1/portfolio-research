@@ -302,5 +302,457 @@ export const seriesTwo = [
       {p:"M100 94 L103 103 L100 112 L97 103Z",f:1},
       {p:"M50 125 L67 143 M150 125 L133 143 M100 151 V164",s:0,w:3}
     ]
-  }
+  },
+{
+  "id": "hope",
+  "name": "Hope",
+  "rarity": "Uncommon",
+  "weight": 50,
+  "colors": [
+    "#e9a55d",
+    "#ffe5a1",
+    "#759fa9"
+  ],
+  "description": "The promise of a dawn not yet seen.",
+  "motif": [
+    {
+      "p": "M48 113 A52 52 0 0 1 152 113Z",
+      "f": 0
+    },
+    {
+      "p": "M63 113 A37 37 0 0 1 137 113Z",
+      "f": 1
+    },
+    {
+      "p": "M42 119 H158 M53 131 H147 M72 143 H128",
+      "s": 2,
+      "w": 4
+    },
+    {
+      "p": "M100 40 V52 M55 58 L64 68 M145 58 L136 68 M38 88 L49 92 M162 88 L151 92",
+      "s": 1,
+      "w": 3
+    }
+  ]
+},
+{
+  "id": "fear",
+  "name": "Fear",
+  "rarity": "Uncommon",
+  "weight": 50,
+  "colors": [
+    "#798b9a",
+    "#b8c7cf",
+    "#34414f"
+  ],
+  "description": "The shape uncertainty takes when the familiar falls away.",
+  "motif": [
+    {
+      "p": "M100 40 L151 76 L140 145 L100 159 L60 145 L49 76Z",
+      "f": 2
+    },
+    {
+      "p": "M100 48 L142 79 L131 138 L100 149 L69 138 L58 79Z",
+      "s": 0,
+      "w": 3
+    },
+    {
+      "p": "M72 82 L91 91 L80 103Z M128 82 L109 91 L120 103Z",
+      "f": 1
+    },
+    {
+      "p": "M100 105 Q119 105 115 132 Q100 142 85 132 Q81 105 100 105Z",
+      "f": 0
+    },
+    {
+      "p": "M100 112 Q109 112 108 128 H92 Q91 112 100 112Z",
+      "f": 2
+    },
+    {
+      "p": "M100 48 L91 68 L103 78 L97 91",
+      "s": 1,
+      "w": 2
+    }
+  ]
+},
+{
+  "id": "fate",
+  "name": "Fate",
+  "rarity": "Mythic",
+  "weight": 8,
+  "colors": [
+    "#cf9d68",
+    "#eac8ef",
+    "#fff0c5"
+  ],
+  "description": "Countless paths woven into a moment that cannot be undone.",
+  "motif": [
+    {
+      "p": "M47 48 Q150 74 100 100 T153 152 M100 40 Q40 74 100 100 T100 160 M153 48 Q50 74 100 100 T47 152",
+      "s": 0,
+      "w": 4
+    },
+    {
+      "p": "M47 48 Q45 130 153 152 M153 48 Q155 130 47 152",
+      "s": 1,
+      "w": 3
+    },
+    {
+      "p": "M100 83 L117 100 L100 117 L83 100Z",
+      "f": 2
+    },
+    {
+      "p": "M100 35 L105 40 L100 45 L95 40Z",
+      "f": 1,
+      "r": 0
+    },
+    {
+      "p": "M100 35 L105 40 L100 45 L95 40Z",
+      "f": 1,
+      "r": 60
+    },
+    {
+      "p": "M100 35 L105 40 L100 45 L95 40Z",
+      "f": 1,
+      "r": 120
+    },
+    {
+      "p": "M100 35 L105 40 L100 45 L95 40Z",
+      "f": 1,
+      "r": 180
+    },
+    {
+      "p": "M100 35 L105 40 L100 45 L95 40Z",
+      "f": 1,
+      "r": 240
+    },
+    {
+      "p": "M100 35 L105 40 L100 45 L95 40Z",
+      "f": 1,
+      "r": 300
+    }
+  ]
+},
+{
+  "id": "truth",
+  "name": "Truth",
+  "rarity": "Rare",
+  "weight": 20,
+  "colors": [
+    "#70b8ba",
+    "#d6f4e9",
+    "#f9e7bd"
+  ],
+  "description": "What remains when every comforting reflection is stripped away.",
+  "motif": [
+    {
+      "p": "M100 40 L145 65 L145 135 L100 160 L55 135 L55 65Z",
+      "f": 0
+    },
+    {
+      "p": "M100 49 L136 70 L136 130 L100 151 L64 130 L64 70Z",
+      "f": 1
+    },
+    {
+      "p": "M100 49 L136 70 L64 130 L64 70Z",
+      "f": 0
+    },
+    {
+      "p": "M100 49 L100 151 M64 70 L136 130",
+      "s": 2,
+      "w": 2
+    },
+    {
+      "p": "M100 81 L119 100 L100 119 L81 100Z",
+      "f": 2
+    },
+    {
+      "p": "M100 88 L112 100 L100 112 L88 100Z",
+      "f": 1
+    }
+  ]
+},
+{
+  "id": "illusion",
+  "name": "Illusion",
+  "rarity": "Rare",
+  "weight": 20,
+  "colors": [
+    "#d78ab7",
+    "#79c8cc",
+    "#f3d5ee"
+  ],
+  "description": "A convincing shape built from contradictions.",
+  "motif": [
+    {
+      "p": "M100 43 L157 143 H43 L100 43Z M100 75 L71 127 H129Z",
+      "f": 0
+    },
+    {
+      "p": "M100 43 L116 71 L71 143 H43Z",
+      "f": 1
+    },
+    {
+      "p": "M116 71 L157 143 H71 L87 127 H129 L100 75Z",
+      "f": 2
+    },
+    {
+      "p": "M100 43 L116 71 L100 75 L71 127 L87 127",
+      "s": 0,
+      "w": 2
+    }
+  ]
+},
+{
+  "id": "nightmare",
+  "name": "Nightmare",
+  "rarity": "Rare",
+  "weight": 20,
+  "colors": [
+    "#a35b91",
+    "#553b78",
+    "#e5a3bd"
+  ],
+  "description": "The dream that refuses to release its hold.",
+  "motif": [
+    {
+      "p": "M124 43 C68 40 43 91 65 132 C90 175 145 150 154 111 C124 138 88 112 91 83 Q95 58 124 43Z",
+      "f": 1
+    },
+    {
+      "p": "M124 43 C68 40 43 91 65 132 Q80 145 100 147 Q60 115 79 77 Q92 52 124 43Z",
+      "f": 0
+    },
+    {
+      "p": "M65 72 L48 58 L57 86 M60 112 L40 119 L70 126 M99 150 L91 165 L116 151 M140 139 L157 146 L150 121",
+      "f": 0
+    },
+    {
+      "p": "M119 67 L123 80 L136 84 L123 88 L119 101 L115 88 L102 84 L115 80Z",
+      "f": 2
+    }
+  ]
+},
+{
+  "id": "creation",
+  "name": "Creation",
+  "rarity": "Mythic",
+  "weight": 8,
+  "colors": [
+    "#e7b45e",
+    "#80d7bc",
+    "#fff4cb"
+  ],
+  "description": "The first spark from which a thousand forms unfold.",
+  "motif": [
+    {
+      "p": "M100 69 L131 100 L100 131 L69 100Z",
+      "f": 2
+    },
+    {
+      "p": "M100 69 L100 100 L69 100Z M100 100 L131 100 L100 131Z",
+      "f": 0
+    },
+    {
+      "p": "M100 38 L112 54 L100 65 L88 54Z",
+      "f": 0,
+      "r": 0
+    },
+    {
+      "p": "M100 38 L112 54 L100 65 L88 54Z",
+      "f": 1,
+      "r": 60
+    },
+    {
+      "p": "M100 38 L112 54 L100 65 L88 54Z",
+      "f": 0,
+      "r": 120
+    },
+    {
+      "p": "M100 38 L112 54 L100 65 L88 54Z",
+      "f": 1,
+      "r": 180
+    },
+    {
+      "p": "M100 38 L112 54 L100 65 L88 54Z",
+      "f": 0,
+      "r": 240
+    },
+    {
+      "p": "M100 38 L112 54 L100 65 L88 54Z",
+      "f": 1,
+      "r": 300
+    },
+    {
+      "p": "M100 29 V34 M100 66 V70",
+      "s": 2,
+      "w": 2,
+      "r": 0
+    },
+    {
+      "p": "M100 29 V34 M100 66 V70",
+      "s": 2,
+      "w": 2,
+      "r": 60
+    },
+    {
+      "p": "M100 29 V34 M100 66 V70",
+      "s": 2,
+      "w": 2,
+      "r": 120
+    },
+    {
+      "p": "M100 29 V34 M100 66 V70",
+      "s": 2,
+      "w": 2,
+      "r": 180
+    },
+    {
+      "p": "M100 29 V34 M100 66 V70",
+      "s": 2,
+      "w": 2,
+      "r": 240
+    },
+    {
+      "p": "M100 29 V34 M100 66 V70",
+      "s": 2,
+      "w": 2,
+      "r": 300
+    }
+  ]
+},
+{
+  "id": "destruction",
+  "name": "Destruction",
+  "rarity": "Mythic",
+  "weight": 8,
+  "colors": [
+    "#e47a4c",
+    "#8c4058",
+    "#ffd4a1"
+  ],
+  "description": "The force that breaks a whole into things that can never fit again.",
+  "motif": [
+    {
+      "p": "M94 43 L57 62 L43 96 L84 90 L99 72Z",
+      "f": 0
+    },
+    {
+      "p": "M108 44 L145 65 L157 94 L116 86 L105 69Z",
+      "f": 1
+    },
+    {
+      "p": "M43 108 L59 144 L92 157 L85 117 L66 103Z",
+      "f": 1
+    },
+    {
+      "p": "M157 108 L141 144 L108 157 L115 117 L134 103Z",
+      "f": 0
+    },
+    {
+      "p": "M100 83 L111 96 L104 104 L115 118 L96 110 L87 117 L91 99 L83 92Z",
+      "f": 2
+    },
+    {
+      "p": "M52 43 L62 49 M148 43 L138 49 M39 145 L49 139 M161 145 L151 139",
+      "s": 2,
+      "w": 3
+    }
+  ]
+},
+{
+  "id": "ocean",
+  "name": "Ocean",
+  "rarity": "Uncommon",
+  "weight": 50,
+  "colors": [
+    "#287f9f",
+    "#65d4ce",
+    "#d5f7ef"
+  ],
+  "description": "A restless expanse, carrying the pull of distant shores.",
+  "motif": [
+    {
+      "p": "M42 105 Q63 65 91 80 Q110 91 95 108 Q91 91 76 98 Q61 104 42 105Z",
+      "f": 1
+    },
+    {
+      "p": "M70 122 Q105 55 139 76 Q165 92 145 114 Q141 92 123 99 Q105 119 70 122Z",
+      "f": 0
+    },
+    {
+      "p": "M42 121 Q62 111 81 124 T120 124 T158 121 L150 143 Q125 158 100 145 T50 143Z",
+      "f": 1
+    },
+    {
+      "p": "M45 121 Q62 111 81 124 T120 124 T155 121 M96 91 Q110 76 126 82",
+      "s": 2,
+      "w": 3
+    }
+  ]
+},
+{
+  "id": "sand",
+  "name": "Sand",
+  "rarity": "Common",
+  "weight": 100,
+  "colors": [
+    "#c48b54",
+    "#e7ba77",
+    "#fff0bd"
+  ],
+  "description": "A landscape remade by every passing wind.",
+  "motif": [
+    {
+      "p": "M42 121 Q79 62 119 105 Q139 125 158 122 L158 143 H42Z",
+      "f": 0
+    },
+    {
+      "p": "M42 132 Q85 101 109 114 Q139 131 158 91 V143 H42Z",
+      "f": 1
+    },
+    {
+      "p": "M42 132 Q85 101 109 114 Q139 131 158 91",
+      "s": 2,
+      "w": 3
+    },
+    {
+      "p": "M53 143 Q91 127 123 143 M66 62 Q91 52 118 62 M87 75 Q110 69 139 76",
+      "s": 0,
+      "w": 3
+    }
+  ]
+},
+{
+  "id": "storm",
+  "name": "Storm",
+  "rarity": "Rare",
+  "weight": 20,
+  "colors": [
+    "#7386bd",
+    "#b7c6dc",
+    "#f5d879"
+  ],
+  "description": "The sky gathering its voice until silence can no longer hold.",
+  "motif": [
+    {
+      "p": "M48 99 Q35 75 60 67 Q65 42 91 53 Q117 35 133 63 Q163 60 159 88 Q169 108 145 111 H60 Q43 110 48 99Z",
+      "f": 0
+    },
+    {
+      "p": "M58 88 Q72 69 91 85 Q110 101 132 78 Q146 72 153 86",
+      "s": 1,
+      "w": 5
+    },
+    {
+      "p": "M98 104 L82 131 H100 L91 158 L126 119 H107 L117 104Z",
+      "f": 2
+    },
+    {
+      "p": "M60 120 L51 137 M142 120 L133 137 M72 139 L65 153",
+      "s": 1,
+      "w": 3
+    }
+  ]
+}
 ];
