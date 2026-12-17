@@ -235,6 +235,11 @@ main { position: relative; padding: 28px 24px 60px; }
 .collection-emblem:not(.is-dismissed):focus-visible .collection-info,
 .collection-emblem.is-open .collection-info { visibility: visible; opacity: 1; transform: translate(var(--info-offset,-50%),0); }
 @media(min-width:1001px) {
+  /* Let the ten-column collection use more of wide desktop viewports. */
+  .collection-page .chamber { max-width: 1340px; }
+  .collection-grid { gap: clamp(8px,1vw,14px); }
+  .collection-emblem { padding: 3px; }
+  .collection-emblem .medallion { max-width: 160px; }
   .collection-emblem:nth-child(10n + 1) .collection-info { left: 0; --info-offset: 0%; }
   .collection-emblem:nth-child(10n) .collection-info { left: auto; right: 0; --info-offset: 0%; }
 }
