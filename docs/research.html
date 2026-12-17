@@ -46,16 +46,42 @@
 <style>
 .research-layout{display:grid;grid-template-columns:minmax(190px,235px) minmax(0,1fr);gap:clamp(20px,3vw,42px);align-items:start;margin:20px 0 40px}
 .research-body{min-width:0}.research-body .research-primary{margin-top:0}
-.research-toc{position:sticky;top:var(--toc-top,76px);z-index:6;background:var(--surface);border:1px solid #ad8950;box-shadow:0 5px 16px #60453610}
-.research-toc summary{padding:14px;color:#604536;font-weight:700;cursor:pointer;border-bottom:1px solid #d3b986}
-.toc-current{display:none}.toc-links{display:grid;padding:6px}
-.toc-links a{display:flex;gap:9px;align-items:baseline;padding:12px 9px;color:#604536;text-decoration:none;border-left:2px solid transparent;font-size:.9rem;line-height:1.4}
-.toc-links a:hover,.toc-links a[aria-current=location]{background:#ede2d3;border-left-color:#a05236;color:#783d28}
-.toc-number{color:#805e24;font-size:.72rem;font-family:monospace}
-.research-body h2,.research-body #study-lab{scroll-margin-top:var(--toc-offset,140px)}
-@media(min-width:851px){.research-toc summary{list-style:none;cursor:default;pointer-events:none}.research-toc summary::-webkit-details-marker{display:none}}
-@media(max-width:850px){.research-layout{display:block}.research-toc{margin-bottom:18px}.research-toc summary{display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 12px;cursor:pointer}.research-toc summary::after{content:'⌄';margin-left:auto}.research-toc details[open] summary::after{content:'⌃'}.toc-current{display:block;font-size:.8rem;font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}.toc-links{max-height:50vh;overflow:auto}.toc-links a{min-height:44px}.research-toc details:not([open]) summary{border-bottom:0}}
-@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.research-toc{position:sticky;top:var(--toc-top,94px);z-index:6;background:var(--surface);border:1px solid #ad8950;box-shadow:0 5px 16px #60453610}
+.toc-title,.research-toc summary{padding:14px;color:#604536;font-weight:700;border-bottom:1px solid #d3b986}
+.toc-title{margin:0;font-size:1rem}
+.research-toc details{margin:0;padding:0;border:0;background:transparent}
+.research-toc summary{cursor:pointer}
+.toc-current{display:none}.toc-links{display:grid;padding:8px 6px}
+.toc-links a{display:flex;gap:9px;align-items:center;padding:16px 10px;color:#604536;text-decoration:none;border-left:2px solid transparent;font-size:.94rem;line-height:1.4;min-height:64px}
+.toc-links a:hover{background:#f3ece2;color:#783d28}
+.toc-links a[aria-current=location]{background:#ede2d3;border-left-color:#a05236;color:#783d28}
+.toc-links a[aria-current=location]{font-weight:650}
+.toc-number{color:#805e24;font-size:.75rem;font-family:monospace;font-weight:400;align-self:center}
+.research-body h2,.research-body #study-lab{scroll-margin-top:0}
+@media(min-width:851px){
+  .research-toc{max-height:calc(100dvh - var(--toc-top,94px) - 16px);overflow:auto}
+  .research-toc summary{display:none}
+  .toc-title{padding:18px 14px}
+}
+@media(max-width:850px){
+  .research-layout{display:block}
+  .research-toc{margin-bottom:18px;border-radius:6px;top:var(--toc-top,68px)}
+  .toc-title{display:none}
+  .research-toc summary{display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 12px;cursor:pointer}
+  .research-toc summary::after{content:'⌄';margin-left:auto;font-size:1.2rem;line-height:1}
+  .research-toc details[open] summary::after{content:'⌃'}
+  .toc-current{display:block;font-size:.8rem;font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);min-width:0}
+  .toc-links{max-height:50dvh;overflow:auto}
+  .toc-links a{min-height:48px;padding:11px 10px}
+  .research-toc details:not([open]) summary{border-bottom:0}
+  .research-toc details[open]{box-shadow:0 8px 18px #60453620}
+}
+@media(max-width:700px){
+  .portfolio-assistant .portfolio-assistant-launcher{gap:5px;min-width:44px;min-height:44px;padding:8px 10px}
+  .portfolio-assistant-launcher[aria-expanded=false] span:last-child{display:none}
+  .portfolio-assistant-launcher[aria-expanded=false]::after{content:'Ask';font-size:.75rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -85,7 +111,7 @@
         <circle cx="80" cy="80" r="12" fill="#EDE2D3" stroke="#A05236"/><circle cx="80" cy="80" r="5" fill="#B38B35"/>
       </svg>
     </div>
-    <div class="research-layout"><nav class="research-toc" aria-label="Research contents"><details open><summary><span>Contents</span><span class="toc-current">Research topics</span></summary><div class="toc-links"><a href="#ai-retrieval-heading"><span class="toc-number">01</span>AI &amp; Information Retrieval</a><a href="#application-engineering-heading"><span class="toc-number">02</span>Application Engineering</a><a href="#infrastructure-operations-heading"><span class="toc-number">03</span>Infrastructure &amp; Development Operations</a><a href="#career-planning-heading"><span class="toc-number">04</span>Career &amp; Planning</a><a href="#study-lab"><span class="toc-number">05</span>Interactive study lab</a></div></details></nav><div class="research-body"><section class="section research-primary" aria-labelledby="ai-retrieval-heading">
+    <div class="research-layout"><nav class="research-toc" aria-label="Research contents"><h2 class="toc-title">Contents</h2><details open><summary><span>Contents</span><span class="toc-current">Research topics</span></summary><div class="toc-links"><a href="#ai-retrieval-heading"><span class="toc-number">01</span>AI &amp; Information Retrieval</a><a href="#application-engineering-heading"><span class="toc-number">02</span>Application Engineering</a><a href="#infrastructure-operations-heading"><span class="toc-number">03</span>Infrastructure &amp; Development Operations</a><a href="#career-planning-heading"><span class="toc-number">04</span>Career &amp; Planning</a><a href="#study-lab"><span class="toc-number">05</span>Interactive study lab</a></div></details></nav><div class="research-body"><section class="section research-primary" aria-labelledby="ai-retrieval-heading">
       <h2 id="ai-retrieval-heading">AI &amp; Information Retrieval</h2>
       <div class="research-catalogue">
         <article class="research-entry"><p class="eyebrow">Catalogue / 01</p><h3>RAG and Vector Search</h3><p>Embeddings, LanceDB, retrieval quality, source attribution, and grounded answers.</p><a class="button-link project-research" href="rag.html" aria-label="Read research: RAG and Vector Search">Read research</a></article>
@@ -130,6 +156,69 @@
     </div>
   </footer>
 <script>
-(()=>{const nav=document.querySelector('.research-toc'),details=nav.querySelector('details'),header=document.querySelector('.site-header'),layout=document.querySelector('.research-layout'),links=[...nav.querySelectorAll('a')],targets=links.map(a=>document.getElementById(a.hash.slice(1))),mobile=matchMedia('(max-width:850px)');function size(){const h=header.getBoundingClientRect().height;nav.style.setProperty('--toc-top',h+'px');layout.style.setProperty('--toc-offset',(h+(mobile.matches?nav.querySelector('summary').getBoundingClientRect().height:0)+18)+'px');}function mode(){details.open=!mobile.matches;size();}mode();mobile.addEventListener('change',mode);window.addEventListener('resize',size);if(window.ResizeObserver)new ResizeObserver(size).observe(header);function active(){const threshold=header.getBoundingClientRect().height+(mobile.matches?nav.querySelector('summary').getBoundingClientRect().height:0)+35;let i=0;targets.forEach((t,j)=>{if(t.getBoundingClientRect().top<=threshold)i=j});if(window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-4)i=targets.length-1;links.forEach((a,j)=>{if(i===j)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});nav.querySelector('.toc-current').textContent=targets[i].id==='study-lab'?'Interactive study lab':targets[i].textContent;}let pending=false;window.addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(()=>{active();pending=false})}},{passive:true});links.forEach(a=>a.addEventListener('click',()=>{if(mobile.matches)details.open=false;size()}));active();})();
+(() => {
+  const nav = document.querySelector('.research-toc');
+  const details = nav.querySelector('details');
+  const summary = nav.querySelector('summary');
+  const header = document.querySelector('.site-header');
+  const links = [...nav.querySelectorAll('a')];
+  const targets = links.map(link => document.getElementById(link.hash.slice(1)));
+  const mobile = matchMedia('(max-width:850px)');
+  let threshold = 0;
+  let pending = false;
+
+  function size() {
+    const headerHeight = header.getBoundingClientRect().height;
+    const gap = mobile.matches ? 8 : 18;
+    nav.style.setProperty('--toc-top', (headerHeight + gap) + 'px');
+    threshold = headerHeight + gap + (mobile.matches ? (details.open ? summary.getBoundingClientRect().height + 2 : nav.getBoundingClientRect().height) : 0) + 14;
+    // The global scroll-padding already accounts for the header; set the total once.
+    document.documentElement.style.setProperty('--sticky-nav-offset', threshold + 'px');
+  }
+  function mode() {
+    details.open = !mobile.matches;
+    size();
+    active();
+  }
+  function active() {
+    let index = 0;
+    targets.forEach((target, i) => {
+      if (target.getBoundingClientRect().top <= threshold + 20) index = i;
+    });
+    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4) {
+      const requested = targets.findIndex(target => '#' + target.id === location.hash);
+      if (requested >= 0 && targets[requested].getBoundingClientRect().top >= threshold &&
+          targets[requested].getBoundingClientRect().top < window.innerHeight) index = requested;
+      else if (targets.at(-1).getBoundingClientRect().top < window.innerHeight) index = targets.length - 1;
+    }
+    links.forEach((link, i) => {
+      if (i === index) link.setAttribute('aria-current','location');
+      else link.removeAttribute('aria-current');
+    });
+    nav.querySelector('.toc-current').textContent = index === targets.length - 1 ?
+      'Interactive study lab' : targets[index].textContent;
+  }
+  mode();
+  mobile.addEventListener('change', mode);
+  window.addEventListener('resize', () => { size(); active(); });
+  if (window.ResizeObserver) new ResizeObserver(size).observe(header);
+  window.addEventListener('scroll', () => {
+    if (!pending) {
+      pending = true;
+      requestAnimationFrame(() => { active(); pending = false; });
+    }
+  }, {passive:true});
+  links.forEach((link, i) => link.addEventListener('click', () => {
+    if (mobile.matches) {
+      details.open = false;
+      targets[i].setAttribute('tabindex','-1');
+      targets[i].focus({preventScroll:true});
+    }
+    size();
+  }));
+  // Keep desktop contents available even if a disclosure is toggled programmatically.
+  details.addEventListener('toggle', () => { if (!mobile.matches && !details.open) details.open = true; });
+})();
 </script></body>
 </html>
+
