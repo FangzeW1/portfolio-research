@@ -1,6 +1,6 @@
-import { emblems } from "./catalog.js?v=sixty-1";
-import { paint } from "./emblem-art.js?v=sixty-1";
-import { createCollection } from "./collection-store.js?v=sixty-1";
+import { emblems } from "./catalog.js?v=nameless-1";
+import { paint } from "./emblem-art.js?v=nameless-1";
+import { createCollection } from "./collection-store.js?v=nameless-1";
 
 const collection=createCollection(emblems);
 const grid=document.querySelector("#collection-grid");
@@ -33,7 +33,7 @@ function makeCollectionCard(emblem) {
   card.type="button";
   card.className="collection-emblem";
   card.style.setProperty("--emblem",emblem.colors[0]);
-  card.setAttribute("aria-label",emblem.name+", "+emblem.rarity);
+  card.setAttribute("aria-label",(emblem.name || "Unnamed emblem")+", "+emblem.rarity);
   card.setAttribute("aria-expanded","false");
   card.setAttribute("aria-describedby","collection-meaning-"+emblem.id);
   const medallion=document.createElement("span");medallion.className="medallion";
@@ -41,6 +41,7 @@ function makeCollectionCard(emblem) {
   medallion.append(canvas);
   const info=document.createElement("span");info.className="collection-info";
   const name=document.createElement("span");name.className="emblem-name";name.textContent=emblem.name;
+  if(emblem.animated) name.classList.add("nameless");
   const tier=document.createElement("span");tier.className="rarity";tier.dataset.tier=emblem.rarity;tier.textContent=emblem.rarity;
   const meaning=document.createElement("span");meaning.className="meaning";meaning.id="collection-meaning-"+emblem.id;meaning.textContent=emblem.description;
   info.append(name,tier,meaning);
@@ -87,7 +88,7 @@ function render() {
   const seen=collection.ids();
   const discovered=emblems.filter(e=>seen.has(e.id));
   const query=search.value.trim().toLocaleLowerCase();
-  const filtered=discovered.filter(e=>e.name.toLocaleLowerCase().includes(query)&&(!rarity.value||e.rarity===rarity.value));
+  const filtered=discovered.filter(e=>(e.name || "unnamed unclassified").toLocaleLowerCase().includes(query)&&(!rarity.value||e.rarity===rarity.value));
   const pages=Math.max(1,Math.ceil(filtered.length/pageSize));
   page=Math.min(Math.max(0,page),pages-1);
   summary.textContent=discovered.length+" of "+emblems.length+" emblems discovered";
