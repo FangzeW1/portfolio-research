@@ -38,7 +38,7 @@ export const seriesTwo = [
     ]
   },
   {
-    id: "magic", name: "Magic", rarity: "Rare", weight: 20,
+    id: "magic", name: "Magic", rarity: "Epic", weight: 12,
     colors: ["#a98af1", "#f0b8ff", "#fff0d0"],
     description: "The impossible made briefly real, when wonder becomes a force of its own.",
     motif: [
@@ -171,7 +171,7 @@ export const seriesTwo = [
     ]
   },
   {
-    id: "order", name: "Order", rarity: "Rare", weight: 20,
+    id: "order", name: "Order", rarity: "Epic", weight: 12,
     colors: ["#839db2", "#c5dfec", "#e4f2ee"],
     description: "The pattern that holds a thousand separate pieces in perfect relation.",
     motif: [
@@ -182,7 +182,7 @@ export const seriesTwo = [
     ]
   },
   {
-    id: "chaos", name: "Chaos", rarity: "Rare", weight: 20,
+    id: "chaos", name: "Chaos", rarity: "Epic", weight: 12,
     colors: ["#e27eac", "#ea9c58", "#8848bc"],
     description: "The unruly space between patterns, where every certainty can become a new possibility.",
     motif: [
@@ -251,7 +251,7 @@ export const seriesTwo = [
     ]
   },
   {
-    id: "gravity", name: "Gravity", rarity: "Rare", weight: 20,
+    id: "gravity", name: "Gravity", rarity: "Epic", weight: 12,
     colors: ["#818df2", "#b9c3ff", "#e5e5fa"],
     description: "The quiet pull that gathers distant things, bending even the paths they meant to take.",
     motif: [
@@ -277,7 +277,7 @@ export const seriesTwo = [
     ]
   },
   {
-    id: "good", name: "Good", rarity: "Rare", weight: 20,
+    id: "good", name: "Good", rarity: "Epic", weight: 12,
     colors: ["#e5c16f", "#fff5dc", "#a9d9ed"],
     description: "The choice to carry a little light into a world that owes you none.",
     motif: [
@@ -290,7 +290,7 @@ export const seriesTwo = [
     ]
   },
   {
-    id: "evil", name: "Evil", rarity: "Rare", weight: 20,
+    id: "evil", name: "Evil", rarity: "Epic", weight: 12,
     colors: ["#dc4058", "#684078", "#211b2b"],
     description: "The will to extinguish another's light, simply because it can be done.",
     motif: [
@@ -440,8 +440,8 @@ export const seriesTwo = [
 {
   "id": "truth",
   "name": "Truth",
-  "rarity": "Rare",
-  "weight": 20,
+  "rarity": "Epic",
+  "weight": 12,
   "colors": [
     "#70b8ba",
     "#d6f4e9",
@@ -479,8 +479,8 @@ export const seriesTwo = [
 {
   "id": "illusion",
   "name": "Illusion",
-  "rarity": "Rare",
-  "weight": 20,
+  "rarity": "Epic",
+  "weight": 12,
   "colors": [
     "#d78ab7",
     "#79c8cc",
@@ -1006,8 +1006,8 @@ export const seriesTwo = [
 {
   "id": "reality",
   "name": "Reality",
-  "rarity": "Rare",
-  "weight": 20,
+  "rarity": "Epic",
+  "weight": 12,
   "colors": [
     "#739c9a",
     "#d4c9a5",
