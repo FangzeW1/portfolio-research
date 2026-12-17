@@ -384,4 +384,7 @@ main { position: relative; padding: 28px 24px 60px; }
 .card-front:has(.anomalous) .medallion { position: relative; }
 .card-front:has(.anomalous) .medallion canvas { width: 132%; max-width: none; position: absolute; left: -16%; top: -16%; }
 .collection-emblem:has(.anomalous) .medallion { position: relative; overflow: hidden; }
-.collection-emblem:has(.anomalous) .medallion canvas { width: 100%; }
+.collection-emblem:has(.anomalous) .medallion canvas { width: 130%; max-width: none; position: absolute; left: -15%; top: -15%; }
+.collection-emblem:has(.anomalous) .medallion { overflow: visible; }
+.collection-emblem:has(.anomalous) .medallion { clip-path: inset(-3px); }
+.collection-emblem:has(.anomalous) .medallion canvas { transform: none; }
