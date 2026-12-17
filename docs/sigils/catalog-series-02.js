@@ -3111,8 +3111,7 @@ export const seriesTwo = [
   ]
 },
 // Deferred concepts for a future batch: Strength, Plastic, Justice, Beauty.
-// Transcendent candidates to revisit (not yet assigned): Paradox, Consciousness, Possibility, Meaning.
-// The 100th emblem is reserved for a separate collaborative decision.
+// Future candidates to revisit (not yet assigned): Paradox, Consciousness, Possibility.
   {
     id: "language", name: "Language", rarity: "Rare", weight: 20,
     colors: ["#528c91", "#add3cc", "#f6e6ba"],
@@ -3206,6 +3205,26 @@ export const seriesTwo = [
       {p:"M84 113 H116 V132 H84Z",f:1},
       {p:"M77 136 L54 154 M123 136 L146 154 M89 136 L80 159 M111 136 L120 159",s:2,w:2},
       {p:"M39 62 L77 75 M123 75 L161 62",s:1,w:2}
+    ]
+  },
+  {
+    id: "meaning", name: "Meaning", rarity: "Transcendent", weight: 2,
+    colors: ["#b49ac9", "#e3bd80", "#fff1ce"],
+    description: "That which makes existence more than the simple fact of being.",
+    motif: [
+      {p:"M100 72 V53 M128 100 H147 M100 128 V147 M72 100 H53 M120 80 L134 66 M120 120 L134 134 M80 120 L66 134 M80 80 L66 66",s:0,w:2.5},
+      {p:"M100 73 A27 27 0 1 1 99.99 73Z",s:1,w:2.5},
+      {p:"M100 80 L105 95 L120 100 L105 105 L100 120 L95 105 L80 100 L95 95Z",f:1},
+      {p:"M100 85 L103 97 L115 100 L103 103 L100 115 L97 103 L85 100 L97 97Z",f:2},
+      {p:"M100 30 L109 41 L100 52 L91 41Z",s:1,w:3},
+      {p:"M142 47 L152 66 H132Z",s:0,w:3},
+      {p:"M159 91 A9 9 0 1 1 158.99 91Z",s:1,w:3},
+      {p:"M142 131 L151 136 L151 147 L142 153 L133 147 L133 136Z",s:0,w:3},
+      {p:"M90 150 H110 V168 H90Z",s:1,w:3},
+      {p:"M51 138 Q58 143 65 138 M51 146 Q58 151 65 146",s:0,w:3},
+      {p:"M39 90 V110 M30 100 H48",s:1,w:3},
+      {p:"M56 48 A11 11 0 1 0 68 64 Q54 66 56 48Z",f:0},
+      {p:"M100 66 L103 69 L100 72 L97 69Z M134 100 L131 103 L128 100 L131 97Z M100 134 L97 131 L100 128 L103 131Z M66 100 L69 97 L72 100 L69 103Z",f:2}
     ]
   }
 
