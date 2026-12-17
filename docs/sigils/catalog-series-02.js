@@ -73,7 +73,7 @@ export const seriesTwo = [
     ]
   },
   {
-    id: "love", name: "Love", rarity: "Uncommon", weight: 50,
+    id: "love", name: "Love", rarity: "Common", weight: 100,
     colors: ["#dd7798", "#f7b8c7", "#ffe9e0"],
     description: "Two paths that need not merge, but choose to walk beside one another.",
     motif: [
@@ -84,7 +84,7 @@ export const seriesTwo = [
     ]
   },
   {
-    id: "duality", name: "Duality", rarity: "Mythic", weight: 8,
+    id: "duality", name: "Duality", rarity: "Epic", weight: 12,
     colors: ["#ded6b6", "#7764a5", "#bdb0ed"],
     description: "Opposites held together, neither complete without the existence of the other.",
     motif: [
@@ -251,7 +251,7 @@ export const seriesTwo = [
     ]
   },
   {
-    id: "gravity", name: "Gravity", rarity: "Mythic", weight: 8,
+    id: "gravity", name: "Gravity", rarity: "Epic", weight: 12,
     colors: ["#818df2", "#b9c3ff", "#e5e5fa"],
     description: "The quiet pull that gathers distant things, bending even the paths they meant to take.",
     motif: [
@@ -510,8 +510,8 @@ export const seriesTwo = [
 {
   "id": "nightmare",
   "name": "Nightmare",
-  "rarity": "Uncommon",
-  "weight": 50,
+  "rarity": "Common",
+  "weight": 100,
   "colors": [
     "#a35b91",
     "#553b78",
@@ -776,8 +776,8 @@ export const seriesTwo = [
 {
   "id": "storm",
   "name": "Storm",
-  "rarity": "Rare",
-  "weight": 20,
+  "rarity": "Common",
+  "weight": 100,
   "colors": [
     "#7386bd",
     "#b7c6dc",
@@ -1082,8 +1082,8 @@ export const seriesTwo = [
 {
   "id": "despair",
   "name": "Despair",
-  "rarity": "Uncommon",
-  "weight": 50,
+  "rarity": "Common",
+  "weight": 100,
   "colors": [
     "#545578",
     "#9993b6",
@@ -1540,8 +1540,8 @@ export const seriesTwo = [
 {
   "id": "pride",
   "name": "Pride",
-  "rarity": "Rare",
-  "weight": 20,
+  "rarity": "Uncommon",
+  "weight": 50,
   "colors": [
     "#7950a0",
     "#d7a657",
@@ -1847,8 +1847,8 @@ export const seriesTwo = [
 {
   "id": "wrath",
   "name": "Wrath",
-  "rarity": "Rare",
-  "weight": 20,
+  "rarity": "Uncommon",
+  "weight": 50,
   "colors": [
     "#9d3940",
     "#e66a48",
@@ -1919,8 +1919,8 @@ export const seriesTwo = [
 {
   "id": "humility",
   "name": "Humility",
-  "rarity": "Rare",
-  "weight": 20,
+  "rarity": "Uncommon",
+  "weight": 50,
   "colors": [
     "#9b927d",
     "#b6c9a4",
@@ -2175,8 +2175,8 @@ export const seriesTwo = [
 {
   "id": "patience",
   "name": "Patience",
-  "rarity": "Rare",
-  "weight": 20,
+  "rarity": "Uncommon",
+  "weight": 50,
   "colors": [
     "#7c987e",
     "#c5a475",
@@ -2407,8 +2407,8 @@ export const seriesTwo = [
 {
   "id": "decay",
   "name": "Decay",
-  "rarity": "Rare",
-  "weight": 20,
+  "rarity": "Common",
+  "weight": 100,
   "colors": [
     "#898f61",
     "#b59d6e",
@@ -2913,8 +2913,8 @@ export const seriesTwo = [
 {
   "id": "civilization",
   "name": "Civilization",
-  "rarity": "Rare",
-  "weight": 20,
+  "rarity": "Epic",
+  "weight": 12,
   "colors": [
     "#65858d",
     "#b8c9c4",
@@ -3112,7 +3112,7 @@ export const seriesTwo = [
 },
 // Deferred concept for a future batch: Manifestation.
   {
-    id: "language", name: "Language", rarity: "Rare", weight: 20,
+    id: "language", name: "Language", rarity: "Uncommon", weight: 50,
     colors: ["#528c91", "#add3cc", "#f6e6ba"],
     description: "Through sounds and symbols, one mind reaches across the silence to another.",
     motif: [
@@ -3227,7 +3227,7 @@ export const seriesTwo = [
     ]
   },
   {
-    id: "strength", name: "Strength", rarity: "Uncommon", weight: 50,
+    id: "strength", name: "Strength", rarity: "Common", weight: 100,
     colors: ["#aa6e4c", "#e3ad78", "#ffe3b6"],
     description: "The power to endure what presses against us, and to rise against it.",
     motif: [
@@ -3262,7 +3262,7 @@ export const seriesTwo = [
     ]
   },
   {
-    id: "beauty", name: "Beauty", rarity: "Rare", weight: 20,
+    id: "beauty", name: "Beauty", rarity: "Uncommon", weight: 50,
     colors: ["#bd7795", "#edb5c0", "#fff0d6"],
     description: "The harmony that arrests the eye, and the wonder that lingers beyond it.",
     motif: [
@@ -3483,7 +3483,7 @@ export const seriesTwo = [
     ]
   },
   {
-    id: "nostalgia", name: "Nostalgia", rarity: "Rare", weight: 20,
+    id: "nostalgia", name: "Nostalgia", rarity: "Uncommon", weight: 50,
     colors: ["#9c786f", "#d7ad91", "#f7e1b8"],
     description: "A tenderness for the past, mingled with the ache of knowing it cannot return.",
     motif: [
