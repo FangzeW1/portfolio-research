@@ -1278,14 +1278,14 @@ document.addEventListener('DOMContentLoaded', () => {
    });
  }
 
- const pad=25, topPad=66, clearance=23;
+ const pad=25, topPad=pad, clearance=20;
  const tau=Math.PI*2;
- let width=0,height=0,staticObstacles=[],movingObstacles=[],nextRefresh=0;
+ let width=0,height=0,staticObstacles=[],nextRefresh=0;
  const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
  const turnDifference=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
  function toObstacle(rect,origin,circle=false){
    if(!rect.width||!rect.height)return null;
-   if(circle)return {circle:true,x:rect.left-origin.left+rect.width/2,y:rect.top-origin.top+rect.height/2,r:Math.max(rect.width,rect.height)/2+clearance};
+   if(circle)return {circle:true,x:rect.left-origin.left+rect.width/2,y:rect.top-origin.top+rect.height/2,r:Math.min(rect.width,rect.height)/2+clearance};
    return {l:rect.left-origin.left-clearance,r:rect.right-origin.left+clearance,t:rect.top-origin.top-clearance,b:rect.bottom-origin.top+clearance};
  }
  function measure(now,force=false){
@@ -1298,8 +1298,8 @@ document.addEventListener('DOMContentLoaded', () => {
      // The rectangular content uses rendered text bounds, not the full-width
      // column. A planet/portrait uses its visible circle, including clearance.
      staticObstacles=[
-       ...collect('.hero-portrait,.hero-actions .profile-link,.constellation-center > circle:first-child,.hero-little-earth',true),
-       ...collect('.hero-atlas-preview,.project-links a,.hero-celestial-dish-satellite,.hero-celestial-satellite,.hero-celestial-ringed-planet,.hero-little-rocket')
+       ...collect('.hero-portrait,.hero-actions .profile-planet > circle,.constellation-center > circle:first-child',true),
+       ...collect('.hero-atlas-preview,.project-links a')
      ];
      for(const el of hero.querySelectorAll('.hero-intro-copy h1,.hero-intro-copy p,.hero-featured-project h2,.hero-featured-copy p,.constellation-hint')){
        if(!visible(el))continue;
@@ -1311,13 +1311,13 @@ document.addEventListener('DOMContentLoaded', () => {
      }
      nextRefresh=now+250;
    }
-   // The orbiting planets and their labels change position every frame.
-   movingObstacles=[...collect('.constellation-node > circle',true),...collect('.constellation-node > text')];
+   // Orbits, their nodes and labels, the UFO and all scenery are pass-through.
+ }
+ function hits(b,px,py){
+   return b.circle?(px-b.x)**2+(py-b.y)**2<b.r*b.r:px>b.l&&px<b.r&&py>b.t&&py<b.b;
  }
  function blocked(px,py){
-   if(px<pad||px>width-pad||py<topPad||py>height-pad)return true;
-   const hits=b=>b.circle?(px-b.x)**2+(py-b.y)**2<b.r*b.r:px>b.l&&px<b.r&&py>b.t&&py<b.b;
-   return staticObstacles.some(hits)||movingObstacles.some(hits);
+   return px<pad||px>width-pad||py<topPad||py>height-pad||staticObstacles.some(b=>hits(b,px,py));
  }
  // Resolve only an externally moved obstacle or resized hero. Ordinary
  // dragging never places the astronaut inside an obstacle in the first place.
@@ -1333,19 +1333,47 @@ document.addEventListener('DOMContentLoaded', () => {
    }
    return false;
  }
- // Sweep the requested displacement in small increments. If the diagonal
- // hits an obstacle, the free component follows its edge. No raw pointer
- // coordinates are ever assigned to the astronaut, even on a fast drag.
+ // Resolve a small movement at contact rather than discarding one axis.
+ // Radial projection supplies the actual curved tangent at a planet;
+ // a rectangle instead keeps the free component along its entry face.
+ function projectStep(px,py,dx,dy){
+   let tx=clamp(px+dx,pad,width-pad),ty=clamp(py+dy,topPad,height-pad);
+   for(let pass=0;pass<6;pass++){
+     if(!blocked(tx,ty))return [tx,ty];
+     for(const b of staticObstacles){
+       if(!hits(b,tx,ty))continue;
+       if(b.circle){
+         let nx=tx-b.x,ny=ty-b.y,d=Math.hypot(nx,ny);
+         if(d<.0001){nx=px-b.x;ny=py-b.y;d=Math.hypot(nx,ny);}
+         if(d<.0001)return [px,py];
+         tx=b.x+nx/d*(b.r+.01);ty=b.y+ny/d*(b.r+.01);
+       }else{
+         const faces=[];
+         if(px<=b.l&&tx>b.l)faces.push([(b.l-px)/(tx-px),'x',b.l]);
+         if(px>=b.r&&tx<b.r)faces.push([(b.r-px)/(tx-px),'x',b.r]);
+         if(py<=b.t&&ty>b.t)faces.push([(b.t-py)/(ty-py),'y',b.t]);
+         if(py>=b.b&&ty<b.b)faces.push([(b.b-py)/(ty-py),'y',b.b]);
+         faces.sort((a,b)=>b[0]-a[0]);
+         if(!faces.length)return [px,py];
+         if(faces[0][1]==='x')tx=faces[0][2];else ty=faces[0][2];
+       }
+     }
+     tx=clamp(tx,pad,width-pad);ty=clamp(ty,topPad,height-pad);
+   }
+   if(!blocked(tx,ty))return [tx,ty];
+   // At shared corners, try the unblocked component instead of jumping.
+   const ax=clamp(px+dx,pad,width-pad),ay=clamp(py+dy,topPad,height-pad);
+   const options=[[ax,py],[px,ay]].filter(([nx,ny])=>!blocked(nx,ny));
+   options.sort((a,b)=>Math.hypot(b[0]-px,b[1]-py)-Math.hypot(a[0]-px,a[1]-py));
+   return options[0]||[px,py];
+ }
  function sweep(dx,dy){
-   const steps=Math.max(1,Math.ceil(Math.hypot(dx,dy)/3));
+   const steps=Math.max(1,Math.ceil(Math.hypot(dx,dy)/2));
    const sx=dx/steps,sy=dy/steps;
    for(let i=0;i<steps;i++){
-     if(!blocked(x+sx,y+sy)){x+=sx;y+=sy;continue;}
-     let moved=false;
-     const moveX=()=>{if(sx&&!blocked(x+sx,y)){x+=sx;moved=true;}};
-     const moveY=()=>{if(sy&&!blocked(x,y+sy)){y+=sy;moved=true;}};
-     if(Math.abs(sx)>=Math.abs(sy)){moveX();moveY();}else{moveY();moveX();}
-     if(!moved)break;
+     const [nx,ny]=projectStep(x,y,sx,sy);
+     if(Math.hypot(nx-x,ny-y)<.00001)break;
+     x=nx;y=ny;
    }
  }
  function distanceInDirection(a,limit=65){
@@ -1374,18 +1402,18 @@ document.addEventListener('DOMContentLoaded', () => {
  swimmer.addEventListener("pointerdown",e=>{
    if(e.button!==0||drag||!started)return;
    e.preventDefault();
-   const b=hero.getBoundingClientRect();
-   drag={id:e.pointerId,dx:e.clientX-b.left-x,dy:e.clientY-b.top-y};
+   drag={id:e.pointerId,clientX:e.clientX,clientY:e.clientY};
    swimmer.setPointerCapture(e.pointerId);swimmer.style.cursor="grabbing";flail(true);
  });
  swimmer.addEventListener("pointermove",e=>{
    if(!drag||drag.id!==e.pointerId)return;
    measure(performance.now());
    if(!recover())return;
-   const b=hero.getBoundingClientRect();
-   const px=clamp(e.clientX-b.left-drag.dx,pad,width-pad);
-   const py=clamp(e.clientY-b.top-drag.dy,topPad,height-pad);
-   sweep(px-x,py-y);paint();
+   // Discard blocked pointer travel. Reversing or moving sideways responds
+   // immediately, without having to drag back through the forbidden space.
+   const dx=e.clientX-drag.clientX,dy=e.clientY-drag.clientY;
+   drag.clientX=e.clientX;drag.clientY=e.clientY;
+   sweep(dx,dy);paint();
  });
  function release(e){
    if(!drag||drag.id!==e.pointerId)return;

@@ -47,8 +47,8 @@
 <style>
 .research-layout{display:grid;grid-template-columns:minmax(190px,235px) minmax(0,1fr);gap:clamp(20px,3vw,42px);align-items:start;margin:20px 0 40px}
 .research-body{min-width:0}.research-body .research-primary{margin-top:0}
-.research-sidebar{position:sticky;top:var(--toc-top,94px);z-index:6;display:flex;flex-direction:column;gap:12px;min-width:0}
-.research-toc{flex:0 1 auto;min-height:0;background:var(--surface);border:1px solid #ad8950;box-shadow:0 5px 16px #60453610}
+.research-sidebar{align-self:stretch;display:flex;flex-direction:column;gap:12px;min-width:0}
+.research-toc{position:sticky;top:var(--toc-top,94px);z-index:6;flex:0 0 auto;min-height:0;background:var(--surface);border:1px solid #ad8950;box-shadow:0 5px 16px #60453610}
 .research-lab-action{flex:0 0 auto;display:flex}
 .research-lab-action .study-lab-button{width:100%;font-size:.85rem;padding-inline:9px;gap:8px;justify-content:center}
 .research-lab-action .study-lab-button:focus-visible{outline-offset:3px}
@@ -64,15 +64,15 @@
 .toc-number{color:#805e24;font-size:.75rem;font-family:monospace;font-weight:400;align-self:center}
 .research-body h2,#study-lab{scroll-margin-top:0}
 @media(min-width:851px){
-  .research-sidebar{max-height:calc(100dvh - var(--toc-top,94px) - 16px)}
-  .research-toc{overflow:auto}
+  .research-toc{max-height:calc(100dvh - var(--toc-top,94px) - 16px);overflow:auto}
   .research-toc summary{display:none}
   .toc-title{padding:18px 14px}
 }
 @media(max-width:850px){
   .research-layout{display:block}
-  .research-sidebar{margin-bottom:18px;gap:8px;top:var(--toc-top,68px);background:var(--bg)}
-  .research-toc{border-radius:6px}
+  .research-sidebar{display:contents}
+  .research-lab-action{margin-bottom:8px}
+  .research-toc{margin-bottom:18px;top:var(--toc-top,68px);border-radius:6px}
   .research-lab-action .study-lab-button{min-height:44px;font-size:.88rem}
   .toc-title{display:none}
   .research-toc summary{display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 12px;cursor:pointer}
@@ -119,7 +119,7 @@
         <circle cx="80" cy="80" r="12" fill="#EDE2D3" stroke="#A05236"/><circle cx="80" cy="80" r="5" fill="#B38B35"/>
       </svg>
     </div>
-    <div class="research-layout"><aside class="research-sidebar"><nav class="research-toc" aria-label="Research contents"><h2 class="toc-title">Contents</h2><details open><summary><span>Contents</span><span class="toc-current">Research topics</span></summary><div class="toc-links"><a href="#ai-retrieval-heading"><span class="toc-number">01</span>AI &amp; Information Retrieval</a><a href="#application-engineering-heading"><span class="toc-number">02</span>Application Engineering</a><a href="#infrastructure-operations-heading"><span class="toc-number">03</span>Infrastructure &amp; Development Operations</a><a href="#career-planning-heading"><span class="toc-number">04</span>Career &amp; Planning</a></div></details></nav><div class="research-lab-action" id="study-lab"><a class="button-link study-lab-button" href="study.html"><span class="study-book-icon" aria-hidden="true"></span>Interactive Study Lab</a></div></aside><div class="research-body"><section class="section research-primary" aria-labelledby="ai-retrieval-heading">
+    <div class="research-layout"><aside class="research-sidebar"><div class="research-lab-action" id="study-lab"><a class="button-link study-lab-button" href="study.html"><span class="study-book-icon" aria-hidden="true"></span>Interactive Study Lab</a></div><nav class="research-toc" aria-label="Research contents"><h2 class="toc-title">Contents</h2><details open><summary><span>Contents</span><span class="toc-current">Research topics</span></summary><div class="toc-links"><a href="#ai-retrieval-heading"><span class="toc-number">01</span>AI &amp; Information Retrieval</a><a href="#application-engineering-heading"><span class="toc-number">02</span>Application Engineering</a><a href="#infrastructure-operations-heading"><span class="toc-number">03</span>Infrastructure &amp; Development Operations</a><a href="#career-planning-heading"><span class="toc-number">04</span>Career &amp; Planning</a></div></details></nav></aside><div class="research-body"><section class="section research-primary" aria-labelledby="ai-retrieval-heading">
       <h2 id="ai-retrieval-heading">AI &amp; Information Retrieval</h2>
       <div class="research-catalogue">
         <article class="research-entry"><p class="eyebrow">Catalogue / 01</p><h3>RAG and Vector Search</h3><p>Embeddings, LanceDB, retrieval quality, source attribution, and grounded answers.</p><a class="button-link project-research" href="rag.html" aria-label="Read research: RAG and Vector Search">Read research</a></article>
@@ -178,10 +178,9 @@
   function size() {
     const headerHeight = header.getBoundingClientRect().height;
     const gap = mobile.matches ? 8 : 18;
-    sidebar.style.setProperty('--toc-top', (headerHeight + gap) + 'px');
-    // Include the persistent Study Lab action and its gap when jumping to sections.
-    const actionHeight = sidebar.getBoundingClientRect().height - nav.getBoundingClientRect().height;
-    threshold = headerHeight + gap + (mobile.matches ? (details.open ? summary.getBoundingClientRect().height + 2 + actionHeight : sidebar.getBoundingClientRect().height) : 0) + 14;
+    nav.style.setProperty('--toc-top', (headerHeight + gap) + 'px');
+    // Only the contents disclosure stays sticky on mobile.
+    threshold = headerHeight + gap + (mobile.matches ? (details.open ? summary.getBoundingClientRect().height + 2 : nav.getBoundingClientRect().height) : 0) + 14;
     // The global scroll-padding already accounts for the header; set the total once.
     document.documentElement.style.setProperty('--sticky-nav-offset', threshold + 'px');
   }
@@ -210,7 +209,7 @@
   if (window.ResizeObserver) {
     const observer = new ResizeObserver(size);
     observer.observe(header);
-    observer.observe(sidebar);
+    observer.observe(nav);
   }
   window.addEventListener('scroll', () => {
     if (!pending) {
