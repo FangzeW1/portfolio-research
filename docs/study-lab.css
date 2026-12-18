@@ -5,7 +5,7 @@
 .lab-hero .lead {max-width:78ch;margin:0;color:var(--muted);}
 .lab-workspace {display:grid;grid-template-columns:minmax(230px,285px) minmax(0,1fr);grid-template-areas:"topics question" "related navigation";column-gap:20px;row-gap:10px;align-items:stretch;}
 .lab-workspace[hidden], .study-lab [hidden] {display:none !important;}
-.lab-sidebar {grid-area:topics;border:2px solid #ad8950;background:var(--surface);border-radius:5px;overflow:visible;display:flex;flex-direction:column;}
+.lab-sidebar {grid-area:topics;border:2px solid #ad8950;background:var(--surface);border-radius:5px;overflow:visible;clip-path:inset(0 round 5px);display:flex;flex-direction:column;}
 .lab-overview {padding:18px 16px 15px;border-bottom:1px solid var(--line);}
 .lab-overview h2 {font-size:1.15rem;margin:0 0 6px;}
 .lab-progress-label {font-size:.78rem;color:var(--muted);margin:0 0 7px;}
@@ -65,6 +65,7 @@
 .lab-navigation button:hover {background:#eee1ce;}
 .study-lab button:disabled {opacity:.42;cursor:not-allowed;pointer-events:none;}
 .study-lab button:focus-visible {outline:2px solid var(--accent);outline-offset:3px;}
+.lab-topic-list button:focus-visible {outline-offset:-4px;}
 .lab-related {grid-area:related;display:grid;min-width:0;}
 .lab-related a.button-link {position:relative;display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;padding:10px 27px;border:2px solid #ad8950;border-radius:3px;background:var(--surface);color:#795a2a;font-size:.88rem;line-height:1.35;}
 .lab-related a.button-link:hover {background:#eee1ce;border-color:#976c36;}
