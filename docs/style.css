@@ -5,9 +5,9 @@
   --bg: #f2f4f5;
   --bg-alt: #e5e9ed;
   --accent-soft: #c8ac7a;
-  --accent: #A05236;
-  --accent-text-alt: #984B32;
-  --accent-hover: #783F2A;
+  --accent: #276e73;
+  --accent-text-alt: #21666b;
+  --accent-hover: #1b5158;
   --ink: #273340;
   --muted: #54616e;
   --line: #cbd2d9;
@@ -15,9 +15,9 @@
   --dark: #1c2a3c;
   --dark-hover: #344761;
   --dark-muted: #dce3eb;
-  --focus: #713721;
-  --status-error-bg: #F3E4DB;
-  --status-error-ink: #713721;
+  --focus: #20585f;
+  --status-error-bg: #f7e7ed;
+  --status-error-ink: #8b314b;
   --sticky-nav-offset: 90px;
   font-family: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   color: var(--ink);
@@ -1115,7 +1115,7 @@ button:hover {
 }
 
 #contact-status.error {
-  border: 1px solid var(--accent);
+  border: 1px solid var(--status-error-ink);
   background: var(--status-error-bg);
   color: var(--status-error-ink);
 }
@@ -1662,9 +1662,9 @@ a.button-link:hover {
 @media (max-width: 900px) {
   .site-header .links { background: #f2f4f5; }
   .site-header .links a { color: #25354b; border-bottom-color: #c7cfd8; }
-  .site-header .links a[aria-current="page"] { color: #91462e; background: #e5e9ed; font-weight: 700; border-bottom-color: #a05236; }
-  .site-header .links a:hover { color: #91462e; background: #e5e9ed; border-bottom-color: #a05236; }
-  .site-header .links a:focus-visible { outline-color: #91462e; outline-offset: -3px; }
+  .site-header .links a[aria-current="page"] { color: #21666b; background: #e5e9ed; font-weight: 700; border-bottom-color: #276e73; }
+  .site-header .links a:hover { color: #21666b; background: #e5e9ed; border-bottom-color: #276e73; }
+  .site-header .links a:focus-visible { outline-color: #21666b; outline-offset: -3px; }
 }
 
 
