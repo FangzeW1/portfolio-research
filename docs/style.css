@@ -1747,8 +1747,8 @@ a.button-link:hover {
   margin-block-start:-38px;
   margin-inline-start:auto;
   align-self:flex-end;
-  background:url("images/project-card-gears.svg?v=2") no-repeat right center / contain;
-  opacity:.55;
+  background:url("images/project-card-gears.svg?v=3") no-repeat right center / contain;
+  opacity:.45;
   pointer-events:none;
 }
 .project-showcase-grid .project-app-actions::after {
