@@ -843,7 +843,7 @@ document.addEventListener('DOMContentLoaded', () => {
       // Keep the system moving; only pause the orbit being hovered or keyboard-focused.
       // Dragging rotates the whole constellation while all orbits keep advancing.
       const paused=drag?.moved?null:(hovered||svg.querySelector('.constellation-link:focus-visible'));
-      for(const o of orbits) if(o.node!==paused) o.elapsed+=dt;
+      for(const o of orbits) if(o.node!==paused) o.elapsed+=dt*1.2;
     }
     previous=now;
     render();
