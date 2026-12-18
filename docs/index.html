@@ -254,6 +254,16 @@ main { overflow-x: clip; }
   .hero-portrait { width:124px; margin-bottom:14px; }
 }
 </style>
+<style>
+/* Small pockets of sky around the personal introduction. */
+.hero-portrait-constellation { display:none; }
+@media(min-width:1100px) {
+  .home-hero-intro .hero-actions { margin-top:12px; margin-bottom:8px; }
+  .hero-portrait-constellation { display:block; position:absolute; height:auto; pointer-events:none; }
+  .hero-portrait-constellation.first { width:clamp(29px,3.2vw,52px); left:1%; top:-12px; transform:rotate(-12deg); }
+  .hero-portrait-constellation.second { width:clamp(24px,2.6vw,43px); left:8%; top:46px; transform:rotate(9deg); }
+}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -518,6 +528,9 @@ main { overflow-x: clip; }
 
 
       <div class="hero-intro-copy">
+        <svg class="hero-portrait-constellation first" viewBox="0 0 100 55" aria-hidden="true" focusable="false"><polyline points="8,33 26,12 51,23 72,8 91,27" fill="none" stroke="#947563" stroke-opacity=".26" stroke-width="1"/><circle cx="8" cy="33" r="2.2" fill="#805039" fill-opacity=".3"/><circle cx="26" cy="12" r="1.5" fill="#805039" fill-opacity=".3"/><circle cx="51" cy="23" r="2.2" fill="#805039" fill-opacity=".3"/><circle cx="72" cy="8" r="1.5" fill="#805039" fill-opacity=".3"/><circle cx="91" cy="27" r="2.2" fill="#805039" fill-opacity=".3"/></svg>
+        <svg class="hero-portrait-constellation second" viewBox="0 0 100 55" aria-hidden="true" focusable="false"><polyline points="10,18 35,36 60,11 86,32" fill="none" stroke="#947563" stroke-opacity=".26" stroke-width="1"/><circle cx="10" cy="18" r="2.2" fill="#805039" fill-opacity=".3"/><circle cx="35" cy="36" r="1.5" fill="#805039" fill-opacity=".3"/><circle cx="60" cy="11" r="2.2" fill="#805039" fill-opacity=".3"/><circle cx="86" cy="32" r="1.5" fill="#805039" fill-opacity=".3"/></svg>
+
         <svg class="mobile-sky-accent mobile-margin-star" style="--star-side:left;left:calc(-1 * clamp(5px,1.8vw,12px));top:20%;bottom:auto;width:clamp(13px,4.5vw,24px);transform:rotate(-12deg)" viewBox="0 0 32 34" aria-hidden="true" focusable="false"><polyline points="4,5 15,12 9,24 22,31" fill="none" stroke="#947563" stroke-opacity=".56" stroke-width="1.25"/><circle cx="4" cy="5" r="1.3" fill="#805039" fill-opacity=".58"/><circle cx="15" cy="12" r="1.3" fill="#805039" fill-opacity=".58"/><circle cx="9" cy="24" r="1.3" fill="#805039" fill-opacity=".58"/><circle cx="22" cy="31" r="1.3" fill="#805039" fill-opacity=".58"/></svg>
         <svg class="mobile-sky-accent mobile-margin-star" style="--star-side:right;right:calc(-1 * clamp(5px,1.8vw,12px));top:26%;bottom:auto;width:clamp(13px,4.5vw,24px);transform:rotate(18deg)" viewBox="0 0 32 34" aria-hidden="true" focusable="false"><polyline points="5,28 17,18 11,5 27,9" fill="none" stroke="#947563" stroke-opacity=".56" stroke-width="1.25"/><circle cx="5" cy="28" r="1.3" fill="#805039" fill-opacity=".58"/><circle cx="17" cy="18" r="1.3" fill="#805039" fill-opacity=".58"/><circle cx="11" cy="5" r="1.3" fill="#805039" fill-opacity=".58"/><circle cx="27" cy="9" r="1.3" fill="#805039" fill-opacity=".58"/></svg>
         <svg class="mobile-sky-accent mobile-margin-star" style="--star-side:left;left:calc(-1 * clamp(5px,1.8vw,12px));top:43%;bottom:auto;width:clamp(13px,4.5vw,24px);transform:rotate(8deg)" viewBox="0 0 32 34" aria-hidden="true" focusable="false"><polyline points="3,12 13,4 24,16 17,29" fill="none" stroke="#947563" stroke-opacity=".56" stroke-width="1.25"/><circle cx="3" cy="12" r="1.3" fill="#805039" fill-opacity=".58"/><circle cx="13" cy="4" r="1.3" fill="#805039" fill-opacity=".58"/><circle cx="24" cy="16" r="1.3" fill="#805039" fill-opacity=".58"/><circle cx="17" cy="29" r="1.3" fill="#805039" fill-opacity=".58"/></svg>
@@ -1368,7 +1381,9 @@ document.addEventListener('DOMContentLoaded', () => {
  // Two quiet star patterns fill the space below GitHub without taking up layout space.
  const littlePatterns=[
    {w:57,h:32,points:[[8,27],[33,9],[51,25],[82,13]]},
-   {w:46,h:31,points:[[10,10],[36,34],[62,26],[88,42]]}
+   {w:46,h:31,points:[[10,10],[36,34],[62,26],[88,42]]},
+   {zone:'satellite',w:39,h:25,points:[[9,14],[34,36],[68,9],[90,24]]},
+   {zone:'satellite',w:33,h:22,points:[[10,40],[37,12],[66,29],[86,15]]}
  ].map(p=>{
    const el=document.createElement('div');
    el.className='hero-profile-constellation';
@@ -1381,7 +1396,7 @@ document.addEventListener('DOMContentLoaded', () => {
    for(const item of [...items,...littlePatterns])item.el.style.display='none';
    if(!media.matches)return;
    const b=hero.getBoundingClientRect(),w=hero.clientWidth,h=hero.clientHeight;
-   const occupied=[...hero.querySelectorAll('h1,h2,p,a,button,.constellation-center,.constellation-node,.hero-atlas-preview,.hero-portrait,.hero-little-earth,.hero-little-rocket,.hero-smiley-constellation,.atlas-arrow-constellations,.hero-featured-side-star,.hero-sky-pattern:not(.hero-sky-dot)')].map(e=>e.getBoundingClientRect()).filter(r=>r.width&&r.height).map(r=>({l:r.left-b.left-12,r:r.right-b.left+12,t:r.top-b.top-12,b:r.bottom-b.top+12}));
+   const occupied=[...hero.querySelectorAll('h1,h2,p,a,button,.constellation-center,.constellation-node,.hero-atlas-preview,.hero-portrait,.hero-portrait-constellation,.hero-little-earth,.hero-little-rocket,.hero-smiley-constellation,.atlas-arrow-constellations,.hero-featured-side-star,.hero-sky-pattern:not(.hero-sky-dot)')].map(e=>e.getBoundingClientRect()).filter(r=>r.width&&r.height).map(r=>({l:r.left-b.left-12,r:r.right-b.left+12,t:r.top-b.top-12,b:r.bottom-b.top+12}));
    const profile=hero.querySelector('.hero-actions').getBoundingClientRect();
    const github=hero.querySelector('.profile-link').getBoundingClientRect();
    const visual=hero.querySelector('.home-hero-visual').getBoundingClientRect();
@@ -1409,7 +1424,7 @@ document.addEventListener('DOMContentLoaded', () => {
    // too shallow rather than letting them collide with links or the next section.
    const gx=github.left-b.left,gy=github.bottom-b.top;
    const copy=hero.querySelector('.hero-intro-copy').getBoundingClientRect();
-   for(const [i,pattern] of littlePatterns.entries()){
+   for(const [i,pattern] of littlePatterns.filter(p=>!p.zone).entries()){
      const targetX=gx+(i===0?-24:github.width*.47);
      const targetY=gy+(i===0?30:66);
      let best=null;
@@ -1423,6 +1438,28 @@ document.addEventListener('DOMContentLoaded', () => {
      if(best){
        pattern.el.style.left=best.x+'px';pattern.el.style.top=best.y+'px';pattern.el.style.display='block';
        occupied.push({l:best.x-14,r:best.x+pattern.w+14,t:best.y-14,b:best.y+pattern.h+14});
+     }
+   }
+
+   // Keep two smaller constellations in the free sky directly beneath the satellite.
+   const sat=items[1].el.getBoundingClientRect();
+   if(sat.width&&sat.height){
+     const minX=Math.max(-Math.floor(b.left)+8,-72);
+     for(const [i,pattern] of littlePatterns.filter(p=>p.zone==='satellite').entries()){
+       const targetX=sat.left-b.left+(i===0?3:-12);
+       const targetY=sat.bottom-b.top+(i===0?26:58);
+       let best=null;
+       for(let y=Math.ceil(sat.bottom-b.top+12);y<=h-pattern.h-6;y+=4)
+         for(let x=minX;x<=Math.min(gx-pattern.w-8,sat.right-b.left+8);x+=4){
+           const hits=r=>x-3<r.r&&x+pattern.w+3>r.l&&y-3<r.b&&y+pattern.h+3>r.t;
+           if(occupied.some(hits)||hits(visualBounds))continue;
+           const score=(x-targetX)**2+(y-targetY)**2;
+           if(!best||score<best.score)best={x,y,score};
+         }
+       if(best){
+         pattern.el.style.left=best.x+'px';pattern.el.style.top=best.y+'px';pattern.el.style.display='block';
+         occupied.push({l:best.x-7,r:best.x+pattern.w+7,t:best.y-7,b:best.y+pattern.h+7});
+       }
      }
    }
    if(rotation)rotation.cancel();
