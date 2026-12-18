@@ -258,6 +258,12 @@ main { overflow-x: clip; }
 /* Small pockets of sky around the personal introduction. */
 .hero-portrait-constellation { display:none; }
 @media(min-width:1100px) {
+  /* Preserve the original hero height and centered project columns. Only the
+     personal introduction uses a tighter vertical inset to fit its portrait. */
+  .home-hero.home-hero-intro { padding-block:0; }
+  .home-hero-intro .home-hero-visual,
+  .home-hero-intro .hero-featured-project { margin-block:54px; }
+  .home-hero-intro .hero-intro-copy { margin-block:16px; }
   .home-hero-intro .hero-actions { margin-top:12px; margin-bottom:8px; }
   .hero-portrait-constellation { display:block; position:absolute; height:auto; pointer-events:none; }
   .hero-portrait-constellation.first { width:clamp(29px,3.2vw,52px); left:1%; top:-12px; transform:rotate(-12deg); }
