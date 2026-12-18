@@ -7,11 +7,11 @@
   <title>Interactive Study Lab · Fangze Wang Portfolio</title>
   <link rel="stylesheet" href="style.css?v=unified-nav-2026-12-08">
   <link rel="stylesheet" href="mobile-polish.css?v=1">
-  <link rel="stylesheet" href="study-lab.css?v=2">
+  <link rel="stylesheet" href="study-lab.css?v=3">
   <script src="navigation.js?v=first-paint-2026-12-18" defer></script>
   <link rel="stylesheet" href="portfolio-assistant.css?v=2026-12-09">
   <script src="portfolio-assistant.js?v=mobile-route-2026-12-18" defer></script>
-  <script src="study-lab.js?v=2" defer></script>
+  <script src="study-lab.js?v=3" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -55,20 +55,22 @@
           <button type="button" id="lab-reveal" aria-expanded="false" aria-controls="lab-answer">Reveal approach</button>
           <span class="lab-practiced-badge" id="lab-practiced-badge" hidden>✓ Practiced</span>
         </div>
+        <div class="lab-answer-slot">
         <section class="lab-answer" id="lab-answer" aria-labelledby="lab-answer-heading" hidden>
           <h3 id="lab-answer-heading">Suggested approach</h3>
           <p id="lab-approach"></p>
           <div class="lab-takeaway"><strong>Key takeaway</strong><p id="lab-takeaway"></p></div>
           <button type="button" id="lab-mark" aria-pressed="false">Mark practiced</button>
         </section>
+        </div>
         <div class="lab-navigation">
           <button type="button" id="lab-prev">← Previous</button>
           <button type="button" id="lab-next">Next →</button>
         </div>
       </div>
       <div class="lab-related">
-        <a id="lab-related-link" href="rag.html">Read related research →</a>
-        <a href="research.html">All research</a>
+        <a class="button-link lab-related-primary" id="lab-related-link" href="rag.html">Read related research <span aria-hidden="true">→</span></a>
+        <a class="button-link" href="research.html">All research <span aria-hidden="true">→</span></a>
       </div>
     </section>
   </div>

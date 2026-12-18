@@ -214,11 +214,12 @@ const topicButtons=new Map();
 const steps=$("lab-steps"),answer=$("lab-answer"),reveal=$("lab-reveal"),mark=$("lab-mark");
 const questionHeading=$("lab-question");
 const desktopQuestions=matchMedia("(min-width:851px)");
-// Measure every question at the actual text column width, and use a common
-// size with two lines of reserved space. Narrow screens may wrap naturally.
+// Reserve the largest natural question and answer heights at the current
+// column width. Hidden answers remain inaccessible until revealed.
+const answerSlot=answer.parentElement;
+const scenarios=TOPICS.flatMap(t=>t.questions);
 let measuredWidth=0;
-function fitQuestions(force=false){
-  if(!desktopQuestions.matches){questionHeading.style.removeProperty("--lab-question-size");measuredWidth=0;return;}
+function fitLab(force=false){
   const width=questionHeading.clientWidth;
   if(!width||(!force&&width===measuredWidth))return;
   measuredWidth=width;
@@ -227,14 +228,40 @@ function fitQuestions(force=false){
   probe.setAttribute("aria-hidden","true");
   probe.style.cssText="position:absolute;visibility:hidden;pointer-events:none;left:0;top:0;margin:0;min-height:0;max-width:none;width:"+width+"px;";
   questionHeading.parentNode.append(probe);
-  let size=rootSize*1.48;
-  const questions=TOPICS.flatMap(t=>t.questions.map(q=>q[0]));
-  for(;size>rootSize;size-=.5){
-    probe.style.fontSize=size+"px";
-    if(questions.every(q=>{probe.textContent=q;return probe.getBoundingClientRect().height<=size*2.8+1;}))break;
-  }
+  let size=desktopQuestions.matches?rootSize*1.48:parseFloat(getComputedStyle(questionHeading).fontSize);
+  if(desktopQuestions.matches){
+    for(;size>rootSize;size-=.5){
+      probe.style.fontSize=size+"px";
+      if(scenarios.every(q=>{probe.textContent=q[0];return probe.getBoundingClientRect().height<=size*2.8+1;}))break;
+    }
+    size=Math.max(rootSize,size);
+    questionHeading.style.setProperty("--lab-question-size",size+"px");
+  }else questionHeading.style.removeProperty("--lab-question-size");
+  probe.style.fontSize=size+"px";
+  const questionHeight=Math.max(size*2.8,...scenarios.map(q=>{probe.textContent=q[0];return probe.getBoundingClientRect().height;}));
   probe.remove();
-  questionHeading.style.setProperty("--lab-question-size",Math.max(rootSize,size)+"px");
+  questionHeading.style.setProperty("--lab-question-height",Math.ceil(questionHeight)+"px");
+
+  const answerProbe=answer.cloneNode(true);
+  const approach=answerProbe.querySelector("#lab-approach");
+  const takeaway=answerProbe.querySelector("#lab-takeaway");
+  const markProbe=answerProbe.querySelector("#lab-mark");
+  answerProbe.removeAttribute("hidden");
+  answerProbe.removeAttribute("id");
+  answerProbe.querySelectorAll("[id]").forEach(el=>el.removeAttribute("id"));
+  answerProbe.removeAttribute("aria-labelledby");
+  answerProbe.setAttribute("aria-hidden","true");
+  answerProbe.inert=true;
+  answerProbe.style.cssText="position:absolute;visibility:hidden;pointer-events:none;left:0;top:0;margin:0;width:"+answerSlot.clientWidth+"px;";
+  markProbe.textContent="Practiced ✓ — undo";
+  answerSlot.append(answerProbe);
+  const height=Math.max(...scenarios.map(q=>{
+    approach.textContent=q[1];takeaway.textContent=q[2];
+    return answerProbe.getBoundingClientRect().height;
+  }));
+  answerProbe.remove();
+  const topPadding=parseFloat(getComputedStyle(answerSlot).paddingTop)||0;
+  answerSlot.style.setProperty("--lab-answer-height",Math.ceil(height+topPadding)+"px");
 }
 function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(session.snapshot()));}catch{}}
 function syncHash(){
@@ -286,7 +313,7 @@ function render(focus=false){
   if(focus)$("lab-question").focus({preventScroll:true});
 }
 for(const topic of TOPICS){
-  const button=document.createElement("button");button.type="button";button.id=topic.id;
+  const button=document.createElement("button");button.type="button";button.dataset.topic=topic.id;
   button.title=topic.description;
   const label=document.createElement("span");label.textContent=topic.title;
   const countText=document.createElement("small");
@@ -309,12 +336,12 @@ window.addEventListener("hashchange",()=>{if(session.select(location.hash.slice(
 session.select(location.hash.slice(1));
 $("lab-workspace").hidden=false;
 render();
-fitQuestions(true);
+fitLab(true);
 if("ResizeObserver" in window){
-  const observer=new ResizeObserver(()=>fitQuestions());
+  const observer=new ResizeObserver(()=>fitLab());
   observer.observe(questionHeading);
 }
-desktopQuestions.addEventListener("change",()=>fitQuestions(true));
-window.addEventListener("resize",()=>fitQuestions());
-if(document.fonts)document.fonts.ready.then(()=>fitQuestions(true));
+desktopQuestions.addEventListener("change",()=>fitLab(true));
+window.addEventListener("resize",()=>fitLab());
+if(document.fonts)document.fonts.ready.then(()=>fitLab(true));
 })();

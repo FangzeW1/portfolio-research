@@ -1301,7 +1301,7 @@ document.addEventListener('DOMContentLoaded', () => {
        ...collect('.hero-portrait,.hero-actions .profile-planet > circle,.constellation-center > circle:first-child',true),
        ...collect('.hero-atlas-preview,.project-links a')
      ];
-     for(const el of hero.querySelectorAll('.hero-intro-copy h1,.hero-intro-copy p,.hero-featured-project h2,.hero-featured-copy p,.constellation-hint')){
+     for(const el of hero.querySelectorAll('.hero-intro-copy h1,.hero-intro-copy p,.hero-featured-project h2,.hero-featured-copy p')){
        if(!visible(el))continue;
        const range=document.createRange();range.selectNodeContents(el);
        for(const rect of range.getClientRects()){
