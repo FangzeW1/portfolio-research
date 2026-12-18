@@ -41,6 +41,18 @@
   root.append(panel, launcher);
   document.body.append(root);
 
+  // The mobile keyboard changes the visible viewport on some browsers without
+  // resizing the layout viewport. Keep the open sheet in that visible area.
+  const visualViewport = window.visualViewport;
+  function syncViewport() {
+    if (!visualViewport) return;
+    root.style.setProperty("--assistant-viewport-height", visualViewport.height + "px");
+    root.style.setProperty("--assistant-viewport-top", visualViewport.offsetTop + "px");
+  }
+  visualViewport?.addEventListener("resize", syncViewport);
+  visualViewport?.addEventListener("scroll", syncViewport);
+  syncViewport();
+
   let iframe = null;
   function ensureFrame() {
     if (iframe) return;
@@ -48,11 +60,28 @@
     iframe.className = "portfolio-assistant-frame";
     iframe.title = "Portfolio Knowledge Explorer";
     iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
-    iframe.setAttribute("loading", "lazy");
+    // Load only after an explicit open (or an existing open state), then
+    // reveal the correctly sized compact view after the frame has loaded.
+    const frameSlot = document.createElement("div");
+    frameSlot.className = "portfolio-assistant-frame-slot";
+    frameSlot.setAttribute("aria-busy", "true");
+    const loading = document.createElement("div");
+    loading.className = "portfolio-assistant-loading";
+    loading.setAttribute("role", "status");
+    loading.textContent = "Loading Knowledge Explorer…";
+    frameSlot.append(loading);
+    iframe.hidden = true;
+    iframe.setAttribute("loading", "eager");
+    iframe.addEventListener("load", () => {
+      iframe.hidden = false;
+      loading.remove();
+      frameSlot.setAttribute("aria-busy", "false");
+    }, { once: true });
     // The frame may ask the RAG API but cannot navigate its parent.
     iframe.setAttribute("sandbox", "allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox");
     iframe.src = CHAT_URL;
-    panel.append(iframe);
+    frameSlot.append(iframe);
+    panel.append(frameSlot);
   }
   function setOpen(open, moveFocus = true) {
     panel.hidden = !open;
@@ -61,6 +90,7 @@
     launcher.setAttribute("aria-label", open ? "Minimize portfolio assistant" : "Open portfolio assistant");
     launcher.querySelector("span:last-child").textContent = open ? "Minimize assistant" : "Ask about my work";
     if (open) {
+      syncViewport();
       ensureFrame();
       if (moveFocus) close.focus();
     } else if (moveFocus) launcher.focus();
