@@ -37,7 +37,7 @@
     <div class="hero">
       <div class="eyebrow">Personal project / case study</div>
       <h1>Sigils</h1>
-      <p class="lead">A browser-based collectible emblem game exploring concepts through symbolic artwork.</p>
+      <p class="lead">A browser-based collectible emblem game combining symbolic artwork, discovery, and strategic rituals.</p>
       <p class="meta">Fangze Wang</p>
       <div class="project-links">
         <a class="button-link project-try" href="https://fangzew1.github.io/sigils/">Try it!</a>
@@ -56,12 +56,21 @@
     </section>
     <section class="section panel">
       <h2>Game systems and visual design</h2>
-      <p>Weighted sampling without replacement determines the four emblems in a draw. Rarer emblems are less likely to appear. Duplicates grant essence based on rarity; spending 12 essence on a Discovery draw guarantees at least one previously undiscovered emblem while discoveries remain.</p>
+      <p>Weighted sampling without replacement determines the four emblems in a draw. Six standard rarity tiers range from Common, Uncommon, and Rare to Epic, Mythic, and Transcendent; rarer emblems are less likely to appear. Duplicates grant essence based on rarity; spending 12 essence on a Discovery draw guarantees at least one previously undiscovered emblem while discoveries remain.</p>
       <p>JavaScript modules separate the catalog, draw logic, collection state, and Canvas-rendered artwork. The emblems use programmatically drawn motifs, restrained color palettes, and geometric details rather than external image assets.</p>
     </section>
     <section class="section panel">
+      <h2>Rituals and progression</h2>
+      <p>Rituals unlock after ten discoveries and introduce a strategic use for the collection. Players arrange six emblems in a ring around a central focus, balancing rarity, family relationships, and ritual objectives to earn essence. Completed rituals reward thoughtful combinations without consuming collected emblems.</p>
+    </section>
+    <section class="section panel">
+      <h2>Sound and interaction</h2>
+      <p>A persistent music engine maintains atmospheric playback across the Draw, Rituals, and Collection chambers. Sound effects accompany drawing, revealing, moving emblems, and completing rituals. Players can adjust music and effects separately; playback respects browser visibility and audio activation requirements.</p>
+      <p class="meta">Music and sound sources are documented in the game's <a href="https://github.com/FangzeW1/sigils/blob/main/audio/CREDITS.md">audio credits</a>.</p>
+    </section>
+    <section class="section panel">
       <h2>Persistence and limitations</h2>
-      <p>Collection progress, essence, and unfinished Discovery draws are saved in browser local storage when available. The game does not require an account, backend, or payment; progress is local to the browser and can be lost when site data is cleared.</p>
+      <p>Collection progress, essence, ritual state, and unfinished Discovery draws are saved in browser local storage when available. The game does not require an account, backend, or payment; progress is local to the browser and can be lost when site data is cleared.</p>
       <p>I use the project to explore game-system design, visual consistency, responsive interaction, and persistent client-side state. The emblem catalog and artwork remain in active development.</p>
     </section>
   </main>
