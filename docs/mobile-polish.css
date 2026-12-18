@@ -73,7 +73,7 @@
   /* The flagship reads as its own gold-framed showcase on a phone. */
   .home-hero-intro .hero-featured-project {
     grid-row:3; min-width:0; padding:14px 14px 18px; background:var(--surface); border:1px solid #ad8950; border-radius:9px;
-    box-shadow:0 5px 18px #60453610;
+    box-shadow:0 5px 18px #25354b10;
   }
   .hero-featured-project .hero-atlas-preview { width:100%; margin:0 auto 14px; border-radius:5px; box-shadow:none; }
   .hero-featured-project #featured-heading { font-size:clamp(1.45rem,6vw,1.85rem); margin-bottom:10px; }
@@ -90,7 +90,7 @@
   .selected-work .selected-work-heading > a { justify-self:end; font-size:.8rem; padding:9px 10px; white-space:nowrap; }
   .selected-work .selected-work-heading .selected-work-stars { grid-column:1/-1; grid-row:2; width:min(100%,230px); }
   .selected-work .selected-projects { gap:16px; }
-  .selected-work .selected-projects > .work-card, .project-showcase-grid .project-app-card { border-radius:7px; overflow:hidden; box-shadow:0 4px 14px #60453612; }
+  .selected-work .selected-projects > .work-card, .project-showcase-grid .project-app-card { border-radius:7px; overflow:hidden; box-shadow:0 4px 14px #25354b12; }
   .selected-work .work-card-copy, .project-showcase-grid .project-app-copy { padding:16px; }
   .work-card-copy h3,.project-app-copy h2 { font-size:1.38rem; }
   .project-app-copy .pill { font-size:.72rem; white-space:normal; }

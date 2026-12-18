@@ -2,19 +2,19 @@
 
 :root {
   color-scheme: light;
-  --bg: #F8F4ED;
-  --bg-alt: #EDE2D3;
-  --accent-soft: #C6A48C;
+  --bg: #f2f4f5;
+  --bg-alt: #e5e9ed;
+  --accent-soft: #c8ac7a;
   --accent: #A05236;
   --accent-text-alt: #984B32;
   --accent-hover: #783F2A;
-  --ink: #352D27;
-  --muted: #6E6259;
-  --line: #D9C9BA;
-  --surface: #FFFCF7;
-  --dark: #302821;
-  --dark-hover: #49382F;
-  --dark-muted: #E4D6C9;
+  --ink: #273340;
+  --muted: #54616e;
+  --line: #cbd2d9;
+  --surface: #fcfcfa;
+  --dark: #1c2a3c;
+  --dark-hover: #344761;
+  --dark-muted: #dce3eb;
   --focus: #713721;
   --status-error-bg: #F3E4DB;
   --status-error-ink: #713721;
@@ -1328,7 +1328,7 @@ a.button-link:hover {
     padding: 8px 18px 12px;
     border: 1px solid var(--line);
     background: var(--bg);
-    box-shadow: 0 0.65rem 1rem #30282120;
+    box-shadow: 0 0.65rem 1rem #1c2a3c20;
   }
 
   .js #site-nav:not(.open) {
@@ -1650,21 +1650,21 @@ a.button-link:hover {
   margin-inline: auto;
 }
 
-/* Coffee-toned navigation, shared across the portfolio. */
-.site-header { background: #604536; border-bottom-color: #4b3429; }
-.site-header .brand { color: #fff8ef; }
-.site-header .brand span, .site-header .links a { color: #f0e2d4; }
-.site-header .links a[aria-current="page"], .site-header .links a:hover { color: #fff8ef; border-bottom-color: #e9b991; }
-.site-header a:focus-visible, .site-header button:focus-visible { outline: 3px solid #f5cba7; outline-offset: 3px; }
-.site-header .links { border-top-color: #947563; }
-.site-header .js .menu-toggle, .js .site-header .menu-toggle { background: #604536; color: #fff8ef; border-color: #e0c4ad; }
-.js .site-header .menu-toggle:hover { background: #755544; border-color: #f5cba7; }
+/* Midnight navy navigation, shared across the portfolio. */
+.site-header { background: #25354b; border-bottom-color: #182638; }
+.site-header .brand { color: #f9f7f0; }
+.site-header .brand span, .site-header .links a { color: #dfe6ed; }
+.site-header .links a[aria-current="page"], .site-header .links a:hover { color: #f9f7f0; border-bottom-color: #d8b66d; }
+.site-header a:focus-visible, .site-header button:focus-visible { outline: 3px solid #e1c48b; outline-offset: 3px; }
+.site-header .links { border-top-color: #738297; }
+.site-header .js .menu-toggle, .js .site-header .menu-toggle { background: #25354b; color: #f9f7f0; border-color: #b69c6c; }
+.js .site-header .menu-toggle:hover { background: #364b65; border-color: #e1c48b; }
 @media (max-width: 900px) {
-  .site-header .links { background: #f5f1e8; }
-  .site-header .links a { color: #604536; border-bottom-color: #b7a394; }
-  .site-header .links a[aria-current="page"] { color: #8b4028; background: #ede2d3; font-weight: 700; border-bottom-color: #a05236; }
-  .site-header .links a:hover { color: #8b4028; background: #ede2d3; border-bottom-color: #a05236; }
-  .site-header .links a:focus-visible { outline-color: #8b4028; outline-offset: -3px; }
+  .site-header .links { background: #f2f4f5; }
+  .site-header .links a { color: #25354b; border-bottom-color: #c7cfd8; }
+  .site-header .links a[aria-current="page"] { color: #91462e; background: #e5e9ed; font-weight: 700; border-bottom-color: #a05236; }
+  .site-header .links a:hover { color: #91462e; background: #e5e9ed; border-bottom-color: #a05236; }
+  .site-header .links a:focus-visible { outline-color: #91462e; outline-offset: -3px; }
 }
 
 
@@ -1691,9 +1691,9 @@ a.button-link:hover {
 .project-try-pending {
   display: inline-block;
   padding: 9px 13px;
-  border: 1px solid #B3A9A0;
-  background: #E4E0DB;
-  color: #5C5752;
+  border: 1px solid #aeb9c4;
+  background: #e5e9ed;
+  color: #515e6b;
   font: inherit;
   font-weight: 700;
   line-height: inherit;
@@ -1701,8 +1701,8 @@ a.button-link:hover {
 }
 .project-try-pending:hover,
 .project-try-pending:focus-visible {
-  background: #D9D4CF;
-  border-color: #867C73;
+  background: #d4dce3;
+  border-color: #788696;
 }
 .project-pending-notice {
   position: relative;
@@ -1719,7 +1719,7 @@ a.button-link:hover {
   background: var(--dark);
   color: var(--surface);
   border: 1px solid var(--accent-soft);
-  box-shadow: 0 5px 16px #30282130;
+  box-shadow: 0 5px 16px #1c2a3c30;
   font-size: .875rem;
   font-weight: 500;
   line-height: 1.4;
@@ -1730,7 +1730,7 @@ a.button-link:hover {
 }
 
 
-/* One large shaded gear marks project cards. The negative top margin
+/* One large outline gear marks project cards. The negative top margin
    leaves the existing button row compact, while the metadata keeps clear
    of the part of the gear extending upward. */
 .selected-work .work-card-links,
@@ -1747,7 +1747,7 @@ a.button-link:hover {
   margin-block-start:-38px;
   margin-inline-start:auto;
   align-self:flex-end;
-  background:url("images/project-card-gears.svg?v=3") no-repeat right center / contain;
+  background:url("images/project-card-gears.svg?v=midnight-brass-1") no-repeat right center / contain;
   opacity:.45;
   pointer-events:none;
 }
