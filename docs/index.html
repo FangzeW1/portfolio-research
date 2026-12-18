@@ -41,8 +41,10 @@ main { overflow-x: clip; }
 @media (max-width: 1099px) { .hero-sky-pattern { max-width: 65px; } }
 .hero-static-star-field {position:absolute;inset:0;pointer-events:none;z-index:-1;}
 .hero-static-star {position:absolute;display:block;transform:translate(-50%,-50%);border-radius:50%;background:#947563;pointer-events:none;}
-.hero-static-star.is-spark {border-radius:0;color:#947563;background:linear-gradient(currentColor,currentColor) center / 1px 100% no-repeat,linear-gradient(currentColor,currentColor) center / 72% 1px no-repeat;}
-.hero-static-star.is-bright {color:#ad8950;}
+.hero-static-star.is-spark {border-radius:0;color:#947563;background:linear-gradient(currentColor,currentColor) center / 1px 100% no-repeat,linear-gradient(currentColor,currentColor) center / 100% 1px no-repeat;}
+.hero-static-star.is-classic,.hero-static-star.is-radiant {border-radius:0;background:none;color:#947563;}
+.hero-static-star.is-radiant {color:#ad8950;}
+.hero-static-star svg {display:block;width:100%;height:100%;overflow:visible;}
 </style>
 <style>
   a.button-link.project-try { background:var(--accent); border-color:var(--accent); color:var(--surface); }
@@ -1612,22 +1614,26 @@ document.addEventListener('DOMContentLoaded', () => {
    let seed=84217;
    const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
    const placed=[],fragment=document.createDocumentFragment();
-   const inset=desktop?47:18,padding=desktop?13:8,minGap=desktop?36:22;
+   const inset=desktop?47:18,padding=desktop?15:9,minGap=desktop?32:22;
    function place(x,y){
      if(x<left||x>right||y<7||y>h-7)return false;
      if(obstacles.some(o=>x>o.l-padding&&x<o.r+padding&&y>o.t-padding&&y<o.b+padding))return false;
      if(placed.some(p=>(x-p.x)**2+(y-p.y)**2<minGap**2))return false;
-     // Vary the scale and brightness, with a few long-axis twinkles among
-     // the quiet pinpoints. Everything is static and deliberately understated.
-     const kind=random(),spark=kind<.48,bright=kind<.13;
-     const size=spark?(bright?6.5:4.5)+random()*1.2:1.25+random()*.9;
-     const opacity=spark?(bright?.48:.36)+random()*.13:.24+random()*.16;
+     // Four sizes of quiet starlight: pinpoints, equal-arm crosses,
+     // single-outline five-point stars, and split-ray eight-point glints.
+     const kind=random();
+     const type=kind<.43?'dot':kind<.77?'spark':kind<.90?'classic':'radiant';
+     const variation=random();
+     const size=(type==='dot'?1.3+variation*.95:type==='spark'?4.5+variation*1.3:type==='classic'?9+variation*1.6:10.5+variation*1.5)*(desktop?1:.83);
+     const opacity=type==='dot'?.28+random()*.17:type==='spark'?.36+random()*.14:.42+random()*.13;
      const star=document.createElement('span');
-     star.className='hero-static-star'+(spark?' is-spark':'')+(bright?' is-bright':'');
+     star.className='hero-static-star'+(type==='dot'?'':' is-'+type);
+     if(type==='classic')star.innerHTML='<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 1.5 L12.55 7.5 L19 8 L14.05 12.25 L15.6 18.6 L10 15.2 L4.4 18.6 L5.95 12.25 L1 8 L7.45 7.5 Z" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round"/></svg>';
+     if(type==='radiant')star.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round"><path d="M12 1 V9 M12 15 V23 M1 12 H9 M15 12 H23" stroke-width="1.5"/><path d="M5.5 5.5 L9.5 9.5 M18.5 5.5 L14.5 9.5 M5.5 18.5 L9.5 14.5 M18.5 18.5 L14.5 14.5" stroke-width=".95"/><circle cx="12" cy="12" r="1.5" stroke-width="1.2"/></g></svg>';
      star.style.cssText='left:'+x.toFixed(1)+'px;top:'+y.toFixed(1)+'px;width:'+size.toFixed(2)+'px;height:'+size.toFixed(2)+'px;opacity:'+opacity.toFixed(2);
      fragment.append(star);placed.push({x,y});return true;
    }
-   const perimeter=2*(w+h),edgeTarget=desktop?Math.min(52,Math.round(perimeter/90)):Math.min(20,Math.round(perimeter/105));
+   const perimeter=2*(w+h),edgeTarget=desktop?Math.min(62,Math.round(perimeter/80)):Math.min(24,Math.round(perimeter/95));
    let edges=0;
    for(let i=0;i<edgeTarget*30&&edges<edgeTarget;i++){
      const p=random()*perimeter,d=7+random()*inset;
@@ -1638,7 +1644,7 @@ document.addEventListener('DOMContentLoaded', () => {
      else{x=left+d;y=h-(p-2*w-h);}
      if(place(x,y))edges++;
    }
-   const insideTarget=desktop?Math.min(12,Math.round(w*h/105000)):4;
+   const insideTarget=desktop?Math.min(16,Math.round(w*h/85000)):5;
    let inside=0;
    for(let i=0;i<insideTarget*65&&inside<insideTarget;i++){
      const x=left+inset+random()*Math.max(0,w-2*inset);
