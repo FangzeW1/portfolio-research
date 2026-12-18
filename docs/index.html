@@ -267,11 +267,11 @@ main { overflow-x: clip; }
   .home-hero-intro .home-hero-visual,
   .home-hero-intro .hero-featured-project { margin-block:54px; }
   .home-hero-intro .hero-intro-copy { margin-block:16px; }
-  /* Keep the photo at its previous rendered scale; crop four pixels more on
-     each side while preserving the introduction's overall height. */
+  /* Keep the photo at its previous rendered scale; crop the frame inward while keeping the image at its previous scale.
+     Reserve the added space above the portrait for the UFO. */
   .hero-portrait {
-    width:calc(clamp(124px,10.8vw,160px) - 8px);
-    margin:4px auto 20px;
+    width:calc(clamp(124px,10.8vw,160px) - 20px);
+    margin:16px auto 20px;
     top:14px;
   }
   .home-hero-intro .hero-intro-copy .eyebrow {
@@ -279,9 +279,9 @@ main { overflow-x: clip; }
     top:5px;
   }
   .hero-portrait img {
-    inset:-4px auto auto -4px;
-    width:calc(106% + 8.48px);
-    height:calc(100% + 8px);
+    inset:-10px auto auto -10px;
+    width:calc(106% + 21.2px);
+    height:calc(100% + 20px);
   }
   .home-hero-intro .hero-actions { margin-top:12px; margin-bottom:8px; }
 }
@@ -304,10 +304,10 @@ main { overflow-x: clip; }
 /* A compact, editorial research index that echoes the portfolio's gold
    project frames without competing with the project showcase. */
 .home-research-section {padding-block:28px 36px;}
-.home-research-section .home-research-heading {display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"title actions" "lead lead";align-items:center;gap:4px 20px;max-width:none;margin-bottom:11px;}
+.home-research-section .home-research-heading {display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"title actions" "lead actions";align-items:center;gap:4px 20px;max-width:none;margin-bottom:11px;}
 .home-research-title {grid-area:title;min-width:0;}
 .home-research-title .eyebrow {margin-bottom:5px;}
-@media(min-width:901px){.home-research-actions {align-self:end;margin-bottom:-5px;}}
+@media(min-width:901px){.home-research-actions {align-self:end;margin-bottom:3px;}}
 .home-research-section .home-section-heading h2 {margin-bottom:0;}
 .home-research-lead {grid-area:lead;margin:0;}
 .home-research-section .home-research-categories {
@@ -585,8 +585,7 @@ main { overflow-x: clip; }
         <svg class="mobile-sky-accent mobile-margin-star" style="--star-side:left;left:calc(-1 * clamp(5px,1.8vw,12px));top:64%;bottom:auto;width:clamp(13px,4.5vw,24px);transform:rotate(14deg)" viewBox="0 0 32 34" aria-hidden="true" focusable="false"><polyline points="4,25 13,12 26,5 22,21" fill="none" stroke="#947563" stroke-opacity=".56" stroke-width="1.25"/><circle cx="4" cy="25" r="1.3" fill="#805039" fill-opacity=".58"/><circle cx="13" cy="12" r="1.3" fill="#805039" fill-opacity=".58"/><circle cx="26" cy="5" r="1.3" fill="#805039" fill-opacity=".58"/><circle cx="22" cy="21" r="1.3" fill="#805039" fill-opacity=".58"/></svg>
         <svg class="mobile-sky-accent mobile-margin-star" style="--star-side:right;right:calc(-1 * clamp(5px,1.8vw,12px));top:70%;bottom:auto;width:clamp(13px,4.5vw,24px);transform:rotate(-8deg)" viewBox="0 0 32 34" aria-hidden="true" focusable="false"><polyline points="5,7 22,4 16,19 27,29" fill="none" stroke="#947563" stroke-opacity=".56" stroke-width="1.25"/><circle cx="5" cy="7" r="1.3" fill="#805039" fill-opacity=".58"/><circle cx="22" cy="4" r="1.3" fill="#805039" fill-opacity=".58"/><circle cx="16" cy="19" r="1.3" fill="#805039" fill-opacity=".58"/><circle cx="27" cy="29" r="1.3" fill="#805039" fill-opacity=".58"/></svg>
         <svg class="mobile-social-ornament mobile-social-rocket" aria-hidden="true" viewBox="0 0 48 64" width="51" height="68" focusable="false">
-          <g transform="rotate(24 24 32)" fill="none" stroke="#947563" stroke-opacity=".58" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M24 5 Q11 17 17 39 H31 Q37 17 24 5Z M15.4 27 L9 43 L17 39Z M32.6 27 L39 43 L31 39Z M19 39 V44 H29 V39Z" fill="var(--bg)" stroke="none"/>
+          <g transform="rotate(24 24 32)" fill="none" stroke="#947563" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round">
             <path d="M24 5 Q11 17 17 39 H31 Q37 17 24 5Z M15.4 27 L9 43 L17 39 M32.6 27 L39 43 L31 39 M19 39 V44 H29 V39"/>
             <circle cx="24" cy="23" r="4"/>
             <path d="M21 48 Q21 53 24 57 Q27 53 27 48 M24 47 V51"/>
@@ -1083,7 +1082,8 @@ document.addEventListener('DOMContentLoaded', () => {
       </section>
       <div aria-hidden="true" class="hero-little-rocket">
         <svg viewBox="0 0 48 64" width="51" height="68" focusable="false">
-          <g transform="rotate(24 24 32)" fill="none" stroke="#947563" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round">
+          <g transform="rotate(24 24 32)" fill="none" stroke="#947563" stroke-opacity=".58" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M24 5 Q11 17 17 39 H31 Q37 17 24 5Z M15.4 27 L9 43 L17 39Z M32.6 27 L39 43 L31 39Z M19 39 V44 H29 V39Z" fill="var(--bg)" stroke="none"/>
             <path d="M24 5 Q11 17 17 39 H31 Q37 17 24 5Z M15.4 27 L9 43 L17 39 M32.6 27 L39 43 L31 39 M19 39 V44 H29 V39"/>
             <circle cx="24" cy="23" r="4"/>
             <path d="M21 48 Q21 53 24 57 Q27 53 27 48 M24 47 V51"/>
@@ -1545,22 +1545,24 @@ document.addEventListener('DOMContentLoaded', () => {
  const ufo=document.createElementNS('http://www.w3.org/2000/svg','svg');
  ufo.setAttribute('viewBox','0 0 64 32');
  ufo.style.cssText='position:absolute;left:0;top:12px;width:58px;height:29px;visibility:hidden;pointer-events:none';
- ufo.innerHTML='<g fill="none" stroke="#947563" stroke-opacity=".58" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15 Q21 3 32 3 Q43 3 44 15Z M13 23 Q32 33 51 23Z" fill="var(--bg)" stroke="none"/><path d="M20 15 Q21 3 32 3 Q43 3 44 15"/><path d="M13 23 Q32 33 51 23"/><ellipse cx="32" cy="18" rx="29" ry="8" fill="var(--bg)"/><circle cx="20" cy="19" r="1.5"/><circle cx="32" cy="21" r="1.5"/><circle cx="44" cy="19" r="1.5"/></g>';
+ ufo.innerHTML='<g fill="none" stroke="#947563" stroke-opacity=".58" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round"><path d="M13 23 Q32 33 51 23" fill="var(--bg)"/><ellipse cx="32" cy="18" rx="29" ry="8" fill="var(--bg)"/><path d="M20 15 Q21 3 32 3 Q43 3 44 15" fill="var(--bg)"/><circle cx="20" cy="19" r="1.5"/><circle cx="32" cy="21" r="1.5"/><circle cx="44" cy="19" r="1.5"/></g>';
  layer.append(ufo);
  let timer,flight;
  function pass(){
    if(!enabled.matches)return;
    const w=layer.clientWidth,reverse=Math.random()<.5;
-   // Reserve clear sky above the portrait, even on shorter desktop viewports.
+   // Use the actual sticky header edge, not just the hero's origin.
+   // Never begin a flight if it cannot fit fully above the portrait.
+   const originTop=layer.getBoundingClientRect().top;
+   const headerBottom=document.querySelector('.site-header')?.getBoundingClientRect().bottom??originTop;
    const portrait=hero.querySelector('.hero-portrait')?.getBoundingClientRect();
-   const clearHeight=portrait?Math.floor(portrait.top-layer.getBoundingClientRect().top)-5:41;
-   // Leave a visible strip of sky under the navigation bar as well as
-   // the clearance above the portrait. Shorter screens get a smaller UFO.
-   const flightHeight=Math.min(29,clearHeight-12);
+   const minTop=Math.max(12,Math.ceil(headerBottom-originTop+9));
+   const maxBottom=portrait?Math.floor(portrait.top-originTop-8):49;
+   const flightHeight=Math.min(29,maxBottom-minTop);
    if(flightHeight<19)return;
    ufo.style.height=flightHeight+'px';
    ufo.style.width=(flightHeight*2)+'px';
-   ufo.style.top=Math.min(24,clearHeight-flightHeight)+'px';
+   ufo.style.top=(minTop+Math.min(6,Math.floor((maxBottom-minTop-flightHeight)/2)))+'px';
    ufo.style.visibility='visible';
    flight=ufo.animate([{transform:'translateX('+(reverse?w+90:-90)+'px)'},{transform:'translateX('+(reverse?-90:w+90)+'px)'}],{duration:Math.max(2200,(w+180)/520*1000),easing:'linear'});
    flight.onfinish=()=>{ufo.style.visibility='hidden';};
@@ -1568,6 +1570,15 @@ document.addEventListener('DOMContentLoaded', () => {
  function sync(){clearInterval(timer);if(flight)flight.cancel();ufo.style.visibility='hidden';if(enabled.matches){timer=setInterval(pass,21000);}}
  enabled.addEventListener('change',sync);
  window.addEventListener('resize',()=>{if(flight){flight.cancel();ufo.style.visibility='hidden';}});
+ // If scrolling moves the sticky header into an active flight, retire it
+ // before it can appear clipped. No geometry polling during flight.
+ window.addEventListener('scroll',()=>{
+   if(ufo.style.visibility!=='visible')return;
+   const header=document.querySelector('.site-header');
+   if(header&&ufo.getBoundingClientRect().top<header.getBoundingClientRect().bottom+5){
+     if(flight)flight.cancel();ufo.style.visibility='hidden';
+   }
+ },{passive:true});
  sync();
 })();
 </script>

@@ -43,7 +43,12 @@
 .lab-answer {border-left:3px solid #ad8950;background:#f1e8d9;padding:13px 16px;font-size:.88rem;}
 .lab-answer h3 {font-size:1rem;margin:0 0 7px;}
 .lab-answer p {margin:0;line-height:1.5;}
-.lab-takeaway {border-top:1px solid #d5c5ab;margin:10px 0;padding-top:8px;}
+.lab-takeaway {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;border-top:1px solid #d5c5ab;margin:10px 0 0;padding-top:8px;}
+.lab-takeaway-copy {min-width:0;}
+.lab-takeaway button {white-space:nowrap;justify-self:end;}
+@media(max-width:480px) {
+  .lab-takeaway {grid-template-columns:minmax(0,1fr);gap:8px;}
+}
 .lab-takeaway strong {font-size:.77rem;color:#805039;}
 .lab-takeaway p {margin-top:4px;}
 .lab-answer button {background:transparent;color:#795a2a;border:1px solid #ad8950;min-height:40px;font-size:.83rem;}
