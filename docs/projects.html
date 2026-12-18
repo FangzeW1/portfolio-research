@@ -78,18 +78,14 @@
 .showcase-progress span{height:3px;border-radius:4px;background:#e0d5c2;transition:background .22s}
 .showcase-progress span.is-past{background:#d0b47d}
 .showcase-progress span.is-current{background:#a27a30}
-.project-showcase-grid.is-showcase{display:grid;grid-template-columns:minmax(0,1fr);gap:0;padding:0;margin-bottom:40px;overflow:hidden;isolation:isolate;border:1px solid #ad8950;border-radius:12px;background:var(--surface);box-shadow:0 12px 30px #60453612,0 2px 5px #6045360d}
+.project-showcase-grid.is-showcase{display:grid;grid-template-columns:minmax(0,1fr);gap:0;padding:0;margin-bottom:40px;overflow:hidden;isolation:isolate;border:2px solid #ad8950;border-radius:12px;background:var(--surface);box-shadow:0 12px 30px #60453612,0 2px 5px #6045360d}
 .is-showcase .project-app-card{grid-area:1/1;display:flex;flex-direction:column;min-width:0;border:0;border-radius:0;box-shadow:none;visibility:hidden;pointer-events:none;background:linear-gradient(135deg,#fffcf7 35%,#f9f2e6)}
 .is-showcase .project-app-card.is-active{visibility:visible;pointer-events:auto;z-index:1}
 .is-showcase .project-app-card.is-leaving{visibility:visible;z-index:2;pointer-events:none}
 .is-showcase .project-app-preview{
   display:flex;align-items:center;justify-content:center;min-width:0;position:relative;isolation:isolate;
   padding:clamp(20px,3.2vw,46px);
-  background:radial-gradient(circle at 12% 14%,#b28b4966 0 1px,transparent 2px),
-    radial-gradient(circle at 80% 10%,#b28b4966 0 1.5px,transparent 2.5px),
-    radial-gradient(circle at 91% 82%,#b28b4966 0 1px,transparent 2px),
-    radial-gradient(circle at 20% 88%,#b28b4966 0 1.5px,transparent 2.5px),
-    radial-gradient(ellipse at 30% 15%,#f9f3e7,transparent 70%),linear-gradient(145deg,#eaddc9,#f1e6d5);
+  background:radial-gradient(ellipse at 30% 15%,#f9f3e7,transparent 70%),linear-gradient(145deg,#eaddc9,#f1e6d5);
 }
 .is-showcase .project-app-preview::before,.is-showcase .project-app-preview::after{content:"";position:absolute;width:22px;height:22px;pointer-events:none;border-color:#b18c4c;border-style:solid;opacity:.8;z-index:-1}
 .is-showcase .project-app-preview::before{top:12px;left:12px;border-width:1px 0 0 1px}
