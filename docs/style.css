@@ -1728,3 +1728,50 @@ a.button-link:hover {
 @media (max-width: 850px) {
   .selected-projects-single .work-card { display: flex; }
 }
+
+
+/* Shared, decorative clockwork signatures for project cards. Keep them in
+   the existing action row so they never overlap copy or interactive controls. */
+.selected-work .work-card-links,
+.project-showcase-grid .project-app-actions {
+  width:100%;
+  container-type:inline-size;
+}
+.selected-work .work-card-links::after,
+.project-showcase-grid .project-app-actions::after {
+  content:"";
+  display:block;
+  flex:0 0 68px;
+  height:42px;
+  margin-inline-start:auto;
+  align-self:center;
+  background:url("images/project-card-gears.svg") no-repeat right center / contain;
+  opacity:.57;
+  pointer-events:none;
+}
+.project-showcase-grid .project-app-actions::after {
+  flex-basis:78px;
+  height:44px;
+}
+@container (max-width:350px) {
+  .selected-work .work-card-links::after,
+  .project-showcase-grid .project-app-actions::after {
+    flex-basis:42px;
+    height:30px;
+  }
+}
+@media(max-width:480px) {
+  .selected-work .work-card-links > a,
+  .project-showcase-grid .project-app-card .project-app-actions > a {
+    flex-basis:90px;
+  }
+  .selected-work .work-card-links::after,
+  .project-showcase-grid .project-app-actions::after {
+    flex-basis:36px;
+    height:29px;
+  }
+}
+@container (max-width:260px) {
+  .selected-work .work-card-links::after,
+  .project-showcase-grid .project-app-actions::after {display:none;}
+}
