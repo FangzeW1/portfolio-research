@@ -1754,7 +1754,7 @@ a.button-link:hover {
   margin-block-start:-38px;
   margin-inline-start:auto;
   align-self:flex-end;
-  background:url("images/project-card-gears.svg?v=midnight-brass-1") no-repeat right center / contain;
+  background:url("images/project-card-gears.svg?v=slate-1") no-repeat right center / contain;
   opacity:.45;
   pointer-events:none;
 }
