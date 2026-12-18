@@ -13,7 +13,16 @@
   .research-hero { position:relative; display:block; }
   .research-hero > h1 { overflow-wrap:break-word; }
   .research-lab-action { margin-top:15px; display:flex; justify-content:flex-start; scroll-margin-top:90px; }
-  @media(min-width:851px) { .research-lab-action { max-width:56%; } }
+  @media(min-width:1051px) {
+    .research-hero .research-lab-action { position:absolute; right:0; top:50%; transform:translateY(-50%); margin:0; }
+    .research-hero .research-instrument { right:34%; width:clamp(140px,14vw,210px); height:auto; }
+    .hero.research-hero > .eyebrow, .hero.research-hero > h1, .hero.research-hero > .lead { max-width:56%; }
+  }
+  @media(min-width:851px) and (max-width:1050px) {
+    .research-hero .research-lab-action { position:absolute; right:0; bottom:16px; margin:0; }
+    .research-hero .research-instrument { right:55px; top:15px; width:110px; height:110px; transform:translateX(50%); }
+    .hero.research-hero > .eyebrow, .hero.research-hero > h1, .hero.research-hero > .lead { max-width:65%; }
+  }
   .research-instrument { position:absolute; width:210px; height:210px; right:21%; top:calc(50% + 24px); transform:translate(50%,-50%); display:block; pointer-events:none; }
   @media(min-width:851px) {
     .research-hero > .eyebrow, .research-hero > h1, .research-hero > .lead { max-width:56%; }

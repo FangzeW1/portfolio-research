@@ -171,16 +171,20 @@ main { overflow-x: clip; }
     left:auto; right:8%; transform:scaleX(-1);
   }
 }
-.hero-preview-link { display:block; text-decoration:none; }
+.hero-preview-link { display:block; width:min(100%,460px); margin:0 auto 16px; text-decoration:none; }
 .hero-preview-link:focus-visible { outline:2px solid var(--accent); outline-offset:5px; border-radius:7px; }
 .hero-atlas-preview {
   display:block;
-  width:min(100%,460px);
+  width:100%;
   height:auto;
-  margin:0 auto 16px;
+  margin:0;
   border:1px solid #c8af82;
   border-radius:7px;
   box-shadow:0 6px 22px #60453620;
+}
+.hero-featured-project .hero-preview-link .hero-atlas-preview { width:100%; margin:0; }
+@media(max-width:700px) {
+  .hero-featured-project .hero-preview-link { width:100%; margin-bottom:14px; }
 }
 @media (min-width:1100px) {
   .hero-featured-project #featured-heading { font-size:clamp(1.55rem,2.3vw,2.25rem); color:#a37027; }
@@ -1261,7 +1265,7 @@ document.addEventListener('DOMContentLoaded', () => {
  const swimmer=hero?.querySelector('.hero-astronaut');
  if(!swimmer) return;
  const enabled=matchMedia('(min-width:1100px) and (prefers-reduced-motion:no-preference)');
- let x=0,y=0,angle=0,target=0,change=0,last=0,frame=0,started=false,drag=null;
+ let x=0,y=0,angle=0,heading=0,change=0,last=0,frame=0,started=false,drag=null;
  const armAnimations=[...swimmer.querySelectorAll('animateTransform')].slice(0,4);
  const normalArms=armAnimations.map(el=>({values:el.getAttribute('values'),keyTimes:el.getAttribute('keyTimes'),dur:el.getAttribute('dur')}));
  function flail(active){
@@ -1273,51 +1277,150 @@ document.addEventListener('DOMContentLoaded', () => {
      el.beginElement();
    });
  }
- swimmer.style.pointerEvents="auto"; swimmer.style.cursor="grab"; swimmer.style.touchAction="none";
- swimmer.addEventListener("pointerdown",e=>{if(e.button!==0||drag)return; e.preventDefault(); const b=hero.getBoundingClientRect(); drag={id:e.pointerId,dx:e.clientX-b.left-x,dy:e.clientY-b.top-y}; swimmer.setPointerCapture(e.pointerId); swimmer.style.cursor="grabbing";flail(true);});
- swimmer.addEventListener("pointermove",e=>{if(!drag||drag.id!==e.pointerId)return; const b=hero.getBoundingClientRect(); x=Math.max(25,Math.min(hero.clientWidth-25,e.clientX-b.left-drag.dx)); y=Math.max(25,Math.min(hero.clientHeight-25,e.clientY-b.top-drag.dy));});
- function release(e){if(!drag||drag.id!==e.pointerId)return;drag=null;swimmer.style.cursor="grab";change=0;flail(false);}
+
+ const pad=25, topPad=66, clearance=23;
+ const tau=Math.PI*2;
+ let width=0,height=0,staticObstacles=[],movingObstacles=[],nextRefresh=0;
+ const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
+ const turnDifference=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
+ function toObstacle(rect,origin,circle=false){
+   if(!rect.width||!rect.height)return null;
+   if(circle)return {circle:true,x:rect.left-origin.left+rect.width/2,y:rect.top-origin.top+rect.height/2,r:Math.max(rect.width,rect.height)/2+clearance};
+   return {l:rect.left-origin.left-clearance,r:rect.right-origin.left+clearance,t:rect.top-origin.top-clearance,b:rect.bottom-origin.top+clearance};
+ }
+ function measure(now,force=false){
+   width=hero.clientWidth;height=hero.clientHeight;
+   const origin=hero.getBoundingClientRect();
+   const visible=el=>{const style=getComputedStyle(el);return style.display!=='none'&&style.visibility!=='hidden';};
+   const collect=(selector,circle=false)=>[...hero.querySelectorAll(selector)].filter(visible)
+     .map(el=>toObstacle(el.getBoundingClientRect(),origin,circle)).filter(Boolean);
+   if(force||now>=nextRefresh){
+     // The rectangular content uses rendered text bounds, not the full-width
+     // column. A planet/portrait uses its visible circle, including clearance.
+     staticObstacles=[
+       ...collect('.hero-portrait,.hero-actions .profile-link,.constellation-center > circle:first-child,.hero-little-earth',true),
+       ...collect('.hero-atlas-preview,.project-links a,.hero-celestial-dish-satellite,.hero-celestial-satellite,.hero-celestial-ringed-planet,.hero-little-rocket')
+     ];
+     for(const el of hero.querySelectorAll('.hero-intro-copy h1,.hero-intro-copy p,.hero-featured-project h2,.hero-featured-copy p,.constellation-hint')){
+       if(!visible(el))continue;
+       const range=document.createRange();range.selectNodeContents(el);
+       for(const rect of range.getClientRects()){
+         const obstacle=toObstacle(rect,origin);
+         if(obstacle)staticObstacles.push(obstacle);
+       }
+     }
+     nextRefresh=now+250;
+   }
+   // The orbiting planets and their labels change position every frame.
+   movingObstacles=[...collect('.constellation-node > circle',true),...collect('.constellation-node > text')];
+ }
+ function blocked(px,py){
+   if(px<pad||px>width-pad||py<topPad||py>height-pad)return true;
+   const hits=b=>b.circle?(px-b.x)**2+(py-b.y)**2<b.r*b.r:px>b.l&&px<b.r&&py>b.t&&py<b.b;
+   return staticObstacles.some(hits)||movingObstacles.some(hits);
+ }
+ // Resolve only an externally moved obstacle or resized hero. Ordinary
+ // dragging never places the astronaut inside an obstacle in the first place.
+ function recover(){
+   x=clamp(x,pad,width-pad);y=clamp(y,topPad,height-pad);
+   if(!blocked(x,y))return true;
+   for(let radius=2;radius<=Math.hypot(width,height);radius+=4){
+     const count=Math.max(12,Math.ceil(tau*radius/9));
+     for(let i=0;i<count;i++){
+       const a=i*tau/count,px=x+Math.cos(a)*radius,py=y+Math.sin(a)*radius;
+       if(!blocked(px,py)){x=px;y=py;return true;}
+     }
+   }
+   return false;
+ }
+ // Sweep the requested displacement in small increments. If the diagonal
+ // hits an obstacle, the free component follows its edge. No raw pointer
+ // coordinates are ever assigned to the astronaut, even on a fast drag.
+ function sweep(dx,dy){
+   const steps=Math.max(1,Math.ceil(Math.hypot(dx,dy)/3));
+   const sx=dx/steps,sy=dy/steps;
+   for(let i=0;i<steps;i++){
+     if(!blocked(x+sx,y+sy)){x+=sx;y+=sy;continue;}
+     let moved=false;
+     const moveX=()=>{if(sx&&!blocked(x+sx,y)){x+=sx;moved=true;}};
+     const moveY=()=>{if(sy&&!blocked(x,y+sy)){y+=sy;moved=true;}};
+     if(Math.abs(sx)>=Math.abs(sy)){moveX();moveY();}else{moveY();moveX();}
+     if(!moved)break;
+   }
+ }
+ function distanceInDirection(a,limit=65){
+   const dx=Math.cos(a),dy=Math.sin(a);
+   let clear=0;
+   for(let d=2;d<=limit;d+=4){if(blocked(x+dx*d,y+dy*d))break;clear=d;}
+   return clear;
+ }
+ function chooseHeading(){
+   let best=heading,score=-Infinity;
+   // Search all directions rather than repeatedly attempting to turn into
+   // a wall. Prefer a long free path with a modest bias toward forward.
+   for(let i=0;i<32;i++){
+     const a=heading+i*tau/32;
+     const distance=distanceInDirection(a,82);
+     const value=distance+8*Math.cos(a-heading)+Math.random()*3;
+     if(distance>0&&value>score){best=a;score=value;}
+   }
+   return best;
+ }
+ function paint(){
+   swimmer.style.visibility='visible';
+   swimmer.style.transform='translate('+(x-21)+'px,'+(y-21)+'px) rotate('+(angle+Math.PI/2)+'rad)';
+ }
+ swimmer.style.pointerEvents="auto";swimmer.style.cursor="grab";swimmer.style.touchAction="none";
+ swimmer.addEventListener("pointerdown",e=>{
+   if(e.button!==0||drag||!started)return;
+   e.preventDefault();
+   const b=hero.getBoundingClientRect();
+   drag={id:e.pointerId,dx:e.clientX-b.left-x,dy:e.clientY-b.top-y};
+   swimmer.setPointerCapture(e.pointerId);swimmer.style.cursor="grabbing";flail(true);
+ });
+ swimmer.addEventListener("pointermove",e=>{
+   if(!drag||drag.id!==e.pointerId)return;
+   measure(performance.now());
+   if(!recover())return;
+   const b=hero.getBoundingClientRect();
+   const px=clamp(e.clientX-b.left-drag.dx,pad,width-pad);
+   const py=clamp(e.clientY-b.top-drag.dy,topPad,height-pad);
+   sweep(px-x,py-y);paint();
+ });
+ function release(e){
+   if(!drag||drag.id!==e.pointerId)return;
+   drag=null;swimmer.style.cursor="grab";change=0;flail(false);
+ }
  for(const event of ["pointerup","pointercancel","lostpointercapture"])swimmer.addEventListener(event,release);
- let obstacleCache=[],nextObstacleRefresh=0;
- window.addEventListener('resize',()=>{nextObstacleRefresh=0;});
+ window.addEventListener("resize",()=>{nextRefresh=0;});
  function tick(now){
    if(!enabled.matches){swimmer.style.visibility='hidden';frame=0;started=false;return;}
-   const w=hero.clientWidth,h=hero.clientHeight,pad=25;
-   if(!started){x=w*.48;y=h*.12;angle=Math.random()*Math.PI*2;target=angle;started=true;}
+   measure(now,!started);
+   if(!started){x=width*.48;y=height*.12;heading=angle=Math.random()*tau;started=true;}
    const dt=Math.min(.05,(now-(last||now))/1000);last=now;
+   if(!recover()){swimmer.style.visibility='hidden';frame=requestAnimationFrame(tick);return;}
    if(!drag){
-   if(now>change){target=angle+(Math.random()-.5)*2.4;change=now+1800+Math.random()*3000;}
-   const turn=Math.atan2(Math.sin(target-angle),Math.cos(target-angle));
-   angle+=Math.max(-dt*1.3,Math.min(dt*1.3,turn));
-   if(now>=nextObstacleRefresh){
-   const bounds=hero.getBoundingClientRect();
-   obstacleCache=[...hero.querySelectorAll('.constellation-center, .hero-actions a, .project-links a, .hero-atlas-preview, .hero-portrait, .hero-celestial-dish-satellite, .hero-intro-copy h1, .hero-intro-copy p, .hero-featured-project h2, .hero-featured-copy p')].map(el=>el.getBoundingClientRect()).filter(b=>b.width&&b.height).map(b=>({l:b.left-bounds.left-24,r:b.right-bounds.left+24,t:b.top-bounds.top-24,b:b.bottom-bounds.top+24}));
-   nextObstacleRefresh=now+150;
-   }
-   const blocked=(px,py)=>py<66||obstacleCache.some(b=>px>b.l&&px<b.r&&py>b.t&&py<b.b);
-   if(blocked(x,y)){
-     let best=null;
-     for(let py=pad;py<h-pad;py+=32)for(let px=pad;px<w-pad;px+=32){
-       if(!blocked(px,py)){const d=(px-x)**2+(py-y)**2;if(!best||d<best.d)best={px,py,d};}
+     if(now>change){
+       const proposal=heading+(Math.random()-.5)*2.1;
+       heading=distanceInDirection(proposal,42)>24?proposal:chooseHeading();
+       change=now+1800+Math.random()*3000;
      }
-     if(best){x=best.px;y=best.py;}
+     if(distanceInDirection(heading,30)<12){heading=chooseHeading();change=now+950;}
+     const oldX=x,oldY=y;
+     sweep(Math.cos(heading)*34*dt,Math.sin(heading)*34*dt);
+     if(dt>0&&Math.hypot(x-oldX,y-oldY)<.1){heading=chooseHeading();change=now+950;}
+     angle+=clamp(turnDifference(heading,angle),-dt*3.2,dt*3.2);
    }
-   const safe=(a,d)=>!blocked(x+Math.cos(a)*d,y+Math.sin(a)*d);
-   if(!safe(angle,42)){
-     const options=[.45,-.45,.9,-.9,1.4,-1.4,2,-2,Math.PI].map(v=>angle+v);
-     const next=options.find(a=>safe(a,42));
-     if(next!==undefined){target=next;change=now+1800;}
-   }
-   if(safe(angle,34*dt)){x+=Math.cos(angle)*34*dt;y+=Math.sin(angle)*34*dt;}
-   else {angle=target;}
-   if(x<pad||x>w-pad){x=Math.max(pad,Math.min(w-pad,x));angle=Math.PI-angle;target=angle;change=now+1200;}
-   if(y<pad||y>h-pad){y=Math.max(pad,Math.min(h-pad,y));angle=-angle;target=angle;change=now+1200;}
-   }
-   swimmer.style.visibility='visible';
-   swimmer.style.transform='translate('+ (x-21)+'px,'+(y-21)+'px) rotate('+(angle+Math.PI/2)+'rad)';
-   frame=requestAnimationFrame(tick);
+   paint();frame=requestAnimationFrame(tick);
  }
- function sync(){if(enabled.matches&&!frame){last=0;frame=requestAnimationFrame(tick);}else if(!enabled.matches){cancelAnimationFrame(frame);frame=0;started=false;swimmer.style.visibility='hidden';}}
+ function sync(){
+   if(enabled.matches&&!frame){last=0;frame=requestAnimationFrame(tick);}
+   else if(!enabled.matches){
+     cancelAnimationFrame(frame);frame=0;started=false;
+     if(drag){drag=null;flail(false);swimmer.style.cursor="grab";}
+     swimmer.style.visibility='hidden';
+   }
+ }
  enabled.addEventListener('change',sync);sync();
 })();
 </script>

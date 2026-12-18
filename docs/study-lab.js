@@ -212,6 +212,30 @@ try {saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||"null");} catch {}
 const session=createSession(saved);
 const topicButtons=new Map();
 const steps=$("lab-steps"),answer=$("lab-answer"),reveal=$("lab-reveal"),mark=$("lab-mark");
+const questionHeading=$("lab-question");
+const desktopQuestions=matchMedia("(min-width:851px)");
+// Measure every question at the actual text column width, and use a common
+// size with two lines of reserved space. Narrow screens may wrap naturally.
+let measuredWidth=0;
+function fitQuestions(force=false){
+  if(!desktopQuestions.matches){questionHeading.style.removeProperty("--lab-question-size");measuredWidth=0;return;}
+  const width=questionHeading.clientWidth;
+  if(!width||(!force&&width===measuredWidth))return;
+  measuredWidth=width;
+  const rootSize=parseFloat(getComputedStyle(document.documentElement).fontSize)||16;
+  const probe=document.createElement("h2");
+  probe.setAttribute("aria-hidden","true");
+  probe.style.cssText="position:absolute;visibility:hidden;pointer-events:none;left:0;top:0;margin:0;min-height:0;max-width:none;width:"+width+"px;";
+  questionHeading.parentNode.append(probe);
+  let size=rootSize*1.48;
+  const questions=TOPICS.flatMap(t=>t.questions.map(q=>q[0]));
+  for(;size>rootSize;size-=.5){
+    probe.style.fontSize=size+"px";
+    if(questions.every(q=>{probe.textContent=q;return probe.getBoundingClientRect().height<=size*2.8+1;}))break;
+  }
+  probe.remove();
+  questionHeading.style.setProperty("--lab-question-size",Math.max(rootSize,size)+"px");
+}
 function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(session.snapshot()));}catch{}}
 function syncHash(){
   const {topic}=session.current();
@@ -257,8 +281,7 @@ function render(focus=false){
   const prev=$("lab-prev"),next=$("lab-next");
   prev.disabled=topicIndex===0&&index===0;
   next.disabled=topicIndex===TOPICS.length-1&&index===topic.questions.length-1;
-  prev.textContent=index===0&&topicIndex>0?"← Previous topic":"← Previous";
-  next.textContent=index===topic.questions.length-1&&topicIndex<TOPICS.length-1?"Next topic →":"Next scenario →";
+  // Labels remain fixed even when crossing topic boundaries.
   updateProgress();save();syncHash();
   if(focus)$("lab-question").focus({preventScroll:true});
 }
@@ -286,4 +309,12 @@ window.addEventListener("hashchange",()=>{if(session.select(location.hash.slice(
 session.select(location.hash.slice(1));
 $("lab-workspace").hidden=false;
 render();
+fitQuestions(true);
+if("ResizeObserver" in window){
+  const observer=new ResizeObserver(()=>fitQuestions());
+  observer.observe(questionHeading);
+}
+desktopQuestions.addEventListener("change",()=>fitQuestions(true));
+window.addEventListener("resize",()=>fitQuestions());
+if(document.fonts)document.fonts.ready.then(()=>fitQuestions(true));
 })();
