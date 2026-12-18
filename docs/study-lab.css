@@ -5,27 +5,23 @@
 .lab-hero .lead {max-width:78ch;margin:0;color:var(--muted);}
 .lab-workspace {display:grid;grid-template-columns:minmax(230px,285px) minmax(0,1fr);grid-template-areas:"topics question" "related navigation";column-gap:20px;row-gap:10px;align-items:stretch;}
 .lab-workspace[hidden], .study-lab [hidden] {display:none !important;}
-.lab-sidebar {grid-area:topics;border:2px solid #ad8950;background:var(--surface);border-radius:5px;overflow:visible;clip-path:inset(0 round 5px);display:flex;flex-direction:column;}
-.lab-overview {padding:18px 16px 15px;border-bottom:1px solid var(--line);}
+.lab-sidebar {grid-area:topics;border:0;background:var(--surface);border-radius:5px;box-shadow:inset 0 0 0 2px #ad8950;display:flex;flex-direction:column;}
+.lab-overview {padding:20px 18px 15px;border-bottom:1px solid var(--line);}
 .lab-overview h2 {font-size:1.15rem;margin:0 0 6px;}
 .lab-progress-label {font-size:.78rem;color:var(--muted);margin:0 0 7px;}
 .lab-overview progress {display:block;width:100%;height:7px;border:0;border-radius:5px;background:#e8d9c3;accent-color:#976c36;overflow:hidden;}
 .lab-overview progress::-webkit-progress-bar {background:#e8d9c3;}
 .lab-overview progress::-webkit-progress-value {background:#ad8950;}
 .lab-overview progress::-moz-progress-bar {background:#ad8950;}
-.lab-topic-list {display:grid;}
-.lab-topic-list button {position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;text-align:left;gap:8px;background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--ink);padding:13px 12px 13px 16px;min-height:52px;font-size:.84rem;line-height:1.35;}
-.lab-topic-list button[aria-pressed="true"] {background:#eee1ce;border-bottom-color:transparent;color:#6c402b;}
-/* Extend the active outline over the sidebar's existing gold frame so
-   the selected row has a single continuous border, without resizing. */
-.lab-topic-list button[aria-pressed="true"]::after {content:"";position:absolute;inset:-1px -2px -1px;border:2px solid #a05236;pointer-events:none;z-index:1;}
-@media(max-width:1000px){
-  .lab-topic-list button:nth-child(odd)[aria-pressed="true"]::after {right:-1px;}
-  .lab-topic-list button:nth-child(even)[aria-pressed="true"]::after {left:0;}
-}
-.lab-topic-list button:hover {background:#f1e7d8;color:var(--ink);}
+.lab-topic-list {display:grid;grid-template-columns:minmax(0,1fr);}
+.lab-topic-list button {position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;text-align:left;gap:8px;background:transparent;border:0;box-shadow:inset 0 -1px var(--line);color:var(--ink);padding:13px 14px 13px 18px;min-height:52px;font-size:.84rem;line-height:1.35;}
+.lab-topic-list button[aria-pressed="true"] {background:#eee1ce;color:#6c402b;}
+/* Frame and selected row share exactly the same outer box edges.
+   Paint the outline inward; no overflowing pseudo-element or negative inset. */
+.lab-topic-list button[aria-pressed="true"] {box-shadow:inset 0 0 0 2px #a05236;}
+.lab-topic-list button:not([aria-pressed="true"]):hover {background:linear-gradient(to right,transparent 2px,#f1e7d8 2px,#f1e7d8 calc(100% - 2px),transparent calc(100% - 2px));color:var(--ink);}
 .lab-topic-list button small {font-size:.7rem;color:var(--muted);font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums;}
-.lab-reset {display:block;align-self:flex-start;margin:10px 14px;padding:5px 2px;background:none;border:0;color:var(--accent);font-size:.75rem;text-decoration:underline;font-weight:500;}
+.lab-reset {display:block;align-self:flex-start;margin:10px 16px 12px;padding:5px 2px;background:none;border:0;color:var(--accent);font-size:.75rem;text-decoration:underline;font-weight:500;}
 .lab-reset:hover {background:transparent;color:var(--accent-hover);}
 .lab-main {grid-area:question;min-width:0;display:grid;}
 .lab-question-box {position:relative;padding:clamp(18px,3vw,31px);border:2px solid #ad8950;background:var(--surface);border-radius:5px;}
@@ -76,8 +72,8 @@
 @media(max-width:1000px) {
   .lab-workspace {grid-template-columns:minmax(0,1fr);grid-template-areas:"topics" "question" "navigation" "related";gap:10px;}
   .lab-topic-list {grid-template-columns:repeat(2,minmax(0,1fr));}
-  .lab-topic-list button:nth-child(odd) {border-right:1px solid var(--line);}
-  .lab-overview {padding:12px 14px;}
+  .lab-topic-list button:nth-child(odd):not([aria-pressed="true"]) {box-shadow:inset -1px 0 var(--line),inset 0 -1px var(--line);}
+  .lab-overview {padding:14px 16px 12px;}
   .lab-hero {padding-top:26px;}
 }
 @media(max-width:480px) {
