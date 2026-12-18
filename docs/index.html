@@ -6,6 +6,7 @@
   <meta name="description" content="Projects, working software, and technical research by Fangze Wang.">
   <title>Fangze Wang · Portfolio</title>
   <link rel="stylesheet" href="style.css?v=unified-nav-2026-12-08"><script src="navigation.js?v=unified-nav-2026-12-08" defer></script>
+  <link rel="stylesheet" href="research-actions.css?v=2026-12-18">
 <style>
   .hero-actions .profile-link { position:relative; display:grid; place-items:center; width:clamp(76px,6.35vw,96px); aspect-ratio:1; box-sizing:border-box; padding:0; border:0; border-radius:50%; color:#fff; font-weight:700; text-decoration:none; isolation:isolate; }
   .hero-actions .profile-planet { display:block; position:absolute; inset:0; width:100%; height:100%; pointer-events:none; filter:drop-shadow(0 2px 3px #17203320); transition:filter .2s ease; }
@@ -284,10 +285,11 @@ main { overflow-x: clip; }
 <style>
 /* A compact, editorial research index that echoes the portfolio's gold
    project frames without competing with the project showcase. */
-.home-research-section {padding-block:32px 42px;}
-.home-research-section .home-section-heading {max-width:none;margin-bottom:20px;}
-.home-research-section .home-section-heading h2 {margin-bottom:8px;}
-.home-research-section .home-section-heading p:last-child {margin-bottom:0;}
+.home-research-section {padding-block:32px 24px;}
+.home-research-section .home-research-heading {display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"title actions" "lead lead";align-items:center;gap:8px 20px;max-width:none;margin-bottom:16px;}
+.home-research-title {grid-area:title;min-width:0;}
+.home-research-section .home-section-heading h2 {margin-bottom:0;}
+.home-research-lead {grid-area:lead;margin:0;}
 .home-research-section .home-research-categories {
   grid-template-columns:repeat(4,minmax(0,1fr));
   gap:clamp(12px,1.5vw,22px);
@@ -300,7 +302,7 @@ main { overflow-x: clip; }
   flex-direction:column;
   gap:5px;
   min-width:0;
-  padding:12px 14px 13px;
+  padding:12px 14px 24px;
   border:2px solid #ad8950;
   border-radius:4px;
   background:var(--surface);
@@ -343,12 +345,8 @@ main { overflow-x: clip; }
   color:var(--muted);
   font-size:.875rem;
   line-height:1.5;
-  padding-right:27px;
 }
-.home-research-section .research-card-stars {position:absolute;right:8px;bottom:8px;width:25px;height:20px;pointer-events:none;}
-.home-research-section .research-card-stars i {position:absolute;display:block;width:13px;height:13px;background:#ad8950;opacity:.65;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);}
-.home-research-section .research-card-stars i:first-child {right:0;top:0;}
-.home-research-section .research-card-stars i:last-child {width:7px;height:7px;left:0;bottom:0;background:#a05236;}
+.home-research-section .research-card-stars {position:absolute;right:10px;bottom:7px;pointer-events:none;color:#bba487;opacity:.55;white-space:nowrap;font-size:13px;line-height:1;letter-spacing:.14em;}
 .home-research-section .research-link:hover,
 .home-research-section .research-link:focus-visible {
   border-color:#947043;
@@ -357,19 +355,22 @@ main { overflow-x: clip; }
 }
 .home-research-section .research-link:hover strong,
 .home-research-section .research-link:focus-visible strong {color:var(--accent);}
-.home-research-actions {display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:20px;}
-.home-research-actions .research-study-link {color:var(--accent-text-alt);font-weight:600;font-size:.9rem;}
-.home-research-actions .button-link {border:2px solid #ad8950;color:#795a2a;background:transparent;}
-.home-research-actions .button-link:hover {background:#efe1ca;}
+.home-research-actions {grid-area:actions;display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-wrap:wrap;}
+.home-research-actions .research-all-button {display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;border:2px solid #ad8950;color:#795a2a;background:transparent;}
+.home-research-actions .research-all-button:hover {background:#efe1ca;}
+@media(max-width:900px) {
+  .home-research-section .home-research-heading {grid-template-columns:minmax(0,1fr);grid-template-areas:"title" "lead" "actions";}
+  .home-research-actions {justify-content:flex-start;margin-top:4px;}
+}
 @media(max-width:1100px) {
   .home-research-section .home-research-categories {grid-template-columns:repeat(2,minmax(0,1fr));}
   .home-research-section .research-card-title {min-height:0;}
 }
 @media(max-width:650px) {
-  .home-research-section {padding-block:25px 32px;}
+   .home-research-section {padding-block:25px 20px;}
   .home-research-section .home-research-categories {grid-template-columns:minmax(0,1fr);gap:10px;}
-  .home-research-section .home-research-categories .research-link {padding:11px 13px;gap:5px;}
-  .home-research-actions {margin-top:16px;gap:12px;}
+  .home-research-section .home-research-categories .research-link {padding:11px 13px 23px;gap:5px;}
+  .home-research-actions {gap:9px;}
 }
 @media(prefers-reduced-motion:reduce) {
   .home-research-section .research-link {transition:none;}
@@ -385,7 +386,6 @@ main { overflow-x: clip; }
 .contact-band {border-top:1px solid #ad8950;}
 .contact-content {padding-block:29px 34px;align-items:center;gap:28px;}
 .contact-content h2 {font-size:clamp(1.55rem,2.4vw,2rem);margin:0 0 7px;line-height:1.2;}
-.contact-content h2::before {content:"";display:inline-block;width:17px;height:17px;margin-right:12px;background:#e5c38e;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);vertical-align:.08em;}
 .contact-content p {max-width:70ch;margin:0;line-height:1.6;}
 .contact-links a.contact-primary {gap:16px;border:2px solid #d3b389;min-height:44px;padding:8px 15px;background:#e0c4a5;color:var(--ink);}
 .contact-links a.contact-primary:hover {background:#f1dfc9;}
@@ -393,8 +393,12 @@ main { overflow-x: clip; }
   .about-content {grid-template-columns:minmax(0,1fr);gap:11px;padding-block:20px 23px;}
   .about-content h2::after {margin-top:5px;}
   .contact-content {align-items:flex-start;gap:17px;padding-block:25px 29px;}
-  .contact-content h2::before {width:14px;height:14px;margin-right:9px;}
   .contact-content .contact-links {align-items:flex-start;}
+}
+</style>
+<style>
+@media(min-width:701px) {
+  body .portfolio-assistant:not(.is-open) {bottom:var(--home-footer-launcher-bottom,18px);}
 }
 </style>
 </head>
@@ -1132,36 +1136,38 @@ document.addEventListener('DOMContentLoaded', () => {
     </section>
 
     <section class="wrap home-section home-research-section" aria-labelledby="research-heading">
-      <div class="home-section-heading">
-        <p class="eyebrow">Research</p>
-        <h2 id="research-heading">Notes alongside the work</h2>
-        <p>Technical references on AI, application engineering, and infrastructure, alongside career and planning notes.</p>
+      <div class="home-section-heading home-research-heading">
+        <div class="home-research-title">
+          <p class="eyebrow">Research</p>
+          <h2 id="research-heading">Notes alongside the work</h2>
+        </div>
+        <p class="home-research-lead">Technical references on AI, application engineering, and infrastructure, alongside career and planning notes.</p>
+        <div class="home-research-actions">
+          <a class="button-link study-lab-button" href="study.html"><span class="study-book-icon" aria-hidden="true"></span>Interactive Study Lab</a>
+          <a class="button-link research-all-button" href="research.html">View all research →</a>
+        </div>
       </div>
       <div class="research-links home-research-categories">
         <a class="research-link" href="research.html#ai-retrieval-heading">
           <div class="research-card-title"><strong>AI &amp; Information Retrieval</strong><span class="research-card-arrow" aria-hidden="true">↗</span></div>
           <span class="research-card-description">RAG, MCP, chat APIs, and data ingestion.</span>
-          <span class="research-card-stars" aria-hidden="true"><i></i><i></i></span>
+          <span class="research-card-stars" aria-hidden="true">✦ · ✧ · ✦</span>
         </a>
         <a class="research-link" href="research.html#application-engineering-heading">
           <div class="research-card-title"><strong>Application Engineering</strong><span class="research-card-arrow" aria-hidden="true">↗</span></div>
           <span class="research-card-description">Backend architecture, authentication, databases, and testing.</span>
-          <span class="research-card-stars" aria-hidden="true"><i></i><i></i></span>
+          <span class="research-card-stars" aria-hidden="true">✦ · ✧ · ✦</span>
         </a>
         <a class="research-link" href="research.html#infrastructure-operations-heading">
           <div class="research-card-title"><strong>Infrastructure &amp; Development Operations</strong><span class="research-card-arrow" aria-hidden="true">↗</span></div>
           <span class="research-card-description">Docker, hosting, CI/CD, and version control.</span>
-          <span class="research-card-stars" aria-hidden="true"><i></i><i></i></span>
+          <span class="research-card-stars" aria-hidden="true">✦ · ✧ · ✦</span>
         </a>
         <a class="research-link" href="research.html#career-planning-heading">
           <div class="research-card-title"><strong>Career &amp; Planning</strong><span class="research-card-arrow" aria-hidden="true">↗</span></div>
           <span class="research-card-description">Career exploration and earlier planning notes.</span>
-          <span class="research-card-stars" aria-hidden="true"><i></i><i></i></span>
+          <span class="research-card-stars" aria-hidden="true">✦ · ✧ · ✦</span>
         </a>
-      </div>
-      <div class="home-research-actions">
-        <a class="research-study-link" href="study.html">Interactive Study Lab ↗</a>
-        <a class="button-link" href="research.html">View all research →</a>
       </div>
     </section>
 
@@ -1671,6 +1677,39 @@ document.addEventListener('DOMContentLoaded', () => {
   reduced.addEventListener('change',sync);
   sync();
 })();
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const footer = document.querySelector(".footer");
+  const assistant = document.querySelector(".portfolio-assistant");
+  const launcher = assistant?.querySelector(".portfolio-assistant-launcher");
+  if (!footer || !assistant || !launcher) return;
+  const desktop = matchMedia("(min-width: 701px)");
+  let pending = false;
+  function sync() {
+    pending = false;
+    const rect = footer.getBoundingClientRect();
+    const height = launcher.getBoundingClientRect().height;
+    if (desktop.matches && height > 0 && rect.bottom <= window.innerHeight + 2 &&
+        rect.top >= 0 && rect.height >= height + 6) {
+      const bottom = Math.max(3, window.innerHeight - rect.bottom + (rect.height - height) / 2);
+      assistant.style.setProperty("--home-footer-launcher-bottom", bottom.toFixed(1) + "px");
+    } else {
+      assistant.style.removeProperty("--home-footer-launcher-bottom");
+    }
+  }
+  function schedule() {
+    if (!pending) { pending = true; requestAnimationFrame(sync); }
+  }
+  window.addEventListener("scroll", schedule, {passive: true});
+  window.addEventListener("resize", schedule);
+  if ("ResizeObserver" in window) {
+    const observer = new ResizeObserver(schedule);
+    observer.observe(footer);
+    observer.observe(launcher);
+  }
+  schedule();
+});
 </script>
 </body>
 </html>

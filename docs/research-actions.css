@@ -1,0 +1,23 @@
+/* Shared Study Lab action on the home and research pages. */
+a.button-link.study-lab-button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  min-height:44px;
+  box-sizing:border-box;
+  padding:9px 13px;
+  border:2px solid #293a50;
+  background:#293a50;
+  color:#fff7e8;
+  font-weight:700;
+  text-decoration:none;
+}
+a.button-link.study-lab-button:hover {background:#3b4e66;border-color:#3b4e66;color:#fff7e8;}
+.study-book-icon {position:relative;display:inline-block;width:20px;height:16px;flex:none;color:inherit;}
+.study-book-icon::before,.study-book-icon::after {
+  content:"";position:absolute;top:1px;width:9px;height:13px;
+  box-sizing:border-box;border:1.5px solid currentColor;
+}
+.study-book-icon::before {left:1px;border-radius:2px 0 0 2px;transform:skewY(7deg);}
+.study-book-icon::after {right:1px;border-radius:0 2px 2px 0;transform:skewY(-7deg);}
