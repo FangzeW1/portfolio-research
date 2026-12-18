@@ -6,6 +6,15 @@
 
   const CHAT_URL = "https://rag.fwang-is373.lol/?compact=1";
   const OPEN_KEY = "portfolio-assistant-open-v1";
+  const mobile = matchMedia("(max-width:760px)");
+  function openMobileChat() {
+    const destination = new URL(CHAT_URL);
+    destination.searchParams.set("mobile", "1");
+    destination.searchParams.set("return", location.pathname + location.hash);
+    // Avoid opening the chat again when the user returns to the portfolio.
+    try { sessionStorage.setItem(OPEN_KEY, "0"); } catch {}
+    window.location.assign(destination.href);
+  }
   const root = document.createElement("aside");
   root.className = "portfolio-assistant";
   root.setAttribute("aria-label", "Portfolio assistant");
@@ -84,6 +93,7 @@
     panel.append(frameSlot);
   }
   function setOpen(open, moveFocus = true) {
+    if (open && mobile.matches) { openMobileChat(); return; }
     panel.hidden = !open;
     root.classList.toggle("is-open", open);
     launcher.setAttribute("aria-expanded", String(open));
@@ -101,6 +111,9 @@
   document.addEventListener("keydown", event => {
     if (event.key === "Escape" && !panel.hidden) setOpen(false);
   });
+  // A desktop-to-mobile resize while the assistant is open switches to the
+  // same full-screen page used by the dedicated mobile chatbot.
+  mobile.addEventListener("change", () => { if (mobile.matches && !panel.hidden) openMobileChat(); });
   // Restore only a user-initiated open state. The iframe remains lazy until then.
   try { if (sessionStorage.getItem(OPEN_KEY) === "1") setOpen(true, false); } catch {}
 })();
