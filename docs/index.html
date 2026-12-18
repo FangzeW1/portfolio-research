@@ -428,11 +428,6 @@ main { overflow-x: clip; }
   .contact-content .contact-links {align-items:flex-start;}
 }
 </style>
-<style>
-@media(min-width:701px) {
-  body .portfolio-assistant:not(.is-open) {bottom:var(--home-footer-launcher-bottom,18px);}
-}
-</style>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -1938,39 +1933,6 @@ document.addEventListener('DOMContentLoaded', () => {
   reduced.addEventListener('change',sync);
   sync();
 })();
-</script>
-<script>
-document.addEventListener("DOMContentLoaded", () => {
-  const footer = document.querySelector(".footer");
-  const assistant = document.querySelector(".portfolio-assistant");
-  const launcher = assistant?.querySelector(".portfolio-assistant-launcher");
-  if (!footer || !assistant || !launcher) return;
-  const desktop = matchMedia("(min-width: 701px)");
-  let pending = false;
-  function sync() {
-    pending = false;
-    const rect = footer.getBoundingClientRect();
-    const height = launcher.getBoundingClientRect().height;
-    if (desktop.matches && height > 0 && rect.bottom <= window.innerHeight + 2 &&
-        rect.top >= 0 && rect.height >= height + 6) {
-      const bottom = Math.max(3, window.innerHeight - rect.bottom + (rect.height - height) / 2);
-      assistant.style.setProperty("--home-footer-launcher-bottom", bottom.toFixed(1) + "px");
-    } else {
-      assistant.style.removeProperty("--home-footer-launcher-bottom");
-    }
-  }
-  function schedule() {
-    if (!pending) { pending = true; requestAnimationFrame(sync); }
-  }
-  window.addEventListener("scroll", schedule, {passive: true});
-  window.addEventListener("resize", schedule);
-  if ("ResizeObserver" in window) {
-    const observer = new ResizeObserver(schedule);
-    observer.observe(footer);
-    observer.observe(launcher);
-  }
-  schedule();
-});
 </script>
 </body>
 </html>
