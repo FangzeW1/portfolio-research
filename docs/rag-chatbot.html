@@ -8,7 +8,17 @@
   <link rel="stylesheet" href="style.css?v=unified-nav-2026-12-08"><script src="navigation.js?v=unified-nav-2026-12-08" defer></script>
   <style>
     .rag-demo-note { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; width:min(calc(100% - 44px),860px); margin:12px auto 0; padding:0; box-sizing:border-box; }
-    @media(max-width:640px) { .rag-demo-note { width:calc(100% - 28px); } }
+    .rag-frame {display:block;width:100%;height:890px;min-width:0;border:0;border-radius:14px;overflow:hidden;}
+    @media(max-width:760px) {
+      body > main.wrap {width:100%;max-width:none;padding-inline:0;}
+      #run-rag {margin-top:0 !important;}
+      .rag-demo-note {width:calc(100% - 28px);}
+      #run-rag .rag-frame {height:calc(100dvh - 66px);border-radius:0;}
+    }
+    body.rag-mobile-chat #run-rag .rag-frame {
+      height:max(180px,calc(var(--rag-visible-height,100dvh) - var(--rag-header-height,66px))) !important;
+      border-radius:0;
+    }
     .rag-demo-note a.button-link.project-case-study { background:var(--bg); border-color:#B38B35; box-shadow:inset 0 0 0 1px #B38B35; color:#805E24; }
     .rag-demo-note a.button-link.project-case-study:hover { background:#F3E5BF; border-color:#927020; box-shadow:inset 0 0 0 1px #927020; color:#624715; }
   </style>
@@ -34,11 +44,32 @@
   </header>
   <main id="main-content" tabindex="-1" class="wrap">
     <section id="run-rag" aria-label="Portfolio Technical Knowledge Explorer" style="margin:20px auto 24px;max-width:1040px">
-      <iframe class="rag-frame" style="display:block;width:100%;height:890px;border:0;border-radius:14px;overflow:hidden;" src="https://rag.fwang-is373.lol/?embed=portfolio" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox" title="Interactive Portfolio Technical Knowledge Explorer" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      <iframe class="rag-frame" src="https://rag.fwang-is373.lol/?embed=portfolio" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox" title="Interactive Portfolio Technical Knowledge Explorer" referrerpolicy="strict-origin-when-cross-origin"></iframe>
       <script>
         (() => {
           const frame = document.querySelector("#run-rag .rag-frame");
           const expectedOrigin = "https://rag.fwang-is373.lol";
+          const header = document.querySelector(".site-header");
+          const viewport = window.visualViewport;
+          let mobile = false;
+          function sizeFrame() {
+            // Match the child layout to the actual iframe width. On narrow
+            // screens the parent owns the frame height, including the keyboard.
+            mobile = frame.clientWidth <= 760;
+            document.body.classList.toggle("rag-mobile-chat", mobile);
+            if (mobile) {
+              document.body.style.setProperty("--rag-visible-height", (viewport?.height || window.innerHeight) + "px");
+              document.body.style.setProperty("--rag-header-height", (header?.getBoundingClientRect().height || 0) + "px");
+            }
+          }
+          sizeFrame();
+          window.addEventListener("resize", sizeFrame);
+          viewport?.addEventListener("resize", sizeFrame);
+          if ("ResizeObserver" in window) {
+            const observer = new ResizeObserver(sizeFrame);
+            observer.observe(frame);
+            if (header) observer.observe(header);
+          }
           window.addEventListener("message", (event) => {
             if (event.origin !== expectedOrigin || event.source !== frame.contentWindow) return;
             const data = event.data;
@@ -47,7 +78,7 @@
               document.getElementById("run-rag").scrollIntoView({ block: "start", behavior: "instant" });
               return;
             }
-            if (data.type !== "portfolio-rag-height") return;
+            if (data.type !== "portfolio-rag-height" || mobile) return;
             if (!Number.isSafeInteger(data.height) || data.height < 250 || data.height > 100000) return;
             frame.style.height = data.height + "px";
           });
