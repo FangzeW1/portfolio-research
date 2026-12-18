@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Projects, working software, and technical research by Fangze Wang.">
   <title>Projects · Fangze Wang Portfolio</title>
-  <link rel="stylesheet" href="style.css?v=brass-controls-2"><script src="navigation.js?v=first-paint-2026-12-18" defer></script>
+  <link rel="stylesheet" href="style.css?v=steel-controls-1"><script src="navigation.js?v=first-paint-2026-12-18" defer></script>
 <style>
-  a.button-link.project-try { background:var(--brass-button); border-color:var(--brass); color:#fff; }
-  a.button-link.project-case-study { background:var(--bg); border-color:#B38B35; box-shadow:inset 0 0 0 1px #B38B35; color:#25354b; }
-  a.button-link.project-case-study:hover { background:#F3E5BF; border-color:#927020; box-shadow:inset 0 0 0 1px #927020; color:#25354b; }
-  a.button-link.project-try:hover { background:var(--brass-button-hover); border-color:var(--brass); color:#fff; }
+  a.button-link.project-try { background:var(--steel); border-color:var(--steel); color:#fff; }
+  a.button-link.project-case-study { background:var(--bg); border-color:var(--steel); box-shadow:inset 0 0 0 1px var(--steel); color:#25354b; }
+  a.button-link.project-case-study:hover { background:var(--steel-wash); border-color:var(--steel-hover); box-shadow:inset 0 0 0 1px var(--steel-hover); color:#25354b; }
+  a.button-link.project-try:hover { background:var(--steel-hover); border-color:var(--steel); color:#fff; }
   /* Mirror the homepage's gold-framed project previews, with a larger lead card. */
   .project-showcase-grid { gap:clamp(18px,2vw,24px); padding-bottom:40px; }
   .project-showcase-grid .project-app-card { min-width:0; padding:0; border:2px solid #ad8950; overflow:hidden; background:var(--surface); }
@@ -32,8 +32,8 @@
     .flagship-project .project-app-copy { padding:clamp(22px,2.3vw,32px); }
     .flagship-project .project-app-copy h2 { font-size:clamp(1.7rem,2.4vw,2.2rem); }
   }
-  a.button-link.project-research { background:var(--surface); border:2px solid var(--brass); color:var(--brass-ink); }
-  a.button-link.project-research:hover { background:var(--brass-wash); border-color:var(--brass); color:var(--brass-ink); }
+  a.button-link.project-research { background:var(--surface); border:2px solid var(--steel); color:var(--brass-ink); }
+  a.button-link.project-research:hover { background:var(--steel-wash); border-color:var(--steel); color:var(--brass-ink); }
   .project-research-card { display:flex; flex-direction:column; align-items:flex-start; }
   .project-research-card .actions { margin-top:auto; padding-top:10px; }
   .projects-hero { position:relative; padding-right:clamp(210px, 28%, 320px); }
@@ -52,9 +52,9 @@
   @media (prefers-reduced-motion:reduce) { .clockwork-large,.clockwork-small { animation:none; } .clockwork-small { transform:rotate(22.5deg); } }
 </style>
   <script src="project-availability.js?v=2026-12-08" defer></script>
-  <link rel="stylesheet" href="portfolio-assistant.css?v=brass-controls-2">
+  <link rel="stylesheet" href="portfolio-assistant.css?v=steel-controls-1">
   <script src="portfolio-assistant.js?v=mobile-route-2026-12-18" defer></script>
-  <link rel="stylesheet" href="mobile-polish.css?v=brass-controls-2">
+  <link rel="stylesheet" href="mobile-polish.css?v=steel-controls-1">
 <style>
 /* Celestial exhibition: shared card footprint, quiet gold details and native controls. */
 .showcase-controls[hidden]{display:none!important}
@@ -63,14 +63,14 @@
   align-items:center;gap:8px 14px;padding:4px 2px 12px;margin-bottom:8px;
 }
 .showcase-tabs{display:flex;gap:4px;justify-content:center;min-width:0;overflow-x:auto;scrollbar-width:thin;padding:4px}
-.showcase-controls button,.showcase-select{font:inherit;color:#25354b;background:transparent;border:1px solid var(--brass);min-height:44px;cursor:pointer}
+.showcase-controls button,.showcase-select{font:inherit;color:#25354b;background:transparent;border:1px solid var(--steel);min-height:44px;cursor:pointer}
 .showcase-tabs button{position:relative;flex:none;padding:8px 10px 10px;font-size:.88rem;white-space:nowrap;border-radius:4px;transition:color .18s,background .18s}
-.showcase-tabs button:hover{background:var(--brass-wash)}
-.showcase-tabs button[aria-current=true]{color:#fff;font-weight:650;background:var(--brass-button)}
+.showcase-tabs button:hover{background:var(--steel-wash)}
+.showcase-tabs button[aria-current=true]{color:#fff;font-weight:650;background:var(--steel)}
 .showcase-controls .showcase-step{width:44px;border:1px solid #af8b4b;border-radius:50%;background:var(--surface);font-size:1.35rem;line-height:1;padding:0;display:grid;place-items:center;transition:background .18s,box-shadow .18s}
 .showcase-controls .showcase-step:hover{background:var(--brass-wash);box-shadow:0 2px 8px #25354b20}
 .showcase-count{font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
-.showcase-select{display:none;width:100%;min-width:0;border-color:#af8b4b;border-radius:6px;padding:6px 8px;background:var(--surface);font-weight:650}
+.showcase-select{display:none;width:100%;min-width:0;border-color:var(--steel);border-radius:6px;padding:6px 8px;background:var(--surface);font-weight:650}
 .showcase-controls :is(button,select):focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .showcase-progress{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
 .showcase-progress span{height:3px;border-radius:4px;background:#d6dde5;transition:background .22s}

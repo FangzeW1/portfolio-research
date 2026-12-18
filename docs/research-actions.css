@@ -7,13 +7,13 @@ a.button-link.study-lab-button {
   min-height:44px;
   box-sizing:border-box;
   padding:9px 13px;
-  border:2px solid var(--brass);
-  background:var(--brass-button);
+  border:2px solid var(--steel);
+  background:var(--steel);
   color:#fff;
   font-weight:700;
   text-decoration:none;
 }
-a.button-link.study-lab-button:hover {background:var(--brass-button-hover);border-color:var(--brass);color:#fff;}
+a.button-link.study-lab-button:hover {background:var(--steel-hover);border-color:var(--steel);color:#fff;}
 .study-book-icon {position:relative;display:inline-block;width:20px;height:16px;flex:none;color:inherit;}
 .study-book-icon::before,.study-book-icon::after {
   content:"";position:absolute;top:1px;width:9px;height:13px;

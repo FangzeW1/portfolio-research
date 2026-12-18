@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Projects, working software, and technical research by Fangze Wang.">
   <title>Fangze Wang · Portfolio</title>
-  <link rel="stylesheet" href="style.css?v=brass-controls-2"><script src="navigation.js?v=first-paint-2026-12-18" defer></script>
-  <link rel="stylesheet" href="research-actions.css?v=brass-controls-2">
+  <link rel="stylesheet" href="style.css?v=steel-controls-1"><script src="navigation.js?v=first-paint-2026-12-18" defer></script>
+  <link rel="stylesheet" href="research-actions.css?v=steel-controls-1">
 <style>
   .hero-actions .profile-link { position:relative; display:grid; place-items:center; width:clamp(76px,6.35vw,96px); aspect-ratio:1; box-sizing:border-box; padding:0; border:0; border-radius:50%; color:#fff; font-weight:700; text-decoration:none; isolation:isolate; }
   .hero-actions .profile-planet { display:block; position:absolute; inset:0; width:100%; height:100%; pointer-events:none; filter:drop-shadow(0 2px 3px #17203320); transition:filter .2s ease; }
@@ -47,10 +47,10 @@ main { overflow-x: clip; }
 .hero-static-star svg {display:block;width:100%;height:100%;overflow:visible;}
 </style>
 <style>
-  a.button-link.project-try { background:var(--brass-button); border-color:var(--brass); color:#fff; }
-  a.button-link.project-case-study { background:var(--bg); border-color:#B38B35; box-shadow:inset 0 0 0 1px #B38B35; color:#25354b; }
-  a.button-link.project-case-study:hover { background:#F3E5BF; border-color:#927020; box-shadow:inset 0 0 0 1px #927020; color:#25354b; }
-  a.button-link.project-try:hover { background:var(--brass-button-hover); border-color:var(--brass); color:#fff; }
+  a.button-link.project-try { background:var(--steel); border-color:var(--steel); color:#fff; }
+  a.button-link.project-case-study { background:var(--bg); border-color:var(--steel); box-shadow:inset 0 0 0 1px var(--steel); color:#25354b; }
+  a.button-link.project-case-study:hover { background:var(--steel-wash); border-color:var(--steel-hover); box-shadow:inset 0 0 0 1px var(--steel-hover); color:#25354b; }
+  a.button-link.project-try:hover { background:var(--steel-hover); border-color:var(--steel); color:#fff; }
 </style>
   <script src="project-availability.js?v=2026-12-08" defer></script>
 <style>
@@ -203,7 +203,7 @@ main { overflow-x: clip; }
   .hero-featured-flow > p:last-child { margin-bottom:4px; }
 }
 </style>
-  <link rel="stylesheet" href="portfolio-assistant.css?v=brass-controls-2">
+  <link rel="stylesheet" href="portfolio-assistant.css?v=steel-controls-1">
   <script src="portfolio-assistant.js?v=mobile-route-2026-12-18" defer></script>
 <style>
 .hero-little-rocket { display:none; }
@@ -229,7 +229,7 @@ main { overflow-x: clip; }
   .hero-featured-side-star.secondary { right:5px; top:auto; bottom:57px; width:clamp(32px,3vw,44px); }
 }
 </style>
-  <link rel="stylesheet" href="mobile-polish.css?v=brass-controls-2">
+  <link rel="stylesheet" href="mobile-polish.css?v=steel-controls-1">
 
 <style>
 /* A real portrait anchors the personal introduction without changing the orbital layout. */
@@ -388,8 +388,8 @@ main { overflow-x: clip; }
 .home-research-section .research-link:hover strong,
 .home-research-section .research-link:focus-visible strong {color:var(--accent);}
 .home-research-actions {grid-area:actions;display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-wrap:wrap;}
-.home-research-actions .research-all-button {display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;border:2px solid #ad8950;color:#25354b;background:transparent;}
-.home-research-actions .research-all-button:hover {background:#e9e6d9;}
+.home-research-actions .research-all-button {display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;border:2px solid var(--steel);color:#25354b;background:transparent;}
+.home-research-actions .research-all-button:hover {background:var(--steel-wash);}
 @media(max-width:900px) {
   .home-research-section .home-research-heading {grid-template-columns:minmax(0,1fr);grid-template-areas:"title" "lead" "actions";}
   .home-research-actions {justify-content:flex-start;margin-top:4px;}
@@ -419,8 +419,8 @@ main { overflow-x: clip; }
 .contact-content {padding-block:29px 34px;align-items:center;gap:28px;}
 .contact-content h2 {font-size:clamp(1.55rem,2.4vw,2rem);margin:0 0 7px;line-height:1.2;}
 .contact-content p {max-width:70ch;margin:0;line-height:1.6;}
-.contact-links a.contact-primary {gap:16px;border:2px solid var(--brass);min-height:44px;padding:8px 15px;background:var(--brass-button);color:#fff;}
-.contact-links a.contact-primary:hover {background:var(--brass-button-hover);}
+.contact-links a.contact-primary {gap:16px;border:2px solid var(--steel);min-height:44px;padding:8px 15px;background:var(--steel);color:#fff;}
+.contact-links a.contact-primary:hover {background:var(--steel-hover);}
 @media(max-width:650px) {
   .about-content {grid-template-columns:minmax(0,1fr);gap:11px;padding-block:20px 23px;}
   .about-content h2::after {margin-top:5px;}
