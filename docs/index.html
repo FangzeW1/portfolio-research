@@ -287,11 +287,27 @@ main { overflow-x: clip; }
 }
 </style>
 <style>
+/* Foreground scenery occludes the astronaut with opaque paper-colored shapes.
+   Its ink remains faint; the artwork never intercepts pointer events. */
+@media (min-width:1100px) {
+  .home-hero-intro .hero-sky-pattern,
+  .home-hero-intro .hero-smiley-constellation,
+  .home-hero-intro .atlas-arrow-constellations,
+  .home-hero-intro .hero-featured-side-star,
+  .home-hero-intro .hero-little-earth,
+  .home-hero-intro .hero-little-rocket {z-index:11;}
+  .home-hero-intro .hero-little-earth,
+  .home-hero-intro .hero-little-rocket {opacity:1;}
+}
+</style>
+<style>
 /* A compact, editorial research index that echoes the portfolio's gold
    project frames without competing with the project showcase. */
-.home-research-section {padding-block:32px 44px;}
-.home-research-section .home-research-heading {display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"title actions" "lead lead";align-items:center;gap:8px 20px;max-width:none;margin-bottom:16px;}
+.home-research-section {padding-block:28px 36px;}
+.home-research-section .home-research-heading {display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"title actions" "lead lead";align-items:center;gap:4px 20px;max-width:none;margin-bottom:11px;}
 .home-research-title {grid-area:title;min-width:0;}
+.home-research-title .eyebrow {margin-bottom:5px;}
+@media(min-width:901px){.home-research-actions {align-self:end;margin-bottom:-5px;}}
 .home-research-section .home-section-heading h2 {margin-bottom:0;}
 .home-research-lead {grid-area:lead;margin:0;}
 .home-research-section .home-research-categories {
@@ -371,7 +387,7 @@ main { overflow-x: clip; }
   .home-research-section .research-card-title {min-height:0;}
 }
 @media(max-width:650px) {
-   .home-research-section {padding-block:25px 34px;}
+   .home-research-section {padding-block:22px 28px;}
   .home-research-section .home-research-categories {grid-template-columns:minmax(0,1fr);gap:10px;}
   .home-research-section .home-research-categories .research-link {padding:11px 13px 23px;gap:5px;}
   .home-research-actions {gap:9px;}
@@ -569,7 +585,8 @@ main { overflow-x: clip; }
         <svg class="mobile-sky-accent mobile-margin-star" style="--star-side:left;left:calc(-1 * clamp(5px,1.8vw,12px));top:64%;bottom:auto;width:clamp(13px,4.5vw,24px);transform:rotate(14deg)" viewBox="0 0 32 34" aria-hidden="true" focusable="false"><polyline points="4,25 13,12 26,5 22,21" fill="none" stroke="#947563" stroke-opacity=".56" stroke-width="1.25"/><circle cx="4" cy="25" r="1.3" fill="#805039" fill-opacity=".58"/><circle cx="13" cy="12" r="1.3" fill="#805039" fill-opacity=".58"/><circle cx="26" cy="5" r="1.3" fill="#805039" fill-opacity=".58"/><circle cx="22" cy="21" r="1.3" fill="#805039" fill-opacity=".58"/></svg>
         <svg class="mobile-sky-accent mobile-margin-star" style="--star-side:right;right:calc(-1 * clamp(5px,1.8vw,12px));top:70%;bottom:auto;width:clamp(13px,4.5vw,24px);transform:rotate(-8deg)" viewBox="0 0 32 34" aria-hidden="true" focusable="false"><polyline points="5,7 22,4 16,19 27,29" fill="none" stroke="#947563" stroke-opacity=".56" stroke-width="1.25"/><circle cx="5" cy="7" r="1.3" fill="#805039" fill-opacity=".58"/><circle cx="22" cy="4" r="1.3" fill="#805039" fill-opacity=".58"/><circle cx="16" cy="19" r="1.3" fill="#805039" fill-opacity=".58"/><circle cx="27" cy="29" r="1.3" fill="#805039" fill-opacity=".58"/></svg>
         <svg class="mobile-social-ornament mobile-social-rocket" aria-hidden="true" viewBox="0 0 48 64" width="51" height="68" focusable="false">
-          <g transform="rotate(24 24 32)" fill="none" stroke="#947563" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round">
+          <g transform="rotate(24 24 32)" fill="none" stroke="#947563" stroke-opacity=".58" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M24 5 Q11 17 17 39 H31 Q37 17 24 5Z M15.4 27 L9 43 L17 39Z M32.6 27 L39 43 L31 39Z M19 39 V44 H29 V39Z" fill="var(--bg)" stroke="none"/>
             <path d="M24 5 Q11 17 17 39 H31 Q37 17 24 5Z M15.4 27 L9 43 L17 39 M32.6 27 L39 43 L31 39 M19 39 V44 H29 V39"/>
             <circle cx="24" cy="23" r="4"/>
             <path d="M21 48 Q21 53 24 57 Q27 53 27 48 M24 47 V51"/>
@@ -583,7 +600,7 @@ main { overflow-x: clip; }
         <h1 id="intro-heading">Fangze Wang</h1>
         <svg class="hero-smiley-constellation" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
           <g fill="none" stroke="#947563" stroke-opacity=".26" stroke-width="1" stroke-linejoin="round">
-            <path d="M24 3 L39 9 L45 24 L39 39 L24 45 L9 39 L3 24 L9 9 Z"/>
+            <path d="M24 3 L39 9 L45 24 L39 39 L24 45 L9 39 L3 24 L9 9 Z" fill="var(--bg)"/>
             <path d="M12 27 L18 33 L24 35 L30 33 L36 27"/>
           </g>
           <g fill="#805039" fill-opacity=".3">
@@ -1054,8 +1071,8 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="project-links">
               <a class="button-link project-try" href="https://atlas.fwang-is373.lol/">Try it!</a>
               <svg class="hero-little-earth" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-                <circle cx="24" cy="24" r="21" fill="none" stroke="#947563" stroke-width=".55"/>
-                <g fill="#947563" fill-opacity=".26" stroke="#947563" stroke-width=".55" stroke-linejoin="round">
+                <circle cx="24" cy="24" r="21" fill="var(--bg)" stroke="#947563" stroke-opacity=".58" stroke-width=".55"/>
+                <g fill="#947563" fill-opacity=".26" stroke="#947563" stroke-width=".55" stroke-linejoin="round" opacity=".58">
                   <path d="M9 10 L17 7 L23 10 L20 14 L15 15 L17 19 L13 23 L9 19 L6 17 Z M16 23 L23 25 L26 30 L22 35 L20 41 L16 34 L17 29 Z"/>
                   <path d="M29 9 L35 7 L40 13 L43 19 L36 21 L32 17 L28 19 L25 15 Z M27 21 L34 22 L37 28 L32 36 L28 31 L25 25 Z M33 34 L37 32 L39 35 L36 38 Z"/>
                 </g>
@@ -1280,7 +1297,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
  const pad=25, topPad=pad, clearance=20;
  const tau=Math.PI*2;
- let width=0,height=0,staticObstacles=[],nextRefresh=0;
+ let width=0,height=0,staticObstacles=[],softObstacles=[],nextRefresh=0,nextSoftRefresh=0,nextSteer=0;
  const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
  const turnDifference=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
  function toObstacle(rect,origin,circle=false){
@@ -1289,6 +1306,7 @@ document.addEventListener('DOMContentLoaded', () => {
    return {l:rect.left-origin.left-clearance,r:rect.right-origin.left+clearance,t:rect.top-origin.top-clearance,b:rect.bottom-origin.top+clearance};
  }
  function measure(now,force=false){
+   if(!force&&now<nextRefresh&&now<nextSoftRefresh)return;
    width=hero.clientWidth;height=hero.clientHeight;
    const origin=hero.getBoundingClientRect();
    const visible=el=>{const style=getComputedStyle(el);return style.display!=='none'&&style.visibility!=='hidden';};
@@ -1311,7 +1329,14 @@ document.addEventListener('DOMContentLoaded', () => {
      }
      nextRefresh=now+250;
    }
-   // Orbits, their nodes and labels, the UFO and all scenery are pass-through.
+   if(force||now>=nextSoftRefresh){
+     softObstacles=[...hero.querySelectorAll('.hero-little-rocket,.hero-little-earth,.hero-celestial-satellite,.hero-celestial-dish-satellite,.hero-celestial-ringed-planet,.hero-smiley-constellation,.hero-sky-pattern,.hero-profile-constellation,.atlas-arrow-constellations,.hero-featured-side-star')]
+       .filter(visible).map(el=>el.getBoundingClientRect()).filter(r=>r.width&&r.height)
+       .map(r=>({x:r.left-origin.left+r.width/2,y:r.top-origin.top+r.height/2,r:Math.max(r.width,r.height)/2+17}));
+     nextSoftRefresh=now+1500;
+   }
+   // Decorations are steering preferences only. No scenery, nodes, or UFO
+   // flight path participates in blocked(), recover(), or drag movement.
  }
  function hits(b,px,py){
    return b.circle?(px-b.x)**2+(py-b.y)**2<b.r*b.r:px>b.l&&px<b.r&&py>b.t&&py<b.b;
@@ -1382,6 +1407,31 @@ document.addEventListener('DOMContentLoaded', () => {
    for(let d=2;d<=limit;d+=4){if(blocked(x+dx*d,y+dy*d))break;clear=d;}
    return clear;
  }
+ // Penalize paths approaching an ornament, not paths leading away from it.
+ // Run only when selecting a heading or on the occasional steering tick.
+ function softCost(a,limit=65){
+   const dx=Math.cos(a),dy=Math.sin(a);
+   let cost=0;
+   for(const b of softObstacles){
+     const ox=b.x-x,oy=b.y-y,along=ox*dx+oy*dy;
+     if(along<=0)continue;
+     const t=Math.min(limit,along);
+     const distance=Math.hypot(ox-dx*t,oy-dy*t);
+     if(distance<b.r)cost+=1+(b.r-distance)/b.r;
+   }
+   return cost;
+ }
+ function steerAroundScenery(){
+   if(!softCost(heading))return;
+   let best=heading,score=distanceInDirection(heading)-38*softCost(heading);
+   for(const offset of [-.55,.55,-1.1,1.1,-1.65,1.65]){
+     const a=heading+offset,clear=distanceInDirection(a);
+     if(clear<12)continue;
+     const value=clear-38*softCost(a)-12*Math.abs(offset);
+     if(value>score){best=a;score=value;}
+   }
+   heading=best;
+ }
  function chooseHeading(){
    let best=heading,score=-Infinity;
    // Search all directions rather than repeatedly attempting to turn into
@@ -1389,7 +1439,7 @@ document.addEventListener('DOMContentLoaded', () => {
    for(let i=0;i<32;i++){
      const a=heading+i*tau/32;
      const distance=distanceInDirection(a,82);
-     const value=distance+8*Math.cos(a-heading)+Math.random()*3;
+     const value=distance+8*Math.cos(a-heading)+Math.random()*3-30*softCost(a,Math.min(82,distance));
      if(distance>0&&value>score){best=a;score=value;}
    }
    return best;
@@ -1417,10 +1467,10 @@ document.addEventListener('DOMContentLoaded', () => {
  });
  function release(e){
    if(!drag||drag.id!==e.pointerId)return;
-   drag=null;swimmer.style.cursor="grab";change=0;flail(false);
+   drag=null;swimmer.style.cursor="grab";change=0;nextSteer=0;flail(false);
  }
  for(const event of ["pointerup","pointercancel","lostpointercapture"])swimmer.addEventListener(event,release);
- window.addEventListener("resize",()=>{nextRefresh=0;});
+ window.addEventListener("resize",()=>{nextRefresh=nextSoftRefresh=0;});
  function tick(now){
    if(!enabled.matches){swimmer.style.visibility='hidden';frame=0;started=false;return;}
    measure(now,!started);
@@ -1433,6 +1483,7 @@ document.addEventListener('DOMContentLoaded', () => {
        heading=distanceInDirection(proposal,42)>24?proposal:chooseHeading();
        change=now+1800+Math.random()*3000;
      }
+     if(now>=nextSteer){steerAroundScenery();nextSteer=now+750;}
      if(distanceInDirection(heading,30)<12){heading=chooseHeading();change=now+950;}
      const oldX=x,oldY=y;
      sweep(Math.cos(heading)*34*dt,Math.sin(heading)*34*dt);
@@ -1489,11 +1540,12 @@ document.addEventListener('DOMContentLoaded', () => {
  layer.setAttribute('aria-hidden','true');
  layer.style.cssText='position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1';
  hero.append(layer);
+ layer.style.zIndex='11';
  layer.style.left='calc(50% - 50vw)';layer.style.right='calc(50% - 50vw)';
  const ufo=document.createElementNS('http://www.w3.org/2000/svg','svg');
  ufo.setAttribute('viewBox','0 0 64 32');
- ufo.style.cssText='position:absolute;left:0;top:12px;width:58px;height:29px;opacity:.58;visibility:hidden;pointer-events:none';
- ufo.innerHTML='<g fill="none" stroke="#947563" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15 Q21 3 32 3 Q43 3 44 15"/><ellipse cx="32" cy="18" rx="29" ry="8"/><path d="M13 23 Q32 33 51 23"/><circle cx="20" cy="19" r="1.5"/><circle cx="32" cy="21" r="1.5"/><circle cx="44" cy="19" r="1.5"/></g>';
+ ufo.style.cssText='position:absolute;left:0;top:12px;width:58px;height:29px;visibility:hidden;pointer-events:none';
+ ufo.innerHTML='<g fill="none" stroke="#947563" stroke-opacity=".58" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15 Q21 3 32 3 Q43 3 44 15Z M13 23 Q32 33 51 23Z" fill="var(--bg)" stroke="none"/><path d="M20 15 Q21 3 32 3 Q43 3 44 15"/><path d="M13 23 Q32 33 51 23"/><ellipse cx="32" cy="18" rx="29" ry="8" fill="var(--bg)"/><circle cx="20" cy="19" r="1.5"/><circle cx="32" cy="21" r="1.5"/><circle cx="44" cy="19" r="1.5"/></g>';
  layer.append(ufo);
  let timer,flight;
  function pass(){
@@ -1524,7 +1576,7 @@ document.addEventListener('DOMContentLoaded', () => {
  const hero=document.querySelector('.home-hero-intro');if(!hero)return;
  const media=matchMedia('(min-width:1100px)');
  const motion=matchMedia('(prefers-reduced-motion:no-preference)');
- const layer=document.createElement('div');layer.setAttribute('aria-hidden','true');layer.style.cssText='position:absolute;inset:0;pointer-events:none;z-index:0';hero.append(layer);
+ const layer=document.createElement('div');layer.setAttribute('aria-hidden','true');layer.style.cssText='position:absolute;inset:0;pointer-events:none;z-index:11';hero.append(layer);
  const field=document.createElement('div');field.className='hero-static-star-field';field.setAttribute('aria-hidden','true');hero.prepend(field);
  // Stable, seeded points favor the perimeter and avoid content and ornaments.
  function layoutStaticStars(){
@@ -1570,11 +1622,25 @@ document.addEventListener('DOMContentLoaded', () => {
    field.append(fragment);
  }
  const items=[
- {className:'hero-celestial-ringed-planet',w:62,h:48,svg:'<ellipse cx="40" cy="32" rx="34" ry="9" transform="rotate(-24 40 32)"/><circle cx="40" cy="32" r="17" fill="#947563" fill-opacity=".08"/><path d="M9 44 Q35 48 71 20"/>'},
+ {className:'hero-celestial-ringed-planet',w:62,h:48,svg:'<g transform="rotate(-24 40 32)"><path d="M6 32 A34 9 0 1 0 74 32 A34 9 0 1 0 6 32Z M10 32 A30 6 0 1 1 70 32 A30 6 0 1 1 10 32Z" fill="var(--bg)" fill-rule="evenodd"/></g><circle cx="40" cy="32" r="17" fill="var(--bg)"/><circle cx="40" cy="32" r="16.4" fill="#947563" fill-opacity=".037" stroke="none"/><path transform="rotate(-24 40 32)" d="M6 32 A34 9 0 0 0 74 32 L70 32 A30 6 0 0 1 10 32Z" fill="var(--bg)"/>'},
  {className:'hero-celestial-satellite',w:54,h:44,svg:'<rect x="31" y="23" width="18" height="18" rx="2"/><rect x="5" y="25" width="22" height="14"/><rect x="53" y="25" width="22" height="14"/><path d="M27 32 H31 M49 32 H53 M12 25 V39 M20 25 V39 M60 25 V39 M68 25 V39 M5 32 H27 M53 32 H75 M40 23 V12 M34 12 Q40 18 46 12"/>'},
  {className:'hero-celestial-dish-satellite',w:49,h:39,svg:'<g transform="rotate(-24 40 32)"><rect x="33" y="25" width="14" height="20" rx="3"/><rect x="6" y="29" width="22" height="12" rx="1"/><rect x="52" y="29" width="22" height="12" rx="1"/><path d="M28 35 H33 M47 35 H52 M13 29 V41 M21 29 V41 M59 29 V41 M67 29 V41 M6 35 H28 M52 35 H74 M40 25 V19 M30 13 Q40 30 50 13 M40 20 L40 8"/><ellipse cx="40" cy="13" rx="10" ry="3"/></g>'}
  ];
- for(const item of items){const el=document.createElement('div');el.className=item.className;el.style.cssText='position:absolute;display:none;opacity:.46;pointer-events:none';el.innerHTML='<svg width="'+item.w+'" height="'+item.h+'" viewBox="0 0 80 64"><g fill="none" stroke="#947563" stroke-width="1.2" stroke-linejoin="round">'+item.svg+'</g></svg>';layer.append(el);item.el=el;}
+ for(const item of items){const el=document.createElement('div');el.className=item.className;el.style.cssText='position:absolute;display:none;pointer-events:none;--ornament-ink:.46';el.innerHTML='<svg width="'+item.w+'" height="'+item.h+'" viewBox="0 0 80 64"><g fill="none" stroke="#947563" style="stroke-opacity:var(--ornament-ink)" stroke-width="1.2" stroke-linejoin="round">'+item.svg+'</g></svg>';if(item.className!=='hero-celestial-ringed-planet')el.querySelectorAll('rect,ellipse').forEach(shape=>shape.setAttribute('fill','var(--bg)'));layer.append(el);item.el=el;}
+ // Only the ink of open constellations covers the astronaut, never a rectangular
+ // backdrop. Add matching paper under-strokes once, independent of motion.
+ function paperUnderlay(svg){
+   for(const shape of svg.querySelectorAll('path,polyline,circle')){
+     if(shape.getAttribute('fill')==='var(--bg)')continue;
+     const under=shape.cloneNode(false);
+     under.setAttribute('fill',shape.localName==='circle'?'var(--bg)':'none');
+     under.setAttribute('fill-opacity','1');
+     under.setAttribute('stroke',shape.localName==='circle'?'none':'var(--bg)');
+     under.setAttribute('stroke-opacity','1');
+     shape.before(under);
+   }
+ }
+ hero.querySelectorAll('.hero-sky-pattern,.hero-smiley-constellation,.atlas-arrow-constellations,.hero-featured-side-star').forEach(paperUnderlay);
  // Two quiet star patterns fill the space below GitHub without taking up layout space.
  const littlePatterns=[
    {w:57,h:32,points:[[8,27],[33,9],[51,25],[82,13]]},
@@ -1594,7 +1660,7 @@ document.addEventListener('DOMContentLoaded', () => {
    el.className='hero-profile-constellation';
    el.style.cssText='position:absolute;display:none;pointer-events:none';
    el.innerHTML='<svg width="'+p.w+'" height="'+p.h+'" viewBox="0 0 100 55" style="display:block"><polyline points="'+p.points.map(q=>q.join(',')).join(' ')+'" fill="none" stroke="#947563" stroke-opacity="'+'.26'+'" stroke-width="'+(p.zone?'1.45':'1')+'"/>'+p.points.map((q,i)=>'<circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+(p.zone?(i%2?1.8:2.5):(i%2?1.5:2.2))+'" fill="#805039" fill-opacity="'+'.3'+'"/>').join('')+'</svg>';
-   layer.append(el);return {...p,el};
+   paperUnderlay(el.firstElementChild);layer.append(el);return {...p,el};
  });
  let rotation;
  function layout(){
@@ -1623,7 +1689,7 @@ document.addEventListener('DOMContentLoaded', () => {
        const score=((x-targetX)/w)**2+((y-targetY)/h)**2;
        if(!best||score<best.score)best={x,y,score};
      }
-     if(best){item.el.style.left=best.x+'px';item.el.style.top=best.y+'px';item.el.style.display='block';if(i===1)item.el.style.opacity='.52';occupied.push({l:best.x-20,r:best.x+item.w+20,t:best.y-20,b:best.y+item.h+20});}
+     if(best){item.el.style.left=best.x+'px';item.el.style.top=best.y+'px';item.el.style.display='block';if(i===1)item.el.style.setProperty('--ornament-ink','.52');occupied.push({l:best.x-20,r:best.x+item.w+20,t:best.y-20,b:best.y+item.h+20});}
    }
    // Second, dish-style satellite: the open pocket at the upper right of
    // the orbit system, just left of the featured app preview. Account for
@@ -1648,7 +1714,7 @@ document.addEventListener('DOMContentLoaded', () => {
    }
    if(dishBest){
      dish.el.style.left=dishBest.x+'px';dish.el.style.top=dishBest.y+'px';
-     dish.el.style.display='block';dish.el.style.opacity='.48';
+     dish.el.style.display='block';dish.el.style.setProperty('--ornament-ink','.48');
      occupied.push({l:dishBest.x-20,r:dishBest.x+dish.w+20,t:dishBest.y-20,b:dishBest.y+dish.h+20});
    }
    // Fit the patterns into the pocket below GitHub; omit them if the sky is
