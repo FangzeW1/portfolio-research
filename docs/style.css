@@ -7,6 +7,8 @@
   --brass-hover: #c4a66b;
   --brass-wash: #f2e8d1;
   --brass-ink: #182638;
+  --brass-button: #94703a;
+  --brass-button-hover: #806434;
   --bg-alt: #e5e9ed;
   --accent-soft: #c8ac7a;
   --accent: #276e73;
@@ -322,14 +324,14 @@ embed {
   min-height: 48px;
   padding: 10px 18px;
   border: 1px solid var(--brass);
-  background: var(--brass);
-  color: var(--brass-ink);
+  background:var(--brass-button);
+  color:#fff;
   text-decoration: none;
 }
 
 .text-link-primary:hover {
-  background: var(--brass-hover);
-  color: var(--brass-ink);
+  background:var(--brass-button-hover);
+  color:#fff;
 }
 
 .hero-diagram {
@@ -940,8 +942,8 @@ code {
 button {
   padding: 10px 14px;
   border: 1px solid var(--brass);
-  background: var(--brass);
-  color: var(--brass-ink);
+  background:var(--brass-button);
+  color:#fff;
   font: inherit;
   font-weight: 700;
   cursor: pointer;
@@ -949,7 +951,7 @@ button {
 
 button:hover {
   border-color: var(--brass);
-  background: var(--brass-hover);
+  background:var(--brass-button-hover);
 }
 
 .answer {
@@ -1662,7 +1664,7 @@ a.button-link:hover {
 .site-header a:focus-visible, .site-header button:focus-visible { outline: 3px solid #e1c48b; outline-offset: 3px; }
 .site-header .links { border-top-color: #738297; }
 .site-header .js .menu-toggle, .js .site-header .menu-toggle { background: transparent; color: #f9f7f0; border-color: var(--brass); }
-.js .site-header .menu-toggle:hover { background: var(--brass-hover); color: var(--brass-ink); border-color: var(--brass); }
+.js .site-header .menu-toggle:hover { background:var(--brass-button-hover); color:#fff; border-color: var(--brass); }
 @media (max-width: 900px) {
   .site-header .links { background: #f2f4f5; }
   .site-header .links a { color: #25354b; border-bottom-color: #c7cfd8; }
