@@ -9,10 +9,10 @@
 .lab-overview {padding:20px 18px 15px;border-bottom:1px solid var(--line);}
 .lab-overview h2 {font-size:1.15rem;margin:0 0 6px;}
 .lab-progress-label {font-size:.78rem;color:var(--muted);margin:0 0 7px;}
-.lab-overview progress {display:block;width:100%;height:7px;border:0;border-radius:5px;background:#dbe2e9;accent-color:#276e73;overflow:hidden;}
+.lab-overview progress {display:block;width:100%;height:7px;border:0;border-radius:5px;background:#dbe2e9;accent-color:#496a87;overflow:hidden;}
 .lab-overview progress::-webkit-progress-bar {background:#dbe2e9;}
-.lab-overview progress::-webkit-progress-value {background:#276e73;}
-.lab-overview progress::-moz-progress-bar {background:#276e73;}
+.lab-overview progress::-webkit-progress-value {background:#496a87;}
+.lab-overview progress::-moz-progress-bar {background:#496a87;}
 .lab-topic-list {display:grid;grid-template-columns:minmax(0,1fr);}
 .lab-topic-list button {position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;text-align:left;gap:8px;background:transparent;border:0;box-shadow:inset 0 -1px var(--line);color:var(--ink);padding:13px 14px 13px 18px;min-height:52px;font-size:.84rem;line-height:1.35;}
 .lab-topic-list button[aria-pressed="true"] {background:var(--steel-wash);color:var(--brass-ink);}
@@ -21,8 +21,9 @@
 .lab-topic-list button[aria-pressed="true"] {box-shadow:inset 0 0 0 2px var(--steel);}
 .lab-topic-list button:not([aria-pressed="true"]):hover {background:linear-gradient(to right,transparent 2px,var(--steel-wash) 2px,var(--steel-wash) calc(100% - 2px),transparent calc(100% - 2px));color:var(--ink);}
 .lab-topic-list button small {font-size:.7rem;color:var(--muted);font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums;}
-.lab-reset {display:block;align-self:flex-start;margin:10px 16px 12px;padding:5px 2px;background:none;border:1px solid var(--steel);color:var(--brass-ink);font-size:.75rem;text-decoration:none;font-weight:500;}
+.lab-reset {display:flex;flex:1 0 52px;align-self:stretch;align-items:center;justify-content:center;min-height:52px;margin:0 2px 2px;padding:12px 10px;background:transparent;border:0;border-radius:0 0 3px 3px;color:var(--brass-ink);font-size:.84rem;text-align:center;text-decoration:none;font-weight:700;}
 .lab-reset:hover {background:var(--steel-wash);color:var(--brass-ink);}
+.study-lab .lab-reset:focus-visible {outline-offset:-4px;}
 .lab-main {grid-area:question;min-width:0;display:grid;}
 .lab-question-box {position:relative;padding:clamp(18px,3vw,31px);border:2px solid #ad8950;background:var(--surface);border-radius:5px;}
 .lab-question-top {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px;}
@@ -41,7 +42,7 @@
 .lab-instruction {margin:0 0 15px;color:var(--muted);font-size:.9rem;}
 .lab-reveal-row {display:flex;gap:12px;align-items:center;flex-wrap:wrap;}
 .lab-reveal-row button {min-height:43px;}
-.lab-practiced-badge {font-size:.78rem;color:#21666b;font-weight:650;}
+.lab-practiced-badge {font-size:.78rem;color:#496a87;font-weight:650;}
 .lab-answer-slot {position:relative;min-height:var(--lab-answer-height,0px);padding-top:14px;}
 .lab-answer {border-left:3px solid #ad8950;background:#e9eef3;padding:13px 16px;font-size:.88rem;}
 .lab-answer h3 {font-size:1rem;margin:0 0 7px;}
