@@ -1,11 +1,11 @@
 
 /* Site-wide opt-in assistant. Self-contained to avoid changing page layouts. */
 .portfolio-assistant {position:fixed;right:20px;bottom:18px;z-index:900;display:flex;flex-direction:column;align-items:flex-end;gap:12px;font-family:inherit;}
-.portfolio-assistant-launcher {display:flex;align-items:center;gap:9px;min-height:48px;padding:9px 17px;border:1px solid #c2a66d;border-radius:99px;background:#25354b;color:#f9f7f0;box-shadow:0 8px 28px #1c2a3c45;cursor:pointer;font:inherit;font-size:13px;font-weight:700;letter-spacing:.01em;}
-.portfolio-assistant-launcher:hover {background:#364b65;border-color:#e1c48b;}
-.portfolio-assistant-star {font-size:24px;color:#e2c47e;line-height:1;}
+.portfolio-assistant-launcher {display:flex;align-items:center;gap:9px;min-height:48px;padding:9px 17px;border:1px solid #ad8950;border-radius:99px;background:#ad8950;color:#182638;box-shadow:0 8px 28px #1c2a3c45;cursor:pointer;font:inherit;font-size:13px;font-weight:700;letter-spacing:.01em;}
+.portfolio-assistant-launcher:hover {background:#c4a66b;border-color:#ad8950;}
+.portfolio-assistant-star {font-size:24px;color:#182638;line-height:1;}
 .portfolio-assistant-launcher:focus-visible,.portfolio-assistant-close:focus-visible {outline:3px solid #b38b35;outline-offset:3px;}
-.portfolio-assistant-panel {width:min(390px,calc(100vw - 30px));height:min(610px,calc(100dvh - 105px));min-height:260px;display:flex;flex-direction:column;overflow:hidden;border:1px solid #aebac7;border-radius:18px;background:#f2f4f5;box-shadow:0 16px 48px #1c2a3c55;}
+.portfolio-assistant-panel {width:min(390px,calc(100vw - 30px));height:min(610px,calc(100dvh - 105px));min-height:260px;display:flex;flex-direction:column;overflow:hidden;border:1px solid #ad8950;border-radius:18px;background:#f2f4f5;box-shadow:0 16px 48px #1c2a3c55;}
 .portfolio-assistant-panel[hidden] {display:none;}
 .portfolio-assistant-header {display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 10px;padding:11px 14px;background:#25354b;color:#f9f7f0;}
 .portfolio-assistant-header strong {font-size:14px;letter-spacing:.01em;}

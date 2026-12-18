@@ -3,6 +3,10 @@
 :root {
   color-scheme: light;
   --bg: #f2f4f5;
+  --brass: #ad8950;
+  --brass-hover: #c4a66b;
+  --brass-wash: #f2e8d1;
+  --brass-ink: #182638;
   --bg-alt: #e5e9ed;
   --accent-soft: #c8ac7a;
   --accent: #276e73;
@@ -317,15 +321,15 @@ embed {
 .text-link-primary {
   min-height: 48px;
   padding: 10px 18px;
-  border: 1px solid var(--accent);
-  background: var(--accent);
-  color: var(--surface);
+  border: 1px solid var(--brass);
+  background: var(--brass);
+  color: var(--brass-ink);
   text-decoration: none;
 }
 
 .text-link-primary:hover {
-  background: var(--accent-hover);
-  color: var(--surface);
+  background: var(--brass-hover);
+  color: var(--brass-ink);
 }
 
 .hero-diagram {
@@ -935,17 +939,17 @@ code {
 
 button {
   padding: 10px 14px;
-  border: 1px solid var(--accent);
-  background: var(--accent);
-  color: var(--surface);
+  border: 1px solid var(--brass);
+  background: var(--brass);
+  color: var(--brass-ink);
   font: inherit;
   font-weight: 700;
   cursor: pointer;
 }
 
 button:hover {
-  border-color: var(--accent-hover);
-  background: var(--accent-hover);
+  border-color: var(--brass);
+  background: var(--brass-hover);
 }
 
 .answer {
@@ -1189,16 +1193,16 @@ th {
 a.button-link {
   display: inline-block;
   padding: 9px 13px;
-  border: 1px solid var(--line);
-  background: var(--bg-alt);
-  color: var(--accent-text-alt);
+  border: 2px solid var(--brass);
+  background: var(--surface);
+  color: var(--brass-ink);
   font-weight: 700;
   text-decoration: none;
 }
 
 a.button-link:hover {
-  border-color: var(--accent);
-  background: var(--surface);
+  border-color: var(--brass);
+  background: var(--brass-wash);
 }
 
 .career-archive-header {
@@ -1657,8 +1661,8 @@ a.button-link:hover {
 .site-header .links a[aria-current="page"], .site-header .links a:hover { color: #f9f7f0; border-bottom-color: #d8b66d; }
 .site-header a:focus-visible, .site-header button:focus-visible { outline: 3px solid #e1c48b; outline-offset: 3px; }
 .site-header .links { border-top-color: #738297; }
-.site-header .js .menu-toggle, .js .site-header .menu-toggle { background: #25354b; color: #f9f7f0; border-color: #b69c6c; }
-.js .site-header .menu-toggle:hover { background: #364b65; border-color: #e1c48b; }
+.site-header .js .menu-toggle, .js .site-header .menu-toggle { background: transparent; color: #f9f7f0; border-color: var(--brass); }
+.js .site-header .menu-toggle:hover { background: var(--brass-hover); color: var(--brass-ink); border-color: var(--brass); }
 @media (max-width: 900px) {
   .site-header .links { background: #f2f4f5; }
   .site-header .links a { color: #25354b; border-bottom-color: #c7cfd8; }
@@ -1691,9 +1695,9 @@ a.button-link:hover {
 .project-try-pending {
   display: inline-block;
   padding: 9px 13px;
-  border: 1px solid #aeb9c4;
-  background: #e5e9ed;
-  color: #515e6b;
+  border: 1px solid var(--brass);
+  background: var(--brass-wash);
+  color: var(--brass-ink);
   font: inherit;
   font-weight: 700;
   line-height: inherit;
@@ -1701,8 +1705,8 @@ a.button-link:hover {
 }
 .project-try-pending:hover,
 .project-try-pending:focus-visible {
-  background: #d4dce3;
-  border-color: #788696;
+  background: var(--brass-wash);
+  border-color: var(--brass);
 }
 .project-pending-notice {
   position: relative;
@@ -1792,3 +1796,6 @@ a.button-link:hover {
   .selected-work .work-card-links::after,
   .project-showcase-grid .project-app-actions::after {display:none;}
 }
+
+/* Brass focus treatment for action controls; teal is reserved for editorial links. */
+button:focus-visible, a.button-link:focus-visible, .text-link-primary:focus-visible {outline-color:var(--brass);}
