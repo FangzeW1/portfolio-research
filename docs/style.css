@@ -1730,8 +1730,9 @@ a.button-link:hover {
 }
 
 
-/* Shared, decorative clockwork signatures for project cards. Keep them in
-   the existing action row so they never overlap copy or interactive controls. */
+/* One large shaded gear marks project cards. The negative top margin
+   leaves the existing button row compact, while the metadata keeps clear
+   of the part of the gear extending upward. */
 .selected-work .work-card-links,
 .project-showcase-grid .project-app-actions {
   width:100%;
@@ -1741,23 +1742,38 @@ a.button-link:hover {
 .project-showcase-grid .project-app-actions::after {
   content:"";
   display:block;
-  flex:0 0 68px;
-  height:42px;
+  flex:0 0 100px;
+  height:100px;
+  margin-block-start:-38px;
   margin-inline-start:auto;
-  align-self:center;
-  background:url("images/project-card-gears.svg") no-repeat right center / contain;
-  opacity:.57;
+  align-self:flex-end;
+  background:url("images/project-card-gears.svg?v=2") no-repeat right center / contain;
+  opacity:.55;
   pointer-events:none;
 }
 .project-showcase-grid .project-app-actions::after {
-  flex-basis:78px;
-  height:44px;
+  flex-basis:112px;
+  height:112px;
+  margin-block-start:-44px;
+}
+@media(min-width:1101px) {
+  .selected-work .work-card-copy .project-meta {max-width:calc(100% - 104px);}
+  .project-showcase-grid .project-app-copy .project-tech {max-width:calc(100% - 116px);}
+}
+@media(max-width:1100px) {
+  .selected-work .work-card-links::after,
+  .project-showcase-grid .project-app-actions::after {
+    flex-basis:66px;
+    height:66px;
+    margin-block-start:-14px;
+  }
 }
 @container (max-width:350px) {
   .selected-work .work-card-links::after,
   .project-showcase-grid .project-app-actions::after {
-    flex-basis:42px;
-    height:30px;
+    flex-basis:44px;
+    height:44px;
+    margin-block-start:0;
   }
 }
 @media(max-width:480px) {
@@ -1767,8 +1783,9 @@ a.button-link:hover {
   }
   .selected-work .work-card-links::after,
   .project-showcase-grid .project-app-actions::after {
-    flex-basis:36px;
-    height:29px;
+    flex-basis:37px;
+    height:37px;
+    margin-block-start:0;
   }
 }
 @container (max-width:260px) {
