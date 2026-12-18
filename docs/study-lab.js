@@ -253,7 +253,7 @@ function fitLab(force=false){
   answerProbe.setAttribute("aria-hidden","true");
   answerProbe.inert=true;
   answerProbe.style.cssText="position:absolute;visibility:hidden;pointer-events:none;left:0;top:0;margin:0;width:"+answerSlot.clientWidth+"px;";
-  markProbe.textContent="Practiced ✓ — undo";
+  markProbe.textContent="Practiced ✓ — Undo";
   answerSlot.append(answerProbe);
   const height=Math.max(...scenarios.map(q=>{
     approach.textContent=q[1];takeaway.textContent=q[2];
@@ -281,7 +281,7 @@ function updateProgress(){
   const practiced=session.isPracticed(topic.id,index);
   $("lab-practiced-badge").hidden=!practiced;
   mark.setAttribute("aria-pressed",String(practiced));
-  mark.textContent=practiced?"Practiced ✓ — undo":"Mark practiced";
+  mark.textContent=practiced?"Practiced ✓ — Undo":"Mark Practiced";
   [...steps.children].forEach((button,i)=>{
     button.classList.toggle("is-practiced",session.isPracticed(topic.id,i));
     button.setAttribute("aria-label","Scenario "+(i+1)+(session.isPracticed(topic.id,i)?", practiced":""));
@@ -296,7 +296,7 @@ function render(focus=false){
   $("lab-approach").textContent=approach;
   $("lab-takeaway").textContent=takeaway;
   $("lab-related-link").href=topic.link;
-  answer.hidden=true;reveal.textContent="Reveal approach";reveal.setAttribute("aria-expanded","false");
+  answer.hidden=true;reveal.textContent="Reveal Approach";reveal.setAttribute("aria-expanded","false");
   steps.replaceChildren();
   topic.questions.forEach((_,i)=>{
     const button=document.createElement("button");button.type="button";button.textContent=String(i+1);
@@ -324,7 +324,7 @@ for(const topic of TOPICS){
 reveal.addEventListener("click",()=>{
   answer.hidden=!answer.hidden;
   reveal.setAttribute("aria-expanded",String(!answer.hidden));
-  reveal.textContent=answer.hidden?"Reveal approach":"Hide approach";
+  reveal.textContent=answer.hidden?"Reveal Approach":"Hide Approach";
 });
 mark.addEventListener("click",()=>{if(answer.hidden)return;session.togglePracticed();updateProgress();save();});
 $("lab-prev").addEventListener("click",()=>{if(session.move(-1))render(true);});

@@ -7,11 +7,11 @@
   <title>Interactive Study Lab · Fangze Wang Portfolio</title>
   <link rel="stylesheet" href="style.css?v=unified-nav-2026-12-08">
   <link rel="stylesheet" href="mobile-polish.css?v=1">
-  <link rel="stylesheet" href="study-lab.css?v=4">
+  <link rel="stylesheet" href="study-lab.css?v=5">
   <script src="navigation.js?v=first-paint-2026-12-18" defer></script>
   <link rel="stylesheet" href="portfolio-assistant.css?v=2026-12-09">
   <script src="portfolio-assistant.js?v=mobile-route-2026-12-18" defer></script>
-  <script src="study-lab.js?v=3" defer></script>
+  <script src="study-lab.js?v=4" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -40,7 +40,7 @@
         <progress id="lab-progress" value="0" max="24" aria-label="Total scenarios practiced"></progress>
       </div>
       <div class="lab-topic-list" id="lab-topic-list" aria-label="Select a topic"></div>
-      <button class="lab-reset" type="button" id="lab-reset">Reset practice progress</button>
+      <button class="lab-reset" type="button" id="lab-reset">Reset Practice Progress</button>
     </aside>
     <section class="lab-main" aria-labelledby="lab-question">
       <div class="lab-question-box">
@@ -52,7 +52,7 @@
         <h2 id="lab-question" tabindex="-1"></h2>
         <p class="lab-instruction">Think through your response before revealing a suggested approach.</p>
         <div class="lab-reveal-row">
-          <button type="button" id="lab-reveal" aria-expanded="false" aria-controls="lab-answer">Reveal approach</button>
+          <button type="button" id="lab-reveal" aria-expanded="false" aria-controls="lab-answer">Reveal Approach</button>
           <span class="lab-practiced-badge" id="lab-practiced-badge" hidden>✓ Practiced</span>
         </div>
         <div class="lab-answer-slot">
@@ -61,20 +61,19 @@
           <p id="lab-approach"></p>
           <div class="lab-takeaway">
             <div class="lab-takeaway-copy"><strong>Key takeaway</strong><p id="lab-takeaway"></p></div>
-            <button type="button" id="lab-mark" aria-pressed="false">Mark practiced</button>
+            <button type="button" id="lab-mark" aria-pressed="false">Mark Practiced</button>
           </div>
         </section>
         </div>
-        <div class="lab-navigation">
-          <button type="button" id="lab-prev">← Previous</button>
-          <button type="button" id="lab-next">Next →</button>
-        </div>
-      </div>
-      <div class="lab-related">
-        <a class="button-link lab-related-primary" id="lab-related-link" href="rag.html">Read related research <span aria-hidden="true">→</span></a>
-        <a class="button-link" href="research.html">All research <span aria-hidden="true">→</span></a>
       </div>
     </section>
+    <div class="lab-navigation" role="group" aria-label="Scenario navigation">
+      <button type="button" id="lab-prev"><span aria-hidden="true">←</span> Previous</button>
+      <button type="button" id="lab-next">Next <span aria-hidden="true">→</span></button>
+    </div>
+    <div class="lab-related">
+      <a class="button-link lab-related-primary" id="lab-related-link" href="rag.html">Read Related Research <span aria-hidden="true">↗</span></a>
+    </div>
   </div>
   <p class="lab-note">These original learning scenarios illustrate engineering trade-offs rather than prescribing a single correct answer. Practice progress stays in your browser.</p>
 </main>

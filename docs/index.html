@@ -1552,7 +1552,8 @@ document.addEventListener('DOMContentLoaded', () => {
  layer.setAttribute('aria-hidden','true');
  layer.style.cssText='position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1';
  hero.append(layer);
- layer.style.zIndex='11';
+ // Above both static constellations and the later foreground decoration layer.
+ layer.style.zIndex='12';
  layer.style.left='calc(50% - 50vw)';layer.style.right='calc(50% - 50vw)';
  const ufo=document.createElementNS('http://www.w3.org/2000/svg','svg');
  ufo.setAttribute('viewBox','0 0 64 32');
