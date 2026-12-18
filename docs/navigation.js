@@ -46,5 +46,9 @@
     if (event.matches) setOpen(false);
   });
 
-  document.documentElement.classList.add("js");
+  setOpen(false);
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) setOpen(false);
+  });
+  document.documentElement.classList.add("js", "navigation-ready");
 })();
