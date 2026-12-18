@@ -386,9 +386,9 @@
     count.setAttribute('aria-label', 'Project ' + (index + 1) + ' of ' + cards.length + ': ' + current.querySelector('h2').textContent);
     if (previous && animate && !reduced.matches && current.animate) {
       previous.classList.add('is-leaving');
-      const timing = {duration:260,easing:'cubic-bezier(.22,.72,.25,1)'};
-      const leave = previous.animate([{transform:'translateX(0)',opacity:1},{transform:'translateX(' + (-direction * 24) + 'px)',opacity:0}], timing);
-      const enter = current.animate([{transform:'translateX(' + (direction * 24) + 'px)'},{transform:'translateX(0)'}], timing);
+      const timing = {duration:320,easing:'cubic-bezier(.22,.72,.25,1)'};
+      const leave = previous.animate([{transform:'translateX(0)'},{transform:'translateX(' + (-direction * 100) + '%)'}], timing);
+      const enter = current.animate([{transform:'translateX(' + (direction * 100) + '%)'},{transform:'translateX(0)'}], timing);
       animations = [leave, enter];
       leave.onfinish = () => previous.classList.remove('is-leaving');
     }
