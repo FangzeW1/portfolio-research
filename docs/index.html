@@ -347,8 +347,8 @@ main { overflow-x: clip; }
 }
 .home-research-section .research-card-stars {position:absolute;right:8px;bottom:8px;width:25px;height:20px;pointer-events:none;}
 .home-research-section .research-card-stars i {position:absolute;display:block;width:13px;height:13px;background:#ad8950;opacity:.65;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);}
-.home-research-section .research-card-stars i:first-child {right:0;bottom:0;}
-.home-research-section .research-card-stars i:last-child {width:7px;height:7px;left:0;top:0;background:#a05236;}
+.home-research-section .research-card-stars i:first-child {right:0;top:0;}
+.home-research-section .research-card-stars i:last-child {width:7px;height:7px;left:0;bottom:0;background:#a05236;}
 .home-research-section .research-link:hover,
 .home-research-section .research-link:focus-visible {
   border-color:#947043;
@@ -373,6 +373,28 @@ main { overflow-x: clip; }
 }
 @media(prefers-reduced-motion:reduce) {
   .home-research-section .research-link {transition:none;}
+}
+</style>
+<style>
+/* Short, balanced closing sections; keep the contact invitation prominent. */
+.about-section {border-top:1px solid #dcccb6;background:var(--bg-alt);}
+.about-content {grid-template-columns:minmax(112px,auto) minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,60px);padding-block:22px 25px;}
+.about-content h2 {font-size:clamp(1.38rem,2vw,1.65rem);line-height:1.25;margin:0;}
+.about-content h2::after {content:"";display:block;width:29px;height:2px;margin-top:8px;background:#ad8950;}
+.about-content p {max-width:86ch;line-height:1.6;margin:0;}
+.contact-band {border-top:1px solid #ad8950;}
+.contact-content {padding-block:29px 34px;align-items:center;gap:28px;}
+.contact-content h2 {font-size:clamp(1.55rem,2.4vw,2rem);margin:0 0 7px;line-height:1.2;}
+.contact-content h2::before {content:"";display:inline-block;width:17px;height:17px;margin-right:12px;background:#e5c38e;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);vertical-align:.08em;}
+.contact-content p {max-width:70ch;margin:0;line-height:1.6;}
+.contact-links a.contact-primary {gap:16px;border:2px solid #d3b389;min-height:44px;padding:8px 15px;background:#e0c4a5;color:var(--ink);}
+.contact-links a.contact-primary:hover {background:#f1dfc9;}
+@media(max-width:650px) {
+  .about-content {grid-template-columns:minmax(0,1fr);gap:11px;padding-block:20px 23px;}
+  .about-content h2::after {margin-top:5px;}
+  .contact-content {align-items:flex-start;gap:17px;padding-block:25px 29px;}
+  .contact-content h2::before {width:14px;height:14px;margin-right:9px;}
+  .contact-content .contact-links {align-items:flex-start;}
 }
 </style>
 </head>
@@ -1138,7 +1160,7 @@ document.addEventListener('DOMContentLoaded', () => {
         </a>
       </div>
       <div class="home-research-actions">
-        <a class="research-study-link" href="study.html">Interactive study lab ↗</a>
+        <a class="research-study-link" href="study.html">Interactive Study Lab ↗</a>
         <a class="button-link" href="research.html">View all research →</a>
       </div>
     </section>
@@ -1153,12 +1175,11 @@ document.addEventListener('DOMContentLoaded', () => {
     <section class="contact-band" aria-labelledby="contact-heading">
       <div class="wrap contact-content">
         <div>
-          <p class="eyebrow">Contact</p>
           <h2 id="contact-heading">Get in touch</h2>
-          <p>For project questions or professional inquiries, use the contact form.</p>
+          <p>For project questions, professional inquiries, or resume requests, use the contact form.</p>
         </div>
         <div class="contact-links">
-          <a class="contact-primary" href="contact.html">Contact form</a>
+          <a class="contact-primary" href="contact.html">Contact form <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
