@@ -20,7 +20,7 @@
   .home-hero-intro #intro-heading { font-size:clamp(2.3rem,10.6vw,3.25rem); line-height:1.05; margin:0 0 10px; }
   .home-hero-intro .hero-subtitle { font-size:clamp(1.18rem,5.1vw,1.5rem); line-height:1.25; margin:0 auto 14px; max-width:28ch; }
   .home-hero-intro .hero-intro-copy .lead { font-size:.94rem; line-height:1.65; max-width:38ch; margin:0 auto; }
-  .home-hero-intro .hero-actions { gap:16px; margin-top:18px; }
+  .home-hero-intro .hero-actions { gap:clamp(58px,16vw,80px); margin-top:18px; }
   .home-hero-intro .hero-actions .profile-link { width:clamp(62px,18vw,76px); font-size:.73rem; }
   .home-hero-intro .hero-actions .profile-link + .profile-link { margin-top:0; }
   .home-hero-intro .home-hero-visual { display:none; }
@@ -37,8 +37,8 @@
   .hero-intro-copy .social-left { left:1%; transform:rotate(-12deg); }
   .hero-intro-copy .social-right { right:1%; transform:rotate(16deg); }
   .mobile-social-ornament { display:block; position:absolute; height:auto; pointer-events:none; opacity:.49; bottom:-10px; }
-  .mobile-social-rocket { width:clamp(34px,10vw,42px); left:calc(50% - clamp(118px,31vw,146px)); }
-  .mobile-social-satellite { width:clamp(42px,12vw,50px); right:calc(50% - clamp(118px,31vw,146px)); transform:rotate(-12deg); }
+  .mobile-social-rocket { width:28px; left:calc(50% - 27px); bottom:30px; }
+  .mobile-social-satellite { width:36px; right:calc(50% - 29px); bottom:1px; transform:rotate(-12deg); }
   .mobile-celestial-break {
     display:block; grid-row:2; position:relative; height:46px; width:100%; overflow:hidden;
     isolation:isolate; pointer-events:none;
