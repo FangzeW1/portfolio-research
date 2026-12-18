@@ -40,7 +40,9 @@
 main { overflow-x: clip; }
 @media (max-width: 1099px) { .hero-sky-pattern { max-width: 65px; } }
 .hero-static-star-field {position:absolute;inset:0;pointer-events:none;z-index:-1;}
-.hero-static-star {position:absolute;display:block;border-radius:50%;background:#a05236;pointer-events:none;}
+.hero-static-star {position:absolute;display:block;transform:translate(-50%,-50%);border-radius:50%;background:#947563;pointer-events:none;}
+.hero-static-star.is-spark {border-radius:0;color:#947563;background:linear-gradient(currentColor,currentColor) center / 1px 100% no-repeat,linear-gradient(currentColor,currentColor) center / 72% 1px no-repeat;}
+.hero-static-star.is-bright {color:#ad8950;}
 </style>
 <style>
   a.button-link.project-try { background:var(--accent); border-color:var(--accent); color:var(--surface); }
@@ -1610,17 +1612,22 @@ document.addEventListener('DOMContentLoaded', () => {
    let seed=84217;
    const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
    const placed=[],fragment=document.createDocumentFragment();
-   const inset=desktop?47:18,padding=desktop?8:5,minGap=desktop?22:16;
+   const inset=desktop?47:18,padding=desktop?13:8,minGap=desktop?36:22;
    function place(x,y){
      if(x<left||x>right||y<7||y>h-7)return false;
      if(obstacles.some(o=>x>o.l-padding&&x<o.r+padding&&y>o.t-padding&&y<o.b+padding))return false;
      if(placed.some(p=>(x-p.x)**2+(y-p.y)**2<minGap**2))return false;
-     const size=(desktop?1.35:1.2)+random()*1.35;
-     const dot=document.createElement('span');dot.className='hero-static-star';
-     dot.style.cssText='left:'+x.toFixed(1)+'px;top:'+y.toFixed(1)+'px;width:'+size.toFixed(2)+'px;height:'+size.toFixed(2)+'px;opacity:'+(.36+random()*.24).toFixed(2);
-     fragment.append(dot);placed.push({x,y});return true;
+     // Vary the scale and brightness, with a few long-axis twinkles among
+     // the quiet pinpoints. Everything is static and deliberately understated.
+     const kind=random(),spark=kind<.48,bright=kind<.13;
+     const size=spark?(bright?6.5:4.5)+random()*1.2:1.25+random()*.9;
+     const opacity=spark?(bright?.48:.36)+random()*.13:.24+random()*.16;
+     const star=document.createElement('span');
+     star.className='hero-static-star'+(spark?' is-spark':'')+(bright?' is-bright':'');
+     star.style.cssText='left:'+x.toFixed(1)+'px;top:'+y.toFixed(1)+'px;width:'+size.toFixed(2)+'px;height:'+size.toFixed(2)+'px;opacity:'+opacity.toFixed(2);
+     fragment.append(star);placed.push({x,y});return true;
    }
-   const perimeter=2*(w+h),edgeTarget=desktop?Math.min(78,Math.round(perimeter/55)):Math.min(28,Math.round(perimeter/70));
+   const perimeter=2*(w+h),edgeTarget=desktop?Math.min(52,Math.round(perimeter/90)):Math.min(20,Math.round(perimeter/105));
    let edges=0;
    for(let i=0;i<edgeTarget*30&&edges<edgeTarget;i++){
      const p=random()*perimeter,d=7+random()*inset;
@@ -1631,7 +1638,7 @@ document.addEventListener('DOMContentLoaded', () => {
      else{x=left+d;y=h-(p-2*w-h);}
      if(place(x,y))edges++;
    }
-   const insideTarget=desktop?Math.min(27,Math.round(w*h/44000)):7;
+   const insideTarget=desktop?Math.min(12,Math.round(w*h/105000)):4;
    let inside=0;
    for(let i=0;i<insideTarget*65&&inside<insideTarget;i++){
      const x=left+inset+random()*Math.max(0,w-2*inset);
