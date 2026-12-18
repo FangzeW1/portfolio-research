@@ -268,6 +268,11 @@ main { overflow-x: clip; }
   .hero-portrait {
     width:calc(clamp(124px,10.8vw,160px) - 8px);
     margin:4px auto 20px;
+    top:14px;
+  }
+  .home-hero-intro .hero-intro-copy .eyebrow {
+    position:relative;
+    top:5px;
   }
   .hero-portrait img {
     inset:-4px auto auto -4px;
@@ -275,6 +280,91 @@ main { overflow-x: clip; }
     height:calc(100% + 8px);
   }
   .home-hero-intro .hero-actions { margin-top:12px; margin-bottom:8px; }
+}
+</style>
+<style>
+/* A compact, editorial research index that echoes the portfolio's gold
+   project frames without competing with the project showcase. */
+.home-research-section {padding-block:32px 42px;}
+.home-research-section .home-section-heading {max-width:none;margin-bottom:20px;}
+.home-research-section .home-section-heading h2 {margin-bottom:8px;}
+.home-research-section .home-section-heading p:last-child {margin-bottom:0;}
+.home-research-section .home-research-categories {
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:clamp(12px,1.5vw,22px);
+  border:0;
+  margin-top:0;
+}
+.home-research-section .home-research-categories .research-link {
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  min-width:0;
+  padding:18px 18px 17px;
+  border:1px solid #bca16e;
+  border-radius:4px;
+  background:linear-gradient(145deg,#fffaf0,#f5eee1);
+  box-shadow:0 3px 10px #60453609;
+  transition:border-color .18s ease,background .18s ease,box-shadow .18s ease;
+}
+.home-research-section .research-link::before {
+  content:"";
+  width:36px;
+  height:2px;
+  background:#ad8950;
+  display:block;
+  flex:none;
+}
+.home-research-section .research-card-title {
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:10px;
+  min-height:2.7em;
+}
+.home-research-section .research-card-title strong {
+  margin:0;
+  color:var(--ink);
+  line-height:1.4;
+  font-size:1rem;
+  overflow-wrap:anywhere;
+}
+.home-research-section .research-card-arrow {
+  flex:none;
+  color:#976c36;
+  line-height:1.4;
+  font-size:1.1rem;
+}
+.home-research-section .research-link .research-card-description {
+  color:var(--muted);
+  font-size:.875rem;
+  line-height:1.6;
+}
+.home-research-section .research-link:hover,
+.home-research-section .research-link:focus-visible {
+  border-color:#947043;
+  box-shadow:0 5px 15px #60453618;
+  background:#fffaf0;
+}
+.home-research-section .research-link:hover strong,
+.home-research-section .research-link:focus-visible strong {color:var(--accent);}
+.home-research-actions {display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:20px;}
+.home-research-actions .research-study-link {color:var(--accent-text-alt);font-weight:600;font-size:.9rem;}
+.home-research-actions .button-link {border-color:#ad8950;color:#795a2a;background:transparent;}
+.home-research-actions .button-link:hover {background:#efe1ca;}
+@media(max-width:1100px) {
+  .home-research-section .home-research-categories {grid-template-columns:repeat(2,minmax(0,1fr));}
+  .home-research-section .research-card-title {min-height:0;}
+}
+@media(max-width:650px) {
+  .home-research-section {padding-block:25px 32px;}
+  .home-research-section .home-research-categories {grid-template-columns:minmax(0,1fr);gap:10px;}
+  .home-research-section .home-research-categories .research-link {padding:13px 14px;gap:7px;}
+  .home-research-actions {margin-top:16px;gap:12px;}
+}
+@media(prefers-reduced-motion:reduce) {
+  .home-research-section .research-link {transition:none;}
 }
 </style>
 </head>
@@ -1121,31 +1211,34 @@ document.addEventListener('DOMContentLoaded', () => {
       </div>
     </section>
 
-    <section class="wrap home-section" aria-labelledby="research-heading" style="padding-top:20px;">
-      <div class="home-section-heading" style="max-width:none;">
+    <section class="wrap home-section home-research-section" aria-labelledby="research-heading">
+      <div class="home-section-heading">
         <p class="eyebrow">Research</p>
         <h2 id="research-heading">Notes alongside the work</h2>
         <p>Technical references on AI, application engineering, and infrastructure, alongside career and planning notes.</p>
       </div>
       <div class="research-links home-research-categories">
         <a class="research-link" href="research.html#ai-retrieval-heading">
-          <strong>AI &amp; Information Retrieval ↗</strong>
-          <span>RAG, MCP, chat APIs, and data ingestion.</span>
+          <div class="research-card-title"><strong>AI &amp; Information Retrieval</strong><span class="research-card-arrow" aria-hidden="true">↗</span></div>
+          <span class="research-card-description">RAG, MCP, chat APIs, and data ingestion.</span>
         </a>
         <a class="research-link" href="research.html#application-engineering-heading">
-          <strong>Application Engineering ↗</strong>
-          <span>Backend architecture, authentication, databases, and testing.</span>
+          <div class="research-card-title"><strong>Application Engineering</strong><span class="research-card-arrow" aria-hidden="true">↗</span></div>
+          <span class="research-card-description">Backend architecture, authentication, databases, and testing.</span>
         </a>
         <a class="research-link" href="research.html#infrastructure-operations-heading">
-          <strong>Infrastructure &amp; Development Operations ↗</strong>
-          <span>Docker, hosting, CI/CD, and version control.</span>
+          <div class="research-card-title"><strong>Infrastructure &amp; Development Operations</strong><span class="research-card-arrow" aria-hidden="true">↗</span></div>
+          <span class="research-card-description">Docker, hosting, CI/CD, and version control.</span>
         </a>
         <a class="research-link" href="research.html#career-planning-heading">
-          <strong>Career &amp; Planning ↗</strong>
-          <span>Career exploration and earlier planning notes.</span>
+          <div class="research-card-title"><strong>Career &amp; Planning</strong><span class="research-card-arrow" aria-hidden="true">↗</span></div>
+          <span class="research-card-description">Career exploration and earlier planning notes.</span>
         </a>
       </div>
-      <p class="meta"><a href="research.html">View all research</a> · <a href="study.html">Interactive study lab</a></p>
+      <div class="home-research-actions">
+        <a class="research-study-link" href="study.html">Interactive study lab ↗</a>
+        <a class="button-link" href="research.html">View all research →</a>
+      </div>
     </section>
 
     <section class="about-section" aria-labelledby="about-heading">
@@ -1373,11 +1466,13 @@ document.addEventListener('DOMContentLoaded', () => {
    // Reserve clear sky above the portrait, even on shorter desktop viewports.
    const portrait=hero.querySelector('.hero-portrait')?.getBoundingClientRect();
    const clearHeight=portrait?Math.floor(portrait.top-layer.getBoundingClientRect().top)-5:41;
-   const flightHeight=Math.min(29,clearHeight);
-   if(flightHeight<20)return;
+   // Leave a visible strip of sky under the navigation bar as well as
+   // the clearance above the portrait. Shorter screens get a smaller UFO.
+   const flightHeight=Math.min(29,clearHeight-12);
+   if(flightHeight<19)return;
    ufo.style.height=flightHeight+'px';
    ufo.style.width=(flightHeight*2)+'px';
-   ufo.style.top=Math.max(0,Math.min(12,clearHeight-flightHeight))+'px';
+   ufo.style.top=Math.min(24,clearHeight-flightHeight)+'px';
    ufo.style.visibility='visible';
    flight=ufo.animate([{transform:'translateX('+(reverse?w+90:-90)+'px)'},{transform:'translateX('+(reverse?-90:w+90)+'px)'}],{duration:Math.max(2200,(w+180)/520*1000),easing:'linear'});
    flight.onfinish=()=>{ufo.style.visibility='hidden';};
