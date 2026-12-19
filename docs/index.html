@@ -299,17 +299,16 @@ main { overflow-x: clip; }
   .home-hero-intro .mobile-social-ornament {opacity:.58;}
   .home-hero-intro .mobile-swimmer {opacity:.56;}
 }
-/* Foreground scenery occludes the astronaut with opaque paper-colored shapes.
-   Its ink remains faint; the artwork never intercepts pointer events. */
+/* Stars and small constellations sit behind the swimmer (layer 10).
+   The orbit artwork and solid scenery sit above it; the UFO stays at 12. */
 @media (min-width:1100px) {
   .home-hero-intro .hero-sky-pattern,
   .home-hero-intro .hero-smiley-constellation,
   .home-hero-intro .atlas-arrow-constellations,
-  .home-hero-intro .hero-featured-side-star,
+  .home-hero-intro .hero-featured-side-star {z-index:9;}
+  .home-hero-intro .portfolio-constellation {position:relative;z-index:11;}
   .home-hero-intro .hero-little-earth,
-  .home-hero-intro .hero-little-rocket {z-index:11;}
-  .home-hero-intro .hero-little-earth,
-  .home-hero-intro .hero-little-rocket {opacity:1;}
+  .home-hero-intro .hero-little-rocket {z-index:11;opacity:1;}
 }
 </style>
 <style>
@@ -1082,16 +1081,20 @@ document.addEventListener('DOMContentLoaded', () => {
         </svg>
       </div>
       <div class="hero-space-swimmer" aria-hidden="true" style="position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:10">
-        <svg class="hero-astronaut" viewBox="0 0 48 48" width="42" height="42" focusable="false" style="position:absolute;left:0;top:0;visibility:hidden;opacity:.66;will-change:transform">
-          <g fill="none" stroke="#738297" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="24" cy="10" r="7"/><path d="M19 9 Q24 5 29 9 L28 13 H20 Z"/>
-            <rect x="19" y="18" width="10" height="14" rx="3"/><path d="M19 20 H15 V29 H19 M21 23 H27"/>
+        <svg class="hero-astronaut" viewBox="0 0 48 48" width="42" height="42" focusable="false" style="position:absolute;left:0;top:0;visibility:hidden;will-change:transform">
+          <g fill="none" stroke="#9ea9b7" style="stroke:color-mix(in srgb,#738297 66%,var(--bg))" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="24" cy="10" r="7" fill="var(--bg)"/><path d="M19 9 Q24 5 29 9 L28 13 H20 Z"/>
+            <rect x="19" y="18" width="10" height="14" rx="3" fill="var(--bg)"/><path d="M19 20 H15 V29 H19 M21 23 H27" fill="var(--bg)"/>
             <g transform="translate(19 20)"><g><animateTransform attributeName="transform" type="rotate" values="114;14;14;114" keyTimes="0;.4;.65;1" dur="2.4s" repeatCount="indefinite"/><path d="M0 0 V7.6"/><g transform="translate(0 7.6)"><g><animateTransform attributeName="transform" type="rotate" values="38;0;0;38" keyTimes="0;.4;.65;1" dur="2.4s" repeatCount="indefinite"/><path d="M0 0 V8.2"/></g></g></g></g>
             <g transform="translate(29 20)"><g><animateTransform attributeName="transform" type="rotate" values="-114;-14;-14;-114" keyTimes="0;.4;.65;1" dur="2.4s" repeatCount="indefinite"/><path d="M0 0 V7.6"/><g transform="translate(0 7.6)"><g><animateTransform attributeName="transform" type="rotate" values="-38;0;0;-38" keyTimes="0;.4;.65;1" dur="2.4s" repeatCount="indefinite"/><path d="M0 0 V8.2"/></g></g></g></g>
             <g><path d="M22 32 L17 39 L12 41"/><animateTransform attributeName="transform" type="rotate" values="-9 22 32;9 22 32;-9 22 32" dur="1.8s" repeatCount="indefinite"/></g>
             <g><path d="M26 32 L31 39 L36 41"/><animateTransform attributeName="transform" type="rotate" values="9 26 32;-9 26 32;9 26 32" dur="1.8s" repeatCount="indefinite"/></g>
           </g>
         </svg>
+      </div>
+      <!-- The transparent drag target preserves astronaut dragging even when the orbit SVG is visually above him. -->
+      <div aria-hidden="true" style="position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:13">
+        <div class="hero-astronaut-hit" style="position:absolute;left:0;top:0;width:42px;height:42px;visibility:hidden;pointer-events:auto;cursor:grab;touch-action:none;will-change:transform"></div>
       </div>
     </section>
 
@@ -1271,7 +1274,8 @@ document.addEventListener('DOMContentLoaded', () => {
 (() => {
  const hero=document.querySelector('.home-hero-intro');
  const swimmer=hero?.querySelector('.hero-astronaut');
- if(!swimmer) return;
+ const hitbox=hero?.querySelector('.hero-astronaut-hit');
+ if(!swimmer||!hitbox) return;
  const enabled=matchMedia('(min-width:1100px) and (prefers-reduced-motion:no-preference)');
  let x=0,y=0,angle=0,heading=0,change=0,last=0,frame=0,started=false,drag=null;
  const armAnimations=[...swimmer.querySelectorAll('animateTransform')].slice(0,4);
@@ -1436,17 +1440,16 @@ document.addEventListener('DOMContentLoaded', () => {
    return best;
  }
  function paint(){
-   swimmer.style.visibility='visible';
-   swimmer.style.transform='translate('+(x-21)+'px,'+(y-21)+'px) rotate('+(angle+Math.PI/2)+'rad)';
+   hitbox.style.visibility=swimmer.style.visibility='visible';
+   hitbox.style.transform=swimmer.style.transform='translate('+(x-21)+'px,'+(y-21)+'px) rotate('+(angle+Math.PI/2)+'rad)';
  }
- swimmer.style.pointerEvents="auto";swimmer.style.cursor="grab";swimmer.style.touchAction="none";
- swimmer.addEventListener("pointerdown",e=>{
+ hitbox.addEventListener("pointerdown",e=>{
    if(e.button!==0||drag||!started)return;
    e.preventDefault();
    drag={id:e.pointerId,clientX:e.clientX,clientY:e.clientY};
-   swimmer.setPointerCapture(e.pointerId);swimmer.style.cursor="grabbing";flail(true);
+   hitbox.setPointerCapture(e.pointerId);hitbox.style.cursor="grabbing";flail(true);
  });
- swimmer.addEventListener("pointermove",e=>{
+ hitbox.addEventListener("pointermove",e=>{
    if(!drag||drag.id!==e.pointerId)return;
    measure(performance.now());
    if(!recover())return;
@@ -1458,16 +1461,16 @@ document.addEventListener('DOMContentLoaded', () => {
  });
  function release(e){
    if(!drag||drag.id!==e.pointerId)return;
-   drag=null;swimmer.style.cursor="grab";change=0;nextSteer=0;flail(false);
+   drag=null;hitbox.style.cursor="grab";change=0;nextSteer=0;flail(false);
  }
- for(const event of ["pointerup","pointercancel","lostpointercapture"])swimmer.addEventListener(event,release);
+ for(const event of ["pointerup","pointercancel","lostpointercapture"])hitbox.addEventListener(event,release);
  window.addEventListener("resize",()=>{nextRefresh=nextSoftRefresh=0;});
  function tick(now){
-   if(!enabled.matches){swimmer.style.visibility='hidden';frame=0;started=false;return;}
+   if(!enabled.matches){hitbox.style.visibility=swimmer.style.visibility='hidden';frame=0;started=false;return;}
    measure(now,!started);
    if(!started){x=width*.48;y=height*.12;heading=angle=Math.random()*tau;started=true;}
    const dt=Math.min(.05,(now-(last||now))/1000);last=now;
-   if(!recover()){swimmer.style.visibility='hidden';frame=requestAnimationFrame(tick);return;}
+   if(!recover()){hitbox.style.visibility=swimmer.style.visibility='hidden';frame=requestAnimationFrame(tick);return;}
    if(!drag){
      if(now>change){
        const proposal=heading+(Math.random()-.5)*2.1;
@@ -1487,8 +1490,8 @@ document.addEventListener('DOMContentLoaded', () => {
    if(enabled.matches&&!frame){last=0;frame=requestAnimationFrame(tick);}
    else if(!enabled.matches){
      cancelAnimationFrame(frame);frame=0;started=false;
-     if(drag){drag=null;flail(false);swimmer.style.cursor="grab";}
-     swimmer.style.visibility='hidden';
+     if(drag){drag=null;flail(false);hitbox.style.cursor="grab";}
+     hitbox.style.visibility=swimmer.style.visibility='hidden';
    }
  }
  enabled.addEventListener('change',sync);sync();
@@ -1580,6 +1583,7 @@ document.addEventListener('DOMContentLoaded', () => {
  const media=matchMedia('(min-width:1100px)');
  const motion=matchMedia('(prefers-reduced-motion:no-preference)');
  const layer=document.createElement('div');layer.setAttribute('aria-hidden','true');layer.style.cssText='position:absolute;inset:0;pointer-events:none;z-index:11';hero.append(layer);
+ const constellationLayer=document.createElement('div');constellationLayer.setAttribute('aria-hidden','true');constellationLayer.className='hero-small-constellation-layer';constellationLayer.style.cssText='position:absolute;inset:0;pointer-events:none;z-index:9';hero.append(constellationLayer);
  const field=document.createElement('div');field.className='hero-static-star-field';field.setAttribute('aria-hidden','true');hero.prepend(field);
  // Stable, seeded points favor the perimeter and avoid content and ornaments.
  function layoutStaticStars(){
@@ -1670,8 +1674,8 @@ document.addEventListener('DOMContentLoaded', () => {
  {className:'hero-celestial-dish-satellite',w:49,h:39,svg:'<g transform="rotate(-24 40 32)"><rect x="33" y="25" width="14" height="20" rx="3"/><rect x="6" y="29" width="22" height="12" rx="1"/><rect x="52" y="29" width="22" height="12" rx="1"/><path d="M28 35 H33 M47 35 H52 M13 29 V41 M21 29 V41 M59 29 V41 M67 29 V41 M6 35 H28 M52 35 H74 M40 25 V19 M30 13 Q40 30 50 13 M40 20 L40 8"/><ellipse cx="40" cy="13" rx="10" ry="3"/></g>'}
  ];
  for(const item of items){const el=document.createElement('div');el.className=item.className;el.style.cssText='position:absolute;display:none;pointer-events:none;--ornament-ink:.56';el.innerHTML='<svg width="'+item.w+'" height="'+item.h+'" viewBox="0 0 80 64"><g fill="none" stroke="#738297" style="stroke-opacity:var(--ornament-ink)" stroke-width="1.2" stroke-linejoin="round">'+item.svg+'</g></svg>';if(item.className!=='hero-celestial-ringed-planet')el.querySelectorAll('rect,ellipse').forEach(shape=>shape.setAttribute('fill','var(--bg)'));layer.append(el);item.el=el;}
- // Only the ink of open constellations covers the astronaut, never a rectangular
- // backdrop. Add matching paper under-strokes once, independent of motion.
+ // Keep the existing paper under-strokes on open constellations, now behind
+ // the astronaut; the surrounding sky remains transparent.
  function paperUnderlay(svg){
    for(const shape of svg.querySelectorAll('path,polyline,circle')){
      if(shape.getAttribute('fill')==='var(--bg)')continue;
@@ -1703,7 +1707,7 @@ document.addEventListener('DOMContentLoaded', () => {
    el.className='hero-profile-constellation';
    el.style.cssText='position:absolute;display:none;pointer-events:none';
    el.innerHTML='<svg width="'+p.w+'" height="'+p.h+'" viewBox="0 0 100 55" style="display:block"><polyline points="'+p.points.map(q=>q.join(',')).join(' ')+'" fill="none" stroke="#738297" stroke-opacity="'+'.38'+'" stroke-width="'+(p.zone?'1.45':'1')+'"/>'+p.points.map((q,i)=>'<circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+(p.zone?(i%2?1.8:2.5):(i%2?1.5:2.2))+'" fill="#566b83" fill-opacity="'+'.43'+'"/>').join('')+'</svg>';
-   paperUnderlay(el.firstElementChild);layer.append(el);return {...p,el};
+   paperUnderlay(el.firstElementChild);constellationLayer.append(el);return {...p,el};
  });
  let rotation;
  function layout(){
