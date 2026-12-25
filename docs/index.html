@@ -1739,17 +1739,20 @@ document.addEventListener('DOMContentLoaded', () => {
    // Use the orbit's full swept radius so the moving projects cannot cross the
    // ringed planet even when the system is rotated.
    const portraitRect=hero.querySelector('.hero-portrait').getBoundingClientRect();
+   const rocketRect=hero.querySelector('.hero-little-rocket').getBoundingClientRect();
    const orbit=hero.querySelector('.portfolio-constellation').getBoundingClientRect();
    const ocx=orbit.left-b.left+orbit.width/2,ocy=orbit.top-b.top+orbit.height/2;
    const orbitRadius=398*Math.min(orbit.width/790,orbit.height/720)+17;
    for(const [i,item] of items.slice(0,2).entries()){
      let best=null;
-     const targetX=i===0?portraitRect.right-b.left+42:github.left-b.left-item.w-18;
-     const targetY=i===0?portraitRect.top-b.top+(portraitRect.height-item.h)/2:github.top-b.top+github.height*.22-item.h/2;
+     const rocketClearX=rocketRect.left-b.left-item.w-10;
+     const targetX=i===0?Math.max(portraitRect.right-b.left+16,Math.min(portraitRect.right-b.left+76,rocketClearX)):github.left-b.left-item.w-18;
+     const targetY=i===0?portraitRect.top-b.top+(portraitRect.height-item.h)/2-30:github.top-b.top+github.height*.22-item.h/2;
      const minX=i===0?Math.ceil(portraitRect.right-b.left+16):Math.max(-Math.floor(b.left)+8,-72);
-     const minY=i===0?Math.max(16,Math.floor(portraitRect.top-b.top-22)):75;
+     const minY=i===0?Math.max(16,Math.floor(portraitRect.top-b.top-40)):75;
      const maxY=i===0?Math.min(h-item.h-12,portraitRect.bottom-b.top-item.h+12):h-item.h-12;
-     const maxX=i===0?Math.min(w-item.w-12,ocx-item.w-10):w-item.w-12;
+     // Keep the ringed planet to the left of the rocket's vertical column where space permits.
+     const maxX=i===0?Math.min(w-item.w-12,ocx-item.w-10,Math.max(minX,rocketClearX)):w-item.w-12;
      const step=6;
      for(let y=minY;y<=maxY;y+=step)for(let x=minX;x<=maxX;x+=step){
        const margin=i===1?5:8;
