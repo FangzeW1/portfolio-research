@@ -39,6 +39,8 @@
 }
 main { overflow-x: clip; }
 @media (max-width: 1099px) { .hero-sky-pattern { max-width: 65px; } }
+/* Minimal-sky trial: hide the connected-star ornaments without changing the project orbits. */
+.home-hero-intro.is-minimal-sky :is(.hero-sky-pattern,.hero-profile-constellation,.hero-smiley-constellation,.atlas-arrow-constellations,.hero-featured-side-star,.mobile-sky-accent) {display:none !important;}
 .hero-static-star-field {position:absolute;inset:0;pointer-events:none;z-index:-1;}
 .hero-static-star {position:absolute;display:block;transform:translate(-50%,-50%);border-radius:50%;background:#738297;pointer-events:none;}
 .hero-static-star.is-spark {border-radius:0;color:#738297;background:linear-gradient(currentColor,currentColor) center / 1px 100% no-repeat,linear-gradient(currentColor,currentColor) center / 100% 1px no-repeat;}
@@ -444,7 +446,7 @@ main { overflow-x: clip; }
   </header>
 
   <main id="main-content" tabindex="-1">
-    <section class="wrap home-hero home-hero-intro" aria-labelledby="intro-heading">
+    <section class="wrap home-hero home-hero-intro is-minimal-sky" aria-labelledby="intro-heading">
       <svg class="mobile-sky-accent intro-top-left" viewBox="3.83 -21.57 91.74 91.74" aria-hidden="true" focusable="false"><polyline points="10,12 28,37 48,16 67,38 90,10" fill="none" stroke="#738297" stroke-opacity=".38" stroke-width="1"/><circle cx="10" cy="12" r="2" fill="#566b83" fill-opacity=".43"/><circle cx="28" cy="37" r="1.4" fill="#566b83" fill-opacity=".43"/><circle cx="48" cy="16" r="1.4" fill="#566b83" fill-opacity=".43"/><circle cx="67" cy="38" r="2" fill="#566b83" fill-opacity=".43"/><circle cx="90" cy="10" r="1.4" fill="#566b83" fill-opacity=".43"/></svg>
       <svg class="mobile-sky-accent intro-top-right" viewBox="6 -18.5 88 88" aria-hidden="true" focusable="false"><polyline points="12,8 38,23 62,26 88,43" fill="none" stroke="#738297" stroke-opacity=".38" stroke-width="1"/><circle cx="12" cy="8" r="2" fill="#566b83" fill-opacity=".43"/><circle cx="38" cy="23" r="1.4" fill="#566b83" fill-opacity=".43"/><circle cx="62" cy="26" r="1.4" fill="#566b83" fill-opacity=".43"/><circle cx="88" cy="43" r="2" fill="#566b83" fill-opacity=".43"/></svg>
 
@@ -1582,6 +1584,7 @@ document.addEventListener('DOMContentLoaded', () => {
  const media=matchMedia('(min-width:1100px)');
  const motion=matchMedia('(prefers-reduced-motion:no-preference)');
  const layer=document.createElement('div');layer.setAttribute('aria-hidden','true');layer.style.cssText='position:absolute;inset:0;pointer-events:none;z-index:11';hero.append(layer);
+ const minimalSky=hero.classList.contains('is-minimal-sky');
  const constellationLayer=document.createElement('div');constellationLayer.setAttribute('aria-hidden','true');constellationLayer.className='hero-small-constellation-layer';constellationLayer.style.cssText='position:absolute;inset:0;pointer-events:none;z-index:9';hero.append(constellationLayer);
  const field=document.createElement('div');field.className='hero-static-star-field';field.setAttribute('aria-hidden','true');hero.prepend(field);
  // Stable, seeded points favor the perimeter and avoid content and ornaments.
@@ -1602,6 +1605,7 @@ document.addEventListener('DOMContentLoaded', () => {
    // without an obvious repeating visual sequence.
    let types=[],previousType='';
    function nextType(){
+     if(minimalSky)return 'radiant';
      if(!types.length){
        types=['dot','spark','classic','radiant'];
        for(let i=types.length-1;i>0;i--){
@@ -1633,7 +1637,7 @@ document.addEventListener('DOMContentLoaded', () => {
    // position and several depths in each pocket before giving up a slot.
    // This fills open stretches of the border even where the interior is busy.
    const perimeter=2*(w+h);
-   const spacing=desktop?Math.max(74,perimeter/86):Math.max(83,perimeter/36);
+   const spacing=minimalSky?(desktop?Math.max(180,perimeter/30):Math.max(160,perimeter/18)):(desktop?Math.max(74,perimeter/86):Math.max(83,perimeter/36));
    const sides=[
      {length:w,point:(a,d)=>[left+a,9+d]},
      {length:h-18,point:(a,d)=>[right-d,9+a]},
@@ -1658,7 +1662,7 @@ document.addEventListener('DOMContentLoaded', () => {
        }
      }
    }
-   const insideTarget=desktop?Math.min(16,Math.round(w*h/85000)):5;
+   const insideTarget=minimalSky?(desktop?Math.min(5,Math.round(w*h/220000)):2):(desktop?Math.min(16,Math.round(w*h/85000)):5);
    let inside=0;
    for(let i=0;i<insideTarget*65&&inside<insideTarget;i++){
      const x=left+inset+random()*Math.max(0,w-2*inset);
@@ -1688,7 +1692,7 @@ document.addEventListener('DOMContentLoaded', () => {
  }
  hero.querySelectorAll('.hero-sky-pattern,.hero-smiley-constellation,.atlas-arrow-constellations,.hero-featured-side-star').forEach(paperUnderlay);
  // Two quiet star patterns fill the space below GitHub without taking up layout space.
- const littlePatterns=[
+ const littlePatterns=(minimalSky?[]:[
    {points:[[8,27],[33,9],[51,25],[82,13]]},
    {points:[[10,10],[36,34],[62,26],[88,42]]},
    {zone:'satellite',points:[[9,14],[34,36],[58,18],[83,40],[58,18],[90,7]]},
@@ -1701,7 +1705,7 @@ document.addEventListener('DOMContentLoaded', () => {
    {zone:'sky',points:[[9,41],[36,17],[60,30],[88,12],[60,30],[76,49]]},
    {zone:'sky',points:[[8,10],[25,34],[48,22],[72,43],[91,22]]},
    {zone:'sky',points:[[9,26],[35,8],[68,20],[90,44],[56,42],[35,8]]}
- ].map(p=>{
+ ]).map(p=>{
    // Normalize the actual drawing, not the old 100×55 SVG canvas.
    const size=parseFloat(getComputedStyle(hero).getPropertyValue('--small-constellation-size'));
    const radii=p.points.map((_,i)=>p.zone?(i%2?1.8:2.5):(i%2?1.5:2.2));
