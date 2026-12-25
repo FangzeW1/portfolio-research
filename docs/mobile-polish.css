@@ -30,10 +30,10 @@
   .mobile-sky-accent polyline,.mobile-sky-accent path { stroke-opacity:.56; stroke-width:1.25; }
   .mobile-sky-accent circle { fill-opacity:.58; }
   .hero-actions .profile-planet-grid { opacity:.72; stroke-opacity:.62; }
-  .home-hero-intro > .mobile-sky-accent { top:3px; width:clamp(30px,9vw,43px); opacity:.76; }
+  .home-hero-intro > .mobile-sky-accent { top:3px; width:var(--mobile-constellation-size); opacity:.76; }
   .home-hero-intro > .intro-top-left { left:8%; transform:rotate(-13deg); }
   .home-hero-intro > .intro-top-right { right:8%; transform:rotate(13deg); }
-  .hero-intro-copy .mobile-sky-accent { width:clamp(32px,10vw,48px); bottom:43px; }
+  .hero-intro-copy .mobile-sky-accent { width:var(--mobile-constellation-size); bottom:43px; }
   .hero-intro-copy .social-left { left:1%; transform:rotate(-12deg); }
   .hero-intro-copy .social-right { right:1%; transform:rotate(16deg); }
   .mobile-social-ornament { display:block; position:absolute; height:auto; pointer-events:none; opacity:.49; bottom:-10px; }
@@ -43,7 +43,7 @@
     display:block; grid-row:2; position:relative; height:46px; width:100%; overflow:hidden;
     isolation:isolate; pointer-events:none;
   }
-  .mobile-celestial-break .mobile-sky-accent { width:clamp(40px,12vw,57px); top:13px; }
+  .mobile-celestial-break .mobile-sky-accent { width:var(--mobile-constellation-size); top:13px; }
   .mobile-celestial-break .break-left { left:9%; transform:rotate(9deg); }
   .mobile-celestial-break .break-right { right:9%; transform:rotate(-15deg); }
   .mobile-swimmer {
