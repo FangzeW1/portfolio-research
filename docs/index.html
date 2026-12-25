@@ -1735,19 +1735,31 @@ document.addEventListener('DOMContentLoaded', () => {
    const github=hero.querySelector('.profile-link').getBoundingClientRect();
    const visual=hero.querySelector('.home-hero-visual').getBoundingClientRect();
    const visualBounds={l:visual.left-b.left-18,r:visual.right-b.left+18,t:visual.top-b.top-18,b:visual.bottom-b.top+18};
-   // Prefer the pocket of sky immediately left of the GitHub globe.
-   // The satellite may enter the hero's side margin, but never the viewport edge,
-   // text, planet links, the main constellation, or the area beneath the globes.
+   // Place the ringed planet beside the portrait, and the satellite beside GitHub.
+   // Use the orbit's full swept radius so the moving projects cannot cross the
+   // ringed planet even when the system is rotated.
+   const portraitRect=hero.querySelector('.hero-portrait').getBoundingClientRect();
+   const orbit=hero.querySelector('.portfolio-constellation').getBoundingClientRect();
+   const ocx=orbit.left-b.left+orbit.width/2,ocy=orbit.top-b.top+orbit.height/2;
+   const orbitRadius=398*Math.min(orbit.width/790,orbit.height/720)+17;
    for(const [i,item] of items.slice(0,2).entries()){
      let best=null;
-     const targetX=i===0?w*.88:github.left-b.left-item.w-18;
-     const targetY=i===0?h*.82:github.top-b.top+github.height*.22-item.h/2;
-     const minX=i===0?12:Math.max(-Math.floor(b.left)+8,-72);
-     const step=i===0?12:6;
-     for(let y=75;y<h-item.h-12;y+=step)for(let x=minX;x<w-item.w-12;x+=step){
+     const targetX=i===0?portraitRect.right-b.left+42:github.left-b.left-item.w-18;
+     const targetY=i===0?portraitRect.top-b.top+(portraitRect.height-item.h)/2:github.top-b.top+github.height*.22-item.h/2;
+     const minX=i===0?Math.ceil(portraitRect.right-b.left+16):Math.max(-Math.floor(b.left)+8,-72);
+     const minY=i===0?Math.max(16,Math.floor(portraitRect.top-b.top-22)):75;
+     const maxY=i===0?Math.min(h-item.h-12,portraitRect.bottom-b.top-item.h+12):h-item.h-12;
+     const maxX=i===0?Math.min(w-item.w-12,ocx-item.w-10):w-item.w-12;
+     const step=6;
+     for(let y=minY;y<=maxY;y+=step)for(let x=minX;x<=maxX;x+=step){
        const margin=i===1?5:8;
        const overlaps=r=>x-margin<r.r&&x+item.w+margin>r.l&&y-margin<r.b&&y+item.h+margin>r.t;
        if(occupied.some(overlaps))continue;
+       if(i===0){
+         const nearestX=Math.max(x,Math.min(ocx,x+item.w));
+         const nearestY=Math.max(y,Math.min(ocy,y+item.h));
+         if(Math.hypot(nearestX-ocx,nearestY-ocy)<orbitRadius)continue;
+       }
        if(i===1&&(overlaps(visualBounds)||(y+item.h/2>github.bottom-b.top+6&&x+item.w>profile.left-b.left-28&&x<profile.right-b.left+28)))continue;
        const score=((x-targetX)/w)**2+((y-targetY)/h)**2;
        if(!best||score<best.score)best={x,y,score};
@@ -1759,9 +1771,6 @@ document.addEventListener('DOMContentLoaded', () => {
    // the maximum rotated orbit radius rather than its transient outline.
    const dish=items[2];
    const preview=hero.querySelector('.hero-atlas-preview').getBoundingClientRect();
-   const orbit=hero.querySelector('.portfolio-constellation').getBoundingClientRect();
-   const ocx=orbit.left-b.left+orbit.width/2,ocy=orbit.top-b.top+orbit.height/2;
-   const orbitRadius=398*Math.min(orbit.width/790,orbit.height/720)+17;
    const dishTargetX=preview.left-b.left-95;
    const dishTargetY=preview.top-b.top+66;
    let dishBest=null;
